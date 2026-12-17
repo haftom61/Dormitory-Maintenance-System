@@ -1,9 +1,4 @@
-/* ============================================================
-   app.js — shared across all pages
-   Data layer (localStorage) + Auth + Tickets + UI helpers
-   ============================================================ */
-
-/* ---------- Low-level storage ---------- */
+/* ============ Low-level storage ============ */
 const DB = {
   get(key, fallback) {
     try {
@@ -21,7 +16,239 @@ const DB = {
   },
 };
 
-/* ---------- Auth ---------- */
+/* ============ i18n ============ */
+const I18N = {
+  en: {
+    nav_home: "Home",
+    nav_report: "Report Issue",
+    nav_schedule: "Schedule",
+    nav_emergency: "Emergency",
+    nav_profile: "Profile",
+    nav_admin: "Admin",
+    nav_logout: "Logout",
+    status_pending: "Pending",
+    status_in_progress: "In Progress",
+    status_resolved: "Resolved",
+    status_cancelled: "Cancelled",
+    urgency_low: "Low",
+    urgency_medium: "Medium",
+    urgency_high: "High",
+    urgency_emergency: "Emergency",
+    type_plumbing: "Plumbing",
+    type_electrical: "Electrical",
+    type_furniture: "Furniture",
+    type_bathroom: "Bathroom/Shower",
+    type_pest: "Pest Control",
+    type_room_change: "Room Change Request",
+    type_other: "Other",
+    btn_view: "View",
+    btn_save: "Save",
+    btn_cancel: "Cancel",
+    btn_submit: "Submit",
+    btn_back: "Back",
+    btn_call_now: "Call Now",
+    btn_report_new: "Report New Issue",
+    btn_view_profile: "View profile",
+    btn_emergency_contact: "Emergency Contact",
+    form_first_name: "First Name",
+    form_last_name: "Last Name",
+    form_email: "Email Address",
+    form_phone: "Phone Number",
+    form_student_id: "Student ID",
+    form_major: "Major",
+    form_password: "Password",
+    form_confirm_password: "Confirm Password",
+    form_building: "Building",
+    form_room: "Room Number",
+    form_issue_type: "Issue Type",
+    form_urgency: "Urgency Level",
+    form_issue_title: "Issue Title",
+    form_description: "Detailed Description",
+    form_instructions: "Special Instructions",
+    form_photos: "Upload Photos (Optional)",
+    form_time_slots: "Best Time to Access",
+    section_issue_details: "Issue Details",
+    section_location: "Location Information",
+    section_additional: "Additional Information",
+    heading_personal: "Personal Information",
+    heading_dorm: "Dormitory Information",
+    heading_notifications: "Notification Preferences",
+    heading_ticket_desc: "Description",
+    heading_ticket_timeline: "Status Timeline",
+    heading_staff_notes: "Staff Notes",
+    heading_staff_actions: "Staff Actions",
+    heading_quick_links: "Quick Links",
+    heading_support: "Support",
+    footer_help: "Help Center",
+    footer_guide: "Maintenance Guide",
+    footer_staff: "Contact Staff",
+    footer_feedback: "Feedback",
+    footer_status: "System Status",
+    chart_buildings: "Tickets by Building",
+    chart_status: "Status Distribution",
+    chart_weekly: "Tickets per Week",
+  },
+  ti: {
+    nav_home: "መነሻ",
+    nav_report: "ጸገም ሓብር",
+    nav_schedule: "መደብ",
+    nav_emergency: "ህጹጽ",
+    nav_profile: "መግለጺ",
+    nav_admin: "ኣስተዳዳሪ",
+    nav_logout: "ውጻእ",
+    status_pending: "ኣብ ትጽቢት",
+    status_in_progress: "ኣብ ስራሕ",
+    status_resolved: "ተፈቲሑ",
+    status_cancelled: "ተሰሪዙ",
+    urgency_low: "ትሑት",
+    urgency_medium: "ማእከላይ",
+    urgency_high: "ልዑል",
+    urgency_emergency: "ህጹጽ",
+    type_plumbing: "ፓምፕ",
+    type_electrical: "ኤለክትሪክ",
+    type_furniture: "ፈርኒቸር",
+    type_bathroom: "ባዝን/ሻወር",
+    type_pest: "ትርፊ ምቁጽጻር",
+    type_room_change: "ለውጢ ክፍሊ",
+    type_other: "ካልእ",
+    btn_view: "ርአ",
+    btn_save: "ኣቐምጥ",
+    btn_cancel: "ሰርዝ",
+    btn_submit: "ኣእቱ",
+    btn_back: "ተመለስ",
+    btn_call_now: "ሕጂ ደውል",
+    btn_report_new: "ሓድሽ ጸገም ሓብር",
+    btn_view_profile: "መግለጺ ርአ",
+    btn_emergency_contact: "ቁጽሪ ህጹጽ",
+    form_first_name: "ቀዳማይ ስም",
+    form_last_name: "ናይ መወዳእታ ስም",
+    form_email: "ኢመይል",
+    form_phone: "ቁጽሪ ተሌፎን",
+    form_student_id: "መለለዪ ተማሃራይ",
+    form_major: "ዓይነት ትምህርቲ",
+    form_password: "መሕለፊ ቃል",
+    form_confirm_password: "መሕለፊ ቃል ኣረጋግጽ",
+    form_building: "ህንጻ",
+    form_room: "ቁጽሪ ክፍሊ",
+    form_issue_type: "ዓይነት ጸገም",
+    form_urgency: "ደረጃ ህጹጽነት",
+    form_issue_title: "ኣርእስቲ ጸገም",
+    form_description: "ዝርዝር መግለጺ",
+    form_instructions: "ፍሉይ መምርሒ",
+    form_photos: "ፎቶ ጽዓን (ኣማራጺ)",
+    form_time_slots: "ዝበለጸ ግዜ ምብጻሕ",
+    section_issue_details: "ዝርዝር ጸገም",
+    section_location: "ቦታ",
+    section_additional: "ተወሳኺ ሓበሬታ",
+    heading_personal: "ብሕታዊ ሓበሬታ",
+    heading_dorm: "ሓበሬታ ዶርም",
+    heading_notifications: "ምሕባር መስርሕ",
+    heading_ticket_desc: "መግለጺ",
+    heading_ticket_timeline: "ሰዓት ተራ",
+    heading_staff_notes: "ማስታወሻ ሰራሕተኛ",
+    heading_staff_actions: "ተግባር ሰራሕተኛ",
+    heading_quick_links: "ቅልጡፍ መላግቦ",
+    heading_support: "ደገፍ",
+    footer_help: "ማእከል ሓገዝ",
+    footer_guide: "መምርሒ ጽገና",
+    footer_staff: "ኣትርኹ ሰራሕተኛ",
+    footer_feedback: "ምምላስ",
+    footer_status: "ኩነታት ስርዓት",
+    chart_buildings: "ጸገማት ብህንጻ",
+    chart_status: "ኩነታት ጸገማት",
+    chart_weekly: "ጸገማት ብሰሙን",
+  },
+  am: {
+    nav_home: "መነሻ",
+    nav_report: "ችግር ያመልክቱ",
+    nav_schedule: "መርሃ ግብር",
+    nav_emergency: "አደጋ",
+    nav_profile: "መገለጫ",
+    nav_admin: "አስተዳዳሪ",
+    nav_logout: "ውጣ",
+    status_pending: "በመጠባበቅ ላይ",
+    status_in_progress: "በሂደት ላይ",
+    status_resolved: "ተፈትቷል",
+    status_cancelled: "ተሰርዟል",
+    urgency_low: "ዝቅተኛ",
+    urgency_medium: "መካከለኛ",
+    urgency_high: "ከፍተኛ",
+    urgency_emergency: "አደጋ",
+    type_plumbing: "ቧንቧ",
+    type_electrical: "ኤሌክትሪክ",
+    type_furniture: "የቤት ዕቃ",
+    type_bathroom: "ባኞ/ሻወር",
+    type_pest: "ተባይ መቆጣጠር",
+    type_room_change: "የክፍል ለውጥ",
+    type_other: "ሌላ",
+    btn_view: "ተመልከት",
+    btn_save: "አስቀምጥ",
+    btn_cancel: "ሰርዝ",
+    btn_submit: "አስገባ",
+    btn_back: "ተመለስ",
+    btn_call_now: "አሁን ደውል",
+    btn_report_new: "አዲስ ችግር አመልክት",
+    btn_view_profile: "መገለጫ ተመልከት",
+    btn_emergency_contact: "የአደጋ ቁጥር",
+    form_first_name: "የመጀመሪያ ስም",
+    form_last_name: "የአያት ስም",
+    form_email: "ኢሜይል",
+    form_phone: "የስልክ ቁጥር",
+    form_student_id: "የተማሪ መለያ",
+    form_major: "ዋና ትምህርት",
+    form_password: "የይለፍ ቃል",
+    form_confirm_password: "የይለፍ ቃል አረጋግጥ",
+    form_building: "ህንጻ",
+    form_room: "የክፍል ቁጥር",
+    form_issue_type: "የችግር ዓይነት",
+    form_urgency: "የአጣዳፊነት ደረጃ",
+    form_issue_title: "የችግር ርዕስ",
+    form_description: "ዝርዝር መግለጫ",
+    form_instructions: "ልዩ መመሪያ",
+    form_photos: "ፎቶ ይጫኑ (አማራጭ)",
+    form_time_slots: "ለመጎብኘት የተሻለ ጊዜ",
+    section_issue_details: "የችግር ዝርዝር",
+    section_location: "የቦታ መረጃ",
+    section_additional: "ተጨማሪ መረጃ",
+    heading_personal: "የግል መረጃ",
+    heading_dorm: "የዶርም መረጃ",
+    heading_notifications: "የማሳወቂያ ምርጫዎች",
+    heading_ticket_desc: "መግለጫ",
+    heading_ticket_timeline: "የሁኔታ የጊዜ መስመር",
+    heading_staff_notes: "የሰራተኛ ማስታወሻዎች",
+    heading_staff_actions: "የሰራተኛ ተግባራት",
+    heading_quick_links: "ፈጣን አገናኞች",
+    heading_support: "ድጋፍ",
+    footer_help: "የእርዳታ ማዕከል",
+    footer_guide: "የጥገና መመሪያ",
+    footer_staff: "ሰራተኛ ያግኙ",
+    footer_feedback: "አስተያየት",
+    footer_status: "የስርዓት ሁኔታ",
+    chart_buildings: "በህንጻ የተከፋፈሉ ችግሮች",
+    chart_status: "የችግር ሁኔታ ስርጭት",
+    chart_weekly: "በሳምንት ችግሮች",
+  },
+};
+
+function t(key) {
+  const lang = DB.get("mu_lang", "en");
+  return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+}
+
+function applyI18n() {
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    const key = el.getAttribute("data-i18n");
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+    const key = el.getAttribute("data-i18n-placeholder");
+    const val = t(key);
+    if (val) el.placeholder = val;
+  });
+}
+
+/* ============ Auth ============ */
 const Auth = {
   users() {
     return DB.get("mu_users", []);
@@ -29,15 +256,12 @@ const Auth = {
   saveUsers(list) {
     DB.set("mu_users", list);
   },
-
   register(user) {
     const users = this.users();
-    if (users.find((u) => u.email.toLowerCase() === user.email.toLowerCase())) {
+    if (users.find((u) => u.email.toLowerCase() === user.email.toLowerCase()))
       return { ok: false, error: "An account with this email already exists." };
-    }
-    if (user.studentId && users.find((u) => u.id === user.studentId)) {
+    if (user.id && users.find((u) => u.id === user.id))
       return { ok: false, error: "This Student ID is already registered." };
-    }
     const newUser = Object.assign(
       { role: "student", createdAt: Date.now() },
       user,
@@ -46,7 +270,6 @@ const Auth = {
     this.saveUsers(users);
     return { ok: true, user: newUser };
   },
-
   login(email, password) {
     const user = this.users().find(
       (u) =>
@@ -57,22 +280,18 @@ const Auth = {
     DB.set("mu_session", { id: user.id, email: user.email, role: user.role });
     return { ok: true, user };
   },
-
   logout() {
     DB.remove("mu_session");
     location.href = "login.html";
   },
-
   current() {
     const s = DB.get("mu_session", null);
     if (!s) return null;
     return this.users().find((u) => u.id === s.id) || null;
   },
-
   isLoggedIn() {
     return !!this.current();
   },
-
   requireLogin() {
     if (!this.isLoggedIn()) {
       const next = encodeURIComponent(
@@ -83,7 +302,6 @@ const Auth = {
     }
     return true;
   },
-
   requireStaff() {
     if (!this.requireLogin()) return false;
     const u = this.current();
@@ -94,7 +312,6 @@ const Auth = {
     }
     return true;
   },
-
   update(patch) {
     const s = DB.get("mu_session", null);
     if (!s) return false;
@@ -107,7 +324,7 @@ const Auth = {
   },
 };
 
-/* ---------- Tickets ---------- */
+/* ============ Tickets ============ */
 const Tickets = {
   all() {
     return DB.get("mu_tickets", []);
@@ -115,7 +332,6 @@ const Tickets = {
   save(list) {
     DB.set("mu_tickets", list);
   },
-
   nextId() {
     const year = new Date().getFullYear();
     const list = this.all();
@@ -126,11 +342,10 @@ const Tickets = {
     });
     return "MU-" + year + "-" + String(max + 1).padStart(4, "0");
   },
-
   add(ticket) {
     const list = this.all();
     const now = Date.now();
-    const t = {
+    const tObj = {
       id: ticket.id || this.nextId(),
       userId: ticket.userId,
       type: ticket.type,
@@ -149,18 +364,16 @@ const Tickets = {
       updatedAt: now,
       history: [{ status: "pending", at: now, note: "Request submitted" }],
     };
-    list.unshift(t);
+    list.unshift(tObj);
     this.save(list);
-    return t;
+    return tObj;
   },
-
   byId(id) {
     return this.all().find((t) => t.id === id) || null;
   },
   byUser(uid) {
     return this.all().filter((t) => t.userId === uid);
   },
-
   updateStatus(id, status, note) {
     const list = this.all();
     const i = list.findIndex((t) => t.id === id);
@@ -170,26 +383,24 @@ const Tickets = {
     list[i].updatedAt = now;
     list[i].history = list[i].history || [];
     list[i].history.push({
-      status: status,
+      status,
       at: now,
       note: note || "Status changed to " + status,
     });
     this.save(list);
     return list[i];
   },
-
   addNote(id, note) {
     const list = this.all();
     const i = list.findIndex((t) => t.id === id);
     if (i === -1) return null;
     const now = Date.now();
     list[i].staffNotes = list[i].staffNotes || [];
-    list[i].staffNotes.push({ at: now, note: note });
+    list[i].staffNotes.push({ at: now, note });
     list[i].updatedAt = now;
     this.save(list);
     return list[i];
   },
-
   findDuplicate(opts) {
     return (
       this.all().find(
@@ -202,17 +413,15 @@ const Tickets = {
       ) || null
     );
   },
-
   statsFor(userId) {
     const list = userId ? this.byUser(userId) : this.all();
     const pending = list.filter((t) => t.status === "pending").length;
     const inProgress = list.filter((t) => t.status === "in-progress").length;
     const resolved = list.filter((t) => t.status === "resolved").length;
     const cancelled = list.filter((t) => t.status === "cancelled").length;
-
     const resolvedList = list.filter((t) => t.status === "resolved");
-    let totalMs = 0;
-    let withProgress = 0;
+    let totalMs = 0,
+      withProgress = 0;
     resolvedList.forEach((t) => {
       const hist = t.history || [];
       const firstProgress = hist.find((h) => h.status === "in-progress");
@@ -222,21 +431,20 @@ const Tickets = {
       }
     });
     const avgResponseHours = withProgress
-      ? Math.round(totalMs / withProgress / (1000 * 60 * 60))
+      ? Math.round(totalMs / withProgress / 3600000)
       : null;
-
     return {
       total: list.length,
-      pending: pending,
-      inProgress: inProgress,
-      resolved: resolved,
-      cancelled: cancelled,
-      avgResponseHours: avgResponseHours,
+      pending,
+      inProgress,
+      resolved,
+      cancelled,
+      avgResponseHours,
     };
   },
 };
 
-/* ---------- UI helpers ---------- */
+/* ============ UI ============ */
 const UI = {
   toast(message, type) {
     type = type || "success";
@@ -245,6 +453,7 @@ const UI = {
       container = document.createElement("div");
       container.id = "toast-container";
       container.className = "toast-container";
+      container.setAttribute("aria-live", "polite");
       document.body.appendChild(container);
     }
     const el = document.createElement("div");
@@ -257,7 +466,6 @@ const UI = {
       setTimeout(() => el.remove(), 300);
     }, 3200);
   },
-
   timeAgo(ts) {
     const diff = Date.now() - ts;
     const min = Math.floor(diff / 60000);
@@ -269,50 +477,23 @@ const UI = {
     if (d < 30) return d + " day" + (d > 1 ? "s" : "") + " ago";
     return new Date(ts).toLocaleDateString();
   },
-
   formatDate(ts) {
     return new Date(ts).toLocaleString();
   },
-
   escape(str) {
     const div = document.createElement("div");
     div.textContent = str == null ? "" : String(str);
     return div.innerHTML;
   },
-
   formatStatus(s) {
-    const map = {
-      pending: "Pending",
-      "in-progress": "In Progress",
-      resolved: "Resolved",
-      cancelled: "Cancelled",
-    };
-    return map[s] || s;
+    return t("status_" + s.replace("-", "_"));
   },
-
   formatUrgency(u) {
-    const map = {
-      low: "Low",
-      medium: "Medium",
-      high: "High",
-      emergency: "Emergency",
-    };
-    return map[u] || u;
+    return t("urgency_" + u);
   },
-
-  formatType(t) {
-    const map = {
-      plumbing: "Plumbing",
-      electrical: "Electrical",
-      furniture: "Furniture",
-      bathroom: "Bathroom/Shower",
-      pest: "Pest Control",
-      "room-change": "Room Change Request",
-      other: "Other",
-    };
-    return map[t] || t;
+  formatType(ty) {
+    return t("type_" + ty.replace("-", "_"));
   },
-
   async compressImage(file, maxWidth, quality) {
     maxWidth = maxWidth || 800;
     quality = quality || 0.7;
@@ -334,8 +515,8 @@ const UI = {
   },
 };
 
-/* ---------- Seed default staff account (runs once) ---------- */
-(function seedStaff() {
+/* ============ Seed default staff ============ */
+(function () {
   if (DB.get("mu_seeded_staff", false)) return;
   const users = Auth.users();
   if (!users.find((u) => u.role === "staff")) {
@@ -359,51 +540,77 @@ const UI = {
   DB.set("mu_seeded_staff", true);
 })();
 
-/* ---------- Shared page chrome ---------- */
+/* ============ Init page chrome ============ */
 function initApp() {
   const body = document.body;
+  if (body.dataset.requiresStaff === "true") Auth.requireStaff();
+  else if (body.dataset.requiresAuth === "true") Auth.requireLogin();
 
-  /* 1. Auth guard (declared via body data-* attributes) */
-  if (body.dataset.requiresStaff === "true") {
-    Auth.requireStaff();
-  } else if (body.dataset.requiresAuth === "true") {
-    Auth.requireLogin();
-  }
-
-  /* 2. Inject Admin + Logout links into the nav */
-  const navEl = document.querySelector(".nav");
   const session = Auth.current();
-  if (navEl && session) {
-    if (session.role === "staff") {
-      const adminLink = document.createElement("a");
-      adminLink.href = "admin.html";
-      adminLink.className = "nav-link";
-      adminLink.innerHTML = '<span class="nav-icon">🛠️</span>Admin';
-      navEl.appendChild(adminLink);
-    }
-    const logoutLink = document.createElement("a");
-    logoutLink.href = "#";
-    logoutLink.className = "nav-link logout-link";
-    logoutLink.innerHTML = '<span class="nav-icon">🚪</span>Logout';
-    logoutLink.addEventListener("click", function (e) {
-      e.preventDefault();
-      const h = document.getElementById("hamburger");
-      const n = document.getElementById("nav");
-      const o = document.getElementById("navOverlay");
-      if (h) h.classList.remove("active");
-      if (n) n.classList.remove("active");
-      if (o) o.classList.remove("active");
-      if (confirm("Log out?")) Auth.logout();
+
+  /* Language switcher injection */
+  const navEl = document.querySelector(".nav");
+  if (navEl) {
+    const langWrap = document.createElement("div");
+    langWrap.className = "lang-switcher-wrap";
+    langWrap.innerHTML =
+      '<select class="lang-switcher" aria-label="Language">' +
+      '<option value="en">English</option>' +
+      '<option value="ti">ትግርኛ</option>' +
+      '<option value="am">አማርኛ</option></select>';
+    navEl.appendChild(langWrap);
+    const sel = langWrap.querySelector(".lang-switcher");
+    sel.value = DB.get("mu_lang", "en");
+    sel.addEventListener("change", function () {
+      DB.set("mu_lang", sel.value);
+      location.reload();
     });
-    navEl.appendChild(logoutLink);
+
+    if (session) {
+      if (session.role === "staff") {
+        const a = document.createElement("a");
+        a.href = "admin.html";
+        a.className = "nav-link";
+        a.innerHTML =
+          '<span class="nav-icon">🛠️</span><span data-i18n="nav_admin">Admin</span>';
+        navEl.appendChild(a);
+      }
+      const logoutBtn = document.createElement("button");
+      logoutBtn.type = "button";
+      logoutBtn.className = "nav-logout-btn";
+      logoutBtn.innerHTML =
+        '<span class="nav-icon">🚪</span><span data-i18n="nav_logout">Logout</span>';
+      logoutBtn.addEventListener("click", function () {
+        const h = document.getElementById("hamburger");
+        const n = document.getElementById("nav");
+        const o = document.getElementById("navOverlay");
+        if (h) {
+          h.classList.remove("active");
+          h.setAttribute("aria-expanded", "false");
+        }
+        if (n) n.classList.remove("active");
+        if (o) o.classList.remove("active");
+        if (confirm("Log out?")) Auth.logout();
+      });
+      navEl.appendChild(logoutBtn);
+    }
   }
 
-  /* 3. Hamburger menu */
+  /* Hamburger + ESC to close */
   const hamburger = document.getElementById("hamburger");
   const nav = document.getElementById("nav");
   const navOverlay = document.getElementById("navOverlay");
+  function closeMenu() {
+    if (hamburger) {
+      hamburger.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+    }
+    if (nav) nav.classList.remove("active");
+    if (navOverlay) navOverlay.classList.remove("active");
+  }
   if (hamburger && nav && navOverlay) {
-    function toggleMenu() {
+    hamburger.setAttribute("aria-expanded", "false");
+    hamburger.addEventListener("click", function () {
       hamburger.classList.toggle("active");
       nav.classList.toggle("active");
       navOverlay.classList.toggle("active");
@@ -411,19 +618,17 @@ function initApp() {
         "aria-expanded",
         nav.classList.contains("active") ? "true" : "false",
       );
-    }
-    hamburger.addEventListener("click", toggleMenu);
-    navOverlay.addEventListener("click", toggleMenu);
+    });
+    navOverlay.addEventListener("click", closeMenu);
     document.querySelectorAll(".nav .nav-link").forEach(function (link) {
-      link.addEventListener("click", function () {
-        hamburger.classList.remove("active");
-        nav.classList.remove("active");
-        navOverlay.classList.remove("active");
-      });
+      link.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("active")) closeMenu();
     });
   }
 
-  /* 4. Highlight current page in nav */
+  /* Nav highlight */
   let currentPage = window.location.pathname.split("/").pop();
   if (!currentPage) currentPage = "dashboard2.html";
   document.querySelectorAll(".nav .nav-link").forEach(function (link) {
@@ -439,7 +644,7 @@ function initApp() {
     }
   });
 
-  /* 5. Slideshow (only on pages that have it) */
+  /* Slideshow (only if present) */
   const slides = document.querySelectorAll(".slide");
   const indicators = document.querySelectorAll(".indicator");
   if (slides.length > 0) {
@@ -453,13 +658,21 @@ function initApp() {
       if (indicators[currentSlide])
         indicators[currentSlide].classList.add("active");
     }
-    setInterval(function () {
-      showSlide(currentSlide + 1);
-    }, 5000);
-    indicators.forEach(function (indicator, index) {
-      indicator.addEventListener("click", function () {
-        showSlide(index);
-      });
+    setInterval(() => showSlide(currentSlide + 1), 5000);
+    indicators.forEach(function (ind, idx) {
+      ind.addEventListener("click", () => showSlide(idx));
+    });
+  }
+
+  /* Apply translations */
+  applyI18n();
+
+  /* Register service worker */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker
+        .register("service-worker.js")
+        .catch(function () {});
     });
   }
 }
@@ -470,8 +683,10 @@ if (document.readyState === "loading") {
   initApp();
 }
 
-/* Expose globally so page-specific scripts can use them */
 window.DB = DB;
 window.Auth = Auth;
 window.Tickets = Tickets;
 window.UI = UI;
+window.t = t;
+window.I18N = I18N;
+window.applyI18n = applyI18n;

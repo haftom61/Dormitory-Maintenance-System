@@ -5,16 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Report Issue - University Dorm System</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="icon" href="unnamed.png" />
   </head>
   <body data-requires-auth="true">
     <header class="header">
       <div class="header-container">
-        <button class="hamburger" id="hamburger">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
         </button>
-
         <div class="university-info">
           <div class="logo">
             <img src="./unnamed.png" alt="University Logo" />
@@ -24,25 +31,28 @@
             <p>Dormitory Maintenance System</p>
           </div>
         </div>
-
         <nav class="nav" id="nav">
           <a href="dashboard2.html" class="nav-link"
-            ><span class="nav-icon">📊</span> Home</a
+            ><span class="nav-icon">📊</span
+            ><span data-i18n="nav_home">Home</span></a
           >
           <a href="reportissue.html" class="nav-link"
-            ><span class="nav-icon">📝</span> Report Issue</a
+            ><span class="nav-icon">📝</span
+            ><span data-i18n="nav_report">Report Issue</span></a
           >
           <a href="schedule.html" class="nav-link"
-            ><span class="nav-icon">📅</span> Schedule</a
+            ><span class="nav-icon">📅</span
+            ><span data-i18n="nav_schedule">Schedule</span></a
           >
           <a href="emergency.html" class="nav-link"
-            ><span class="nav-icon">🚨</span> Emergency</a
+            ><span class="nav-icon">🚨</span
+            ><span data-i18n="nav_emergency">Emergency</span></a
           >
           <a href="profile.html" class="nav-link"
-            ><span class="nav-icon">👤</span> Profile</a
+            ><span class="nav-icon">👤</span
+            ><span data-i18n="nav_profile">Profile</span></a
           >
         </nav>
-
         <div class="nav-overlay" id="navOverlay"></div>
       </div>
     </header>
@@ -61,10 +71,13 @@
           <div class="card">
             <form class="issue-form" id="issueForm">
               <div class="form-section">
-                <h3>Issue Details</h3>
+                <h3 data-i18n="section_issue_details">Issue Details</h3>
                 <div class="form-row">
                   <div class="form-group">
-                    <label class="form-label" for="issueType"
+                    <label
+                      class="form-label"
+                      for="issueType"
+                      data-i18n="form_issue_type"
                       >Issue Type *</label
                     >
                     <select
@@ -83,7 +96,10 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="urgency"
+                    <label
+                      class="form-label"
+                      for="urgency"
+                      data-i18n="form_urgency"
                       >Urgency Level *</label
                     >
                     <select
@@ -104,9 +120,13 @@
                     </select>
                   </div>
                 </div>
-
                 <div class="form-group">
-                  <label class="form-label" for="title">Issue Title *</label>
+                  <label
+                    class="form-label"
+                    for="title"
+                    data-i18n="form_issue_title"
+                    >Issue Title *</label
+                  >
                   <input
                     type="text"
                     class="form-control"
@@ -116,9 +136,11 @@
                     required
                   />
                 </div>
-
                 <div class="form-group">
-                  <label class="form-label" for="description"
+                  <label
+                    class="form-label"
+                    for="description"
+                    data-i18n="form_description"
                     >Detailed Description *</label
                   >
                   <textarea
@@ -133,10 +155,15 @@
               </div>
 
               <div class="form-section">
-                <h3>Location Information</h3>
+                <h3 data-i18n="section_location">Location Information</h3>
                 <div class="form-row">
                   <div class="form-group">
-                    <label class="form-label" for="building">Building *</label>
+                    <label
+                      class="form-label"
+                      for="building"
+                      data-i18n="form_building"
+                      >Building *</label
+                    >
                     <select
                       class="form-control"
                       id="building"
@@ -151,7 +178,9 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="room">Room Number *</label>
+                    <label class="form-label" for="room" data-i18n="form_room"
+                      >Room Number *</label
+                    >
                     <input
                       type="text"
                       class="form-control"
@@ -177,9 +206,9 @@
               </div>
 
               <div class="form-section">
-                <h3>Additional Information</h3>
+                <h3 data-i18n="section_additional">Additional Information</h3>
                 <div class="form-group">
-                  <label class="form-label" for="photos"
+                  <label class="form-label" for="photos" data-i18n="form_photos"
                     >Upload Photos (Optional)</label
                   >
                   <div class="file-upload">
@@ -197,31 +226,46 @@
                     <div class="photo-preview-grid" id="photoPreviews"></div>
                   </div>
                 </div>
-
                 <div class="form-group">
-                  <label class="form-label">Best Time to Access</label>
+                  <label class="form-label" data-i18n="form_time_slots"
+                    >Best Time to Access</label
+                  >
                   <div class="time-options">
-                    <label class="time-option">
-                      <input type="checkbox" name="time" value="morning" />
-                      <span>Morning (8AM - 12PM)</span>
-                    </label>
-                    <label class="time-option">
-                      <input type="checkbox" name="time" value="afternoon" />
-                      <span>Afternoon (12PM - 5PM)</span>
-                    </label>
-                    <label class="time-option">
-                      <input type="checkbox" name="time" value="evening" />
-                      <span>Evening (5PM - 8PM)</span>
-                    </label>
-                    <label class="time-option">
-                      <input type="checkbox" name="time" value="anytime" />
-                      <span>Anytime</span>
-                    </label>
+                    <label class="time-option"
+                      ><input
+                        type="checkbox"
+                        name="time"
+                        value="morning"
+                      /><span>Morning (8AM - 12PM)</span></label
+                    >
+                    <label class="time-option"
+                      ><input
+                        type="checkbox"
+                        name="time"
+                        value="afternoon"
+                      /><span>Afternoon (12PM - 5PM)</span></label
+                    >
+                    <label class="time-option"
+                      ><input
+                        type="checkbox"
+                        name="time"
+                        value="evening"
+                      /><span>Evening (5PM - 8PM)</span></label
+                    >
+                    <label class="time-option"
+                      ><input
+                        type="checkbox"
+                        name="time"
+                        value="anytime"
+                      /><span>Anytime</span></label
+                    >
                   </div>
                 </div>
-
                 <div class="form-group">
-                  <label class="form-label" for="instructions"
+                  <label
+                    class="form-label"
+                    for="instructions"
+                    data-i18n="form_instructions"
                     >Special Instructions</label
                   >
                   <textarea
@@ -235,10 +279,18 @@
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  data-i18n="btn_submit"
+                >
                   Submit Maintenance Request
                 </button>
-                <button type="reset" class="btn btn-secondary">
+                <button
+                  type="reset"
+                  class="btn btn-secondary"
+                  data-i18n="btn_cancel"
+                >
                   Clear Form
                 </button>
               </div>
@@ -256,7 +308,6 @@
                 <li>Note your availability for access</li>
               </ul>
             </div>
-
             <div class="card">
               <h3>⏱️ Response Times</h3>
               <div class="response-times">
@@ -289,7 +340,7 @@
           </p>
         </div>
         <div class="footer-section">
-          <h3>Quick Links</h3>
+          <h3 data-i18n="heading_quick_links">Quick Links</h3>
           <div class="footer-links">
             <a href="dashboard2.html" class="footer-link"
               ><i>📊</i> Dashboard</a
@@ -304,20 +355,25 @@
           </div>
         </div>
         <div class="footer-section">
-          <h3>Support</h3>
+          <h3 data-i18n="heading_support">Support</h3>
           <div class="footer-links">
-            <a href="#" class="footer-link"><i>❓</i> Help Center</a>
-            <a href="#" class="footer-link"><i>📚</i> Maintenance Guide</a>
-            <a href="#" class="footer-link"><i>👥</i> Contact Staff</a>
-            <a href="#" class="footer-link"><i>💬</i> Feedback</a>
-            <a href="#" class="footer-link"><i>🔧</i> System Status</a>
+            <a href="#" class="footer-link"
+              ><i>❓</i> <span data-i18n="footer_help">Help Center</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>📚</i>
+              <span data-i18n="footer_guide">Maintenance Guide</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>👥</i> <span data-i18n="footer_staff">Contact Staff</span></a
+            >
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <div class="copyright">
-          &copy; 2025 Mekelle University. All rights reserved. We really care |
-          MU-Dormitory Maintenance System v2.0
+          &copy; 2025 Mekelle University. All rights reserved. | MU-Dormitory
+          Maintenance System v2.0
         </div>
         <div class="social-links">
           <a href="#" class="social-link" title="Facebook">f</a>
@@ -419,7 +475,6 @@
         border-radius: var(--border-radius);
         border-left: 4px solid var(--medium-blue);
       }
-
       @media (max-width: 768px) {
         .form-container {
           grid-template-columns: 1fr;
@@ -444,29 +499,25 @@
         const previewContainer = document.getElementById("photoPreviews");
         let compressedPhotos = [];
 
-        // Photo preview + compression on select
         photoInput.addEventListener("change", async function () {
           compressedPhotos = [];
           previewContainer.innerHTML = "";
-
           const files = Array.from(photoInput.files).slice(0, 5);
           for (const file of files) {
             if (!file.type.startsWith("image/")) continue;
             try {
               const dataUrl = await UI.compressImage(file, 800, 0.7);
               compressedPhotos.push(dataUrl);
-
               const item = document.createElement("div");
               item.className = "photo-preview-item";
               item.innerHTML = '<img src="' + dataUrl + '" alt="preview">';
               previewContainer.appendChild(item);
             } catch (err) {
-              console.warn("Failed to compress image", err);
+              console.warn("Compress failed", err);
             }
           }
         });
 
-        // Prefill from URL params (for QR codes / links)
         const params = new URLSearchParams(location.search);
         if (params.get("building"))
           document.getElementById("building").value = params.get("building");
@@ -476,18 +527,13 @@
           document.getElementById("specificLocation").value =
             params.get("location");
 
-        // Prefill from user profile
-        if (user.building && !document.getElementById("building").value) {
+        if (user.building && !document.getElementById("building").value)
           document.getElementById("building").value = user.building;
-        }
-        if (user.room && !document.getElementById("room").value) {
+        if (user.room && !document.getElementById("room").value)
           document.getElementById("room").value = user.room;
-        }
 
-        // Submit
         form.addEventListener("submit", async function (e) {
           e.preventDefault();
-
           const ticketData = {
             userId: user.id,
             type: document.getElementById("issueType").value,
@@ -508,7 +554,6 @@
             }),
           };
 
-          // Duplicate check
           const dup = Tickets.findDuplicate({
             building: ticketData.building,
             room: ticketData.room,
@@ -522,9 +567,8 @@
                   dup.id +
                   "). Submit anyway?",
               )
-            ) {
+            )
               return;
-            }
           }
 
           const ticket = Tickets.add(ticketData);

@@ -52,7 +52,7 @@ body {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0.8rem 2rem;
+  padding: 0.8rem 1rem; /* was 0.8rem 2rem — halves edge space */
   position: relative;
 }
 
@@ -66,7 +66,7 @@ body {
 .university-info {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem; /* was 1rem — tighter logo↔text gap */
 }
 
 .logo {
@@ -87,7 +87,7 @@ body {
 .university-name h1 {
   color: var(--dark-blue);
   font-size: 1.5rem;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.1rem; /* was 0.2rem */
   font-weight: 700;
 }
 
@@ -1384,4 +1384,125 @@ body {
   object-fit: cover;
   border-radius: 6px;
   border: 1px solid #e2e8f0;
+}
+/* ============ Language switcher ============ */
+.lang-switcher-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+.lang-switcher {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: white;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--dark-text);
+}
+@media (max-width: 768px) {
+  .lang-switcher-wrap {
+    margin-top: 0.5rem;
+  }
+  .lang-switcher {
+    width: 100%;
+  }
+}
+
+/* ============ Charts ============ */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.chart-card {
+  padding: 1.5rem;
+}
+.chart-card h3 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: var(--dark-text);
+}
+.chart-container {
+  position: relative;
+  height: 280px;
+}
+@media (max-width: 768px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============ Schedule filter states ============ */
+.timeline-item.hidden {
+  display: none;
+}
+.no-results {
+  text-align: center;
+  padding: 2rem;
+  color: var(--light-text);
+  font-style: italic;
+}
+/* ============ Logout button in nav ============ */
+.nav-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 0.35rem;
+  height: 42px;
+  min-width: 130px;
+  padding: 0 1.6rem;
+  border: none;
+  border-radius: 20px;
+  background: #004085;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 64, 133, 0.25);
+  margin-left: 0.6rem;
+  white-space: nowrap;
+}
+
+.nav-logout-btn .nav-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.nav-logout-btn:hover {
+  background: #002a5c;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 64, 133, 0.4);
+}
+
+.nav-logout-btn:active {
+  transform: translateY(0);
+}
+
+.nav-logout-btn:focus-visible {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+/* Mobile: full-width in the slide-out menu */
+@media (max-width: 768px) {
+  .nav-logout-btn {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    padding: 0 1rem;
+    margin-top: 0.75rem;
+    height: 42px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+  }
+  .nav-logout-btn:hover {
+    transform: none;
+  }
 }

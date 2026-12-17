@@ -5,17 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Maintenance Schedule - University Dorm System</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="icon" href="unnamed.png" />
   </head>
-  <script src="app.js"></script>
   <body data-requires-auth="true">
     <header class="header">
       <div class="header-container">
-        <button class="hamburger" id="hamburger">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
         </button>
-
         <div class="university-info">
           <div class="logo">
             <img src="./unnamed.png" alt="University Logo" />
@@ -25,30 +31,28 @@
             <p>Dormitory Maintenance System</p>
           </div>
         </div>
-
         <nav class="nav" id="nav">
-          <a href="dashboard2.html" class="nav-link">
-            <span class="nav-icon">📊</span>
-            Home
-          </a>
-          <a href="reportissue.html" class="nav-link">
-            <span class="nav-icon">📝</span>
-            Report Issue
-          </a>
-          <a href="schedule.html" class="nav-link">
-            <span class="nav-icon">📅</span>
-            Schedule
-          </a>
-          <a href="emergency.html" class="nav-link">
-            <span class="nav-icon">🚨</span>
-            Emergency
-          </a>
-          <a href="profile.html" class="nav-link">
-            <span class="nav-icon">👤</span>
-            Profile
-          </a>
+          <a href="dashboard2.html" class="nav-link"
+            ><span class="nav-icon">📊</span
+            ><span data-i18n="nav_home">Home</span></a
+          >
+          <a href="reportissue.html" class="nav-link"
+            ><span class="nav-icon">📝</span
+            ><span data-i18n="nav_report">Report Issue</span></a
+          >
+          <a href="schedule.html" class="nav-link"
+            ><span class="nav-icon">📅</span
+            ><span data-i18n="nav_schedule">Schedule</span></a
+          >
+          <a href="emergency.html" class="nav-link"
+            ><span class="nav-icon">🚨</span
+            ><span data-i18n="nav_emergency">Emergency</span></a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span class="nav-icon">👤</span
+            ><span data-i18n="nav_profile">Profile</span></a
+          >
         </nav>
-
         <div class="nav-overlay" id="navOverlay"></div>
       </div>
     </header>
@@ -66,14 +70,18 @@
         <div class="schedule-filters card">
           <h3>Filter Schedule</h3>
           <div class="filter-controls">
-            <select class="form-control" id="filterBuilding">
+            <select
+              class="form-control"
+              id="filterBuilding"
+              aria-label="Building"
+            >
               <option value="">All Buildings</option>
               <option value="Hidase 1">Hidase 1</option>
               <option value="Hidase 2">Hidase 2</option>
               <option value="Hidase 3">Hidase 3</option>
               <option value="Hidase 4">Hidase 4</option>
             </select>
-            <select class="form-control" id="filterType">
+            <select class="form-control" id="filterType" aria-label="Type">
               <option value="">All Types</option>
               <option value="routine">Routine Maintenance</option>
               <option value="inspection">Safety Inspection</option>
@@ -85,6 +93,7 @@
               class="form-control"
               id="filterDate"
               value="2025-01-20"
+              aria-label="Date"
             />
             <button type="button" class="btn btn-primary" id="applyFilters">
               Apply Filters
@@ -96,14 +105,16 @@
           <div class="timeline-header card">
             <h3>Upcoming Maintenance Activities</h3>
             <div class="timeline-stats">
-              <span class="stat">1 Urgent</span>
-              <span class="stat">1 In Progress</span>
-              <span class="stat">2 Scheduled</span>
+              <span class="stat" id="statsVisible">4 scheduled</span>
             </div>
           </div>
-
           <div class="timeline" id="timelineList">
-            <div class="timeline-item card" data-building="Hidase 2">
+            <div
+              class="timeline-item card"
+              data-building="Hidase 2"
+              data-type="repair"
+              data-date="2025-01-20"
+            >
               <div class="timeline-marker urgent"></div>
               <div class="timeline-content">
                 <div class="timeline-header-info">
@@ -115,9 +126,9 @@
                   repair
                 </p>
                 <div class="timeline-meta">
-                  <span class="date">📅 Today, 2:00 PM - 5:00 PM</span>
-                  <span class="location">🏢 Hidase 2, 3rd Floors</span>
-                  <span class="crew">👥 Electrical Team</span>
+                  <span>📅 Today, 2:00 PM - 5:00 PM</span>
+                  <span>🏢 Hidase 2, 3rd Floors</span>
+                  <span>👥 Electrical Team</span>
                 </div>
                 <div class="timeline-actions">
                   <button type="button" class="btn btn-secondary">
@@ -130,7 +141,12 @@
               </div>
             </div>
 
-            <div class="timeline-item card" data-building="All Buildings">
+            <div
+              class="timeline-item card"
+              data-building="All Buildings"
+              data-type="inspection"
+              data-date="2025-01-18"
+            >
               <div class="timeline-marker in-progress"></div>
               <div class="timeline-content">
                 <div class="timeline-header-info">
@@ -139,9 +155,9 @@
                 </div>
                 <p>Comprehensive Water Supply system check and testing</p>
                 <div class="timeline-meta">
-                  <span class="date">📅 Jan 18-20, 9:00 AM - 4:00 PM</span>
-                  <span class="location">🏢 All Buildings</span>
-                  <span class="crew">👥 Safety Inspection Team</span>
+                  <span>📅 Jan 18-20, 9:00 AM - 4:00 PM</span>
+                  <span>🏢 All Buildings</span>
+                  <span>👥 Safety Inspection Team</span>
                 </div>
                 <div class="timeline-actions">
                   <button type="button" class="btn btn-secondary">
@@ -154,7 +170,12 @@
               </div>
             </div>
 
-            <div class="timeline-item card" data-building="All Buildings">
+            <div
+              class="timeline-item card"
+              data-building="All Buildings"
+              data-type="routine"
+              data-date="2025-01-22"
+            >
               <div class="timeline-marker scheduled"></div>
               <div class="timeline-content">
                 <div class="timeline-header-info">
@@ -163,9 +184,9 @@
                 </div>
                 <p>Daily cleaning of all buildings</p>
                 <div class="timeline-meta">
-                  <span class="date">📅 Jan 22, 8:00 AM - 12:00 PM</span>
-                  <span class="location">🏢 All Buildings</span>
-                  <span class="crew">👥 Cleaning Team</span>
+                  <span>📅 Jan 22, 8:00 AM - 12:00 PM</span>
+                  <span>🏢 All Buildings</span>
+                  <span>👥 Cleaning Team</span>
                 </div>
                 <div class="timeline-actions">
                   <button type="button" class="btn btn-secondary">
@@ -178,7 +199,12 @@
               </div>
             </div>
 
-            <div class="timeline-item card" data-building="All Buildings">
+            <div
+              class="timeline-item card"
+              data-building="All Buildings"
+              data-type="repair"
+              data-date="2025-01-25"
+            >
               <div class="timeline-marker scheduled"></div>
               <div class="timeline-content">
                 <div class="timeline-header-info">
@@ -187,9 +213,9 @@
                 </div>
                 <p>Seasonal plumbing maintenance and pipe flushing</p>
                 <div class="timeline-meta">
-                  <span class="date">📅 Jan 25, 10:00 AM - 3:00 PM</span>
-                  <span class="location">🏢 All Buildings</span>
-                  <span class="crew">👥 Plumbing Team</span>
+                  <span>📅 Jan 25, 10:00 AM - 3:00 PM</span>
+                  <span>🏢 All Buildings</span>
+                  <span>👥 Plumbing Team</span>
                 </div>
                 <div class="timeline-notes">
                   <strong>Note:</strong> Water will be temporarily shut off
@@ -205,6 +231,9 @@
                 </div>
               </div>
             </div>
+          </div>
+          <div class="no-results hidden" id="noResults">
+            No maintenance activities match your filters.
           </div>
         </div>
 
@@ -239,60 +268,41 @@
             maintenance and support services.
           </p>
         </div>
-
         <div class="footer-section">
-          <h3>Quick Links</h3>
+          <h3 data-i18n="heading_quick_links">Quick Links</h3>
           <div class="footer-links">
-            <a href="dashboard2.html" class="footer-link">
-              <i>📊</i>
-              Dashboard
-            </a>
-            <a href="reportissue.html" class="footer-link">
-              <i>📝</i>
-              Report Issue
-            </a>
-            <a href="schedule.html" class="footer-link">
-              <i>📅</i>
-              Schedule
-            </a>
-            <a href="emergency.html" class="footer-link">
-              <i>🚨</i>
-              Emergency Contacts
-            </a>
+            <a href="dashboard2.html" class="footer-link"
+              ><i>📊</i> Dashboard</a
+            >
+            <a href="reportissue.html" class="footer-link"
+              ><i>📝</i> Report Issue</a
+            >
+            <a href="schedule.html" class="footer-link"><i>📅</i> Schedule</a>
+            <a href="emergency.html" class="footer-link"
+              ><i>🚨</i> Emergency Contacts</a
+            >
           </div>
         </div>
-
         <div class="footer-section">
-          <h3>Support</h3>
+          <h3 data-i18n="heading_support">Support</h3>
           <div class="footer-links">
-            <a href="#" class="footer-link">
-              <i>❓</i>
-              Help Center
-            </a>
-            <a href="#" class="footer-link">
-              <i>📚</i>
-              Maintenance Guide
-            </a>
-            <a href="#" class="footer-link">
-              <i>👥</i>
-              Contact Staff
-            </a>
-            <a href="#" class="footer-link">
-              <i>💬</i>
-              Feedback
-            </a>
-            <a href="#" class="footer-link">
-              <i>🔧</i>
-              System Status
-            </a>
+            <a href="#" class="footer-link"
+              ><i>❓</i> <span data-i18n="footer_help">Help Center</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>📚</i>
+              <span data-i18n="footer_guide">Maintenance Guide</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>👥</i> <span data-i18n="footer_staff">Contact Staff</span></a
+            >
           </div>
         </div>
       </div>
-
       <div class="footer-bottom">
         <div class="copyright">
-          &copy; 2025 Mekelle University. All rights reserved. We really care |
-          MU-Dormitory Maintenance System v2.0
+          &copy; 2025 Mekelle University. All rights reserved. | MU-Dormitory
+          Maintenance System v2.0
         </div>
         <div class="social-links">
           <a href="#" class="social-link" title="Facebook">f</a>
@@ -306,19 +316,16 @@
       .schedule-filters {
         margin-bottom: 2rem;
       }
-
       .filter-controls {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         gap: 1rem;
         align-items: end;
       }
-
       .timeline-stats {
         display: flex;
         gap: 2rem;
       }
-
       .stat {
         padding: 0.5rem 1rem;
         background: rgba(74, 144, 226, 0.1);
@@ -326,23 +333,16 @@
         font-weight: 600;
         color: var(--medium-blue);
       }
-
       .timeline {
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
       }
-
       .timeline-item {
         display: flex;
         gap: 1.5rem;
         position: relative;
       }
-
-      .timeline-item.hidden {
-        display: none;
-      }
-
       .timeline-marker {
         width: 16px;
         height: 16px;
@@ -350,42 +350,30 @@
         margin-top: 0.5rem;
         flex-shrink: 0;
       }
-
       .timeline-marker.urgent {
         background: var(--accent-color);
       }
-
       .timeline-marker.in-progress {
         background: var(--secondary-color);
       }
-
       .timeline-marker.scheduled {
         background: var(--warning-color);
       }
-
       .timeline-content {
         flex: 1;
       }
-
       .timeline-header-info {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         margin-bottom: 1rem;
       }
-
-      .timeline-header-info h4 {
-        color: var(--dark-text);
-        margin: 0;
-      }
-
       .timeline-meta {
         display: flex;
         gap: 1.5rem;
         margin: 1rem 0;
         flex-wrap: wrap;
       }
-
       .timeline-meta span {
         display: flex;
         align-items: center;
@@ -393,7 +381,6 @@
         color: var(--light-text);
         font-size: 0.9rem;
       }
-
       .timeline-notes {
         background: #fff3cd;
         padding: 1rem;
@@ -401,17 +388,14 @@
         margin: 1rem 0;
         border-left: 4px solid var(--warning-color);
       }
-
       .timeline-actions {
         display: flex;
         gap: 1rem;
         margin-top: 1.5rem;
       }
-
       .maintenance-calendar {
         margin-top: 2rem;
       }
-
       .calendar-placeholder {
         background: #f8f9fa;
         padding: 2rem;
@@ -419,65 +403,106 @@
         text-align: center;
         margin: 1.5rem 0;
       }
-
       .calendar-grid {
         max-width: 400px;
         margin: 0 auto;
       }
-
       .calendar-month {
         font-size: 1.2rem;
         font-weight: 600;
         margin-bottom: 1rem;
-        color: var(--dark-text);
       }
-
       .calendar-days {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
         gap: 0.5rem;
       }
-
       .day {
         padding: 0.8rem;
         border-radius: var(--border-radius);
         background: var(--white);
         border: 1px solid #e2e8f0;
       }
-
       .maintenance-day {
         background: var(--medium-blue);
         color: var(--white);
         border-color: var(--medium-blue);
         cursor: pointer;
       }
-
       .calendar-note {
         text-align: center;
         color: var(--light-text);
         font-style: italic;
         margin-top: 1rem;
       }
-
       @media (max-width: 768px) {
         .filter-controls {
           grid-template-columns: 1fr;
         }
-
         .timeline-header-info {
           flex-direction: column;
           gap: 1rem;
         }
-
         .timeline-meta {
           flex-direction: column;
           gap: 0.5rem;
         }
-
         .timeline-actions {
           flex-direction: column;
         }
       }
     </style>
+
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const applyBtn = document.getElementById("applyFilters");
+        const filterBuilding = document.getElementById("filterBuilding");
+        const filterType = document.getElementById("filterType");
+        const filterDate = document.getElementById("filterDate");
+        const items = document.querySelectorAll("#timelineList .timeline-item");
+        const noResults = document.getElementById("noResults");
+        const statsVisible = document.getElementById("statsVisible");
+
+        function applyFilters() {
+          const b = filterBuilding.value;
+          const ty = filterType.value;
+          const d = filterDate.value;
+          let visible = 0;
+
+          items.forEach(function (item) {
+            const itemBuilding = item.getAttribute("data-building") || "";
+            const itemType = item.getAttribute("data-type") || "";
+            const itemDate = item.getAttribute("data-date") || "";
+
+            const buildingOk =
+              !b || itemBuilding === b || itemBuilding === "All Buildings";
+            const typeOk = !ty || itemType === ty;
+            const dateOk = !d || itemDate >= d;
+
+            if (buildingOk && typeOk && dateOk) {
+              item.classList.remove("hidden");
+              visible++;
+            } else {
+              item.classList.add("hidden");
+            }
+          });
+
+          noResults.classList.toggle("hidden", visible > 0);
+          statsVisible.textContent = visible + " scheduled";
+        }
+
+        applyBtn.addEventListener("click", applyFilters);
+        filterBuilding.addEventListener("change", applyFilters);
+        filterType.addEventListener("change", applyFilters);
+        filterDate.addEventListener("change", applyFilters);
+
+        document.querySelectorAll(".maintenance-day").forEach(function (day) {
+          day.addEventListener("click", function () {
+            alert("Scheduled maintenance on January " + day.textContent.trim());
+          });
+        });
+      });
+    </script>
   </body>
 </html>

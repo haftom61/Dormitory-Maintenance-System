@@ -5,16 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Profile - University Dorm System</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="icon" href="unnamed.png" />
   </head>
   <body data-requires-auth="true">
     <header class="header">
       <div class="header-container">
-        <button class="hamburger" id="hamburger">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
         </button>
-
         <div class="university-info">
           <div class="logo">
             <img src="./unnamed.png" alt="University Logo" />
@@ -24,25 +31,28 @@
             <p>Dormitory Maintenance System</p>
           </div>
         </div>
-
         <nav class="nav" id="nav">
           <a href="dashboard2.html" class="nav-link"
-            ><span class="nav-icon">📊</span> Home</a
+            ><span class="nav-icon">📊</span
+            ><span data-i18n="nav_home">Home</span></a
           >
           <a href="reportissue.html" class="nav-link"
-            ><span class="nav-icon">📝</span> Report Issue</a
+            ><span class="nav-icon">📝</span
+            ><span data-i18n="nav_report">Report Issue</span></a
           >
           <a href="schedule.html" class="nav-link"
-            ><span class="nav-icon">📅</span> Schedule</a
+            ><span class="nav-icon">📅</span
+            ><span data-i18n="nav_schedule">Schedule</span></a
           >
           <a href="emergency.html" class="nav-link"
-            ><span class="nav-icon">🚨</span> Emergency</a
+            ><span class="nav-icon">🚨</span
+            ><span data-i18n="nav_emergency">Emergency</span></a
           >
           <a href="profile.html" class="nav-link"
-            ><span class="nav-icon">👤</span> Profile</a
+            ><span class="nav-icon">👤</span
+            ><span data-i18n="nav_profile">Profile</span></a
           >
         </nav>
-
         <div class="nav-overlay" id="navOverlay"></div>
       </div>
     </header>
@@ -55,7 +65,6 @@
         </div>
 
         <div class="grid" style="grid-template-columns: 1fr 2fr; gap: 1.5rem">
-          <!-- Sidebar -->
           <div class="sidebar">
             <div class="card">
               <div class="profile-summary text-center">
@@ -65,38 +74,48 @@
                 <p class="profile-id" id="profileId">ID: —</p>
                 <div class="profile-stats">
                   <div class="profile-stat">
-                    <strong id="statTotal">0</strong>
-                    <span>Total Reports</span>
+                    <strong id="statTotal">0</strong><span>Total Reports</span>
                   </div>
                   <div class="profile-stat">
-                    <strong id="statResolved">0</strong>
-                    <span>Resolved</span>
+                    <strong id="statResolved">0</strong><span>Resolved</span>
                   </div>
                 </div>
               </div>
             </div>
-
             <div class="card">
-              <h3>Quick Links</h3>
+              <h3 data-i18n="heading_quick_links">Quick Links</h3>
               <nav class="profile-nav">
-                <a href="#personal" class="nav-link active">👤 Personal Info</a>
-                <a href="#dorm" class="nav-link">🏢 Dorm Details</a>
-                <a href="#notifications" class="nav-link">🔔 Notifications</a>
+                <a href="#personal" class="nav-link active"
+                  >👤 <span data-i18n="heading_personal">Personal Info</span></a
+                >
+                <a href="#dorm" class="nav-link"
+                  >🏢 <span data-i18n="heading_dorm">Dorm Details</span></a
+                >
+                <a href="#notifications" class="nav-link"
+                  >🔔
+                  <span data-i18n="heading_notifications"
+                    >Notifications</span
+                  ></a
+                >
               </nav>
             </div>
           </div>
 
-          <!-- Main Content -->
           <div class="main-content-area">
             <div class="card" id="personal">
               <div class="card-header">
-                <h3 class="card-title">Personal Information</h3>
+                <h3 class="card-title" data-i18n="heading_personal">
+                  Personal Information
+                </h3>
                 <p class="card-subtitle">Update your basic profile details</p>
               </div>
               <form class="profile-form" id="profileForm">
                 <div class="form-row">
                   <div class="form-group">
-                    <label class="form-label" for="firstName"
+                    <label
+                      class="form-label"
+                      for="firstName"
+                      data-i18n="form_first_name"
                       >First Name *</label
                     >
                     <input
@@ -108,7 +127,12 @@
                     />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="lastName">Last Name *</label>
+                    <label
+                      class="form-label"
+                      for="lastName"
+                      data-i18n="form_last_name"
+                      >Last Name *</label
+                    >
                     <input
                       type="text"
                       class="form-control"
@@ -118,10 +142,9 @@
                     />
                   </div>
                 </div>
-
                 <div class="form-row">
                   <div class="form-group">
-                    <label class="form-label" for="email"
+                    <label class="form-label" for="email" data-i18n="form_email"
                       >Email Address *</label
                     >
                     <input
@@ -133,7 +156,9 @@
                     />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="phone">Phone Number</label>
+                    <label class="form-label" for="phone" data-i18n="form_phone"
+                      >Phone Number</label
+                    >
                     <input
                       type="tel"
                       class="form-control"
@@ -142,10 +167,14 @@
                     />
                   </div>
                 </div>
-
                 <div class="form-row">
                   <div class="form-group">
-                    <label class="form-label" for="studentId">Student ID</label>
+                    <label
+                      class="form-label"
+                      for="studentId"
+                      data-i18n="form_student_id"
+                      >Student ID</label
+                    >
                     <input
                       type="text"
                       class="form-control"
@@ -155,7 +184,9 @@
                     />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="major">Major</label>
+                    <label class="form-label" for="major" data-i18n="form_major"
+                      >Major</label
+                    >
                     <input
                       type="text"
                       class="form-control"
@@ -164,27 +195,40 @@
                     />
                   </div>
                 </div>
-
                 <div class="card-actions">
-                  <button type="submit" class="btn btn-primary">
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    data-i18n="btn_save"
+                  >
                     Save Changes
                   </button>
-                  <button type="reset" class="btn btn-secondary">Cancel</button>
+                  <button
+                    type="reset"
+                    class="btn btn-secondary"
+                    data-i18n="btn_cancel"
+                  >
+                    Cancel
+                  </button>
                 </div>
               </form>
             </div>
 
             <div class="card" id="dorm">
               <div class="card-header">
-                <h3 class="card-title">Dormitory Information</h3>
+                <h3 class="card-title" data-i18n="heading_dorm">
+                  Dormitory Information
+                </h3>
                 <p class="card-subtitle">Your current accommodation details</p>
               </div>
               <div class="dorm-info-grid">
                 <div class="info-item">
-                  <strong>Building:</strong> <span id="dormBuilding">—</span>
+                  <strong data-i18n="form_building">Building:</strong>
+                  <span id="dormBuilding">—</span>
                 </div>
                 <div class="info-item">
-                  <strong>Room Number:</strong> <span id="dormRoom">—</span>
+                  <strong data-i18n="form_room">Room:</strong>
+                  <span id="dormRoom">—</span>
                 </div>
                 <div class="info-item">
                   <strong>Floor:</strong> <span id="dormFloor">—</span>
@@ -206,7 +250,9 @@
 
             <div class="card" id="notifications">
               <div class="card-header">
-                <h3 class="card-title">Notification Preferences</h3>
+                <h3 class="card-title" data-i18n="heading_notifications">
+                  Notification Preferences
+                </h3>
                 <p class="card-subtitle">
                   Choose how you want to receive updates
                 </p>
@@ -217,20 +263,22 @@
                     <h4>Email Notifications</h4>
                     <p>Receive updates via email</p>
                   </div>
-                  <label class="switch">
-                    <input type="checkbox" id="prefEmail" checked />
-                    <span class="slider"></span>
-                  </label>
+                  <label class="switch"
+                    ><input type="checkbox" id="prefEmail" checked /><span
+                      class="slider"
+                    ></span
+                  ></label>
                 </div>
                 <div class="setting-item">
                   <div class="setting-info">
                     <h4>SMS Alerts</h4>
                     <p>Get urgent updates via text</p>
                   </div>
-                  <label class="switch">
-                    <input type="checkbox" id="prefSms" checked />
-                    <span class="slider"></span>
-                  </label>
+                  <label class="switch"
+                    ><input type="checkbox" id="prefSms" checked /><span
+                      class="slider"
+                    ></span
+                  ></label>
                 </div>
               </div>
             </div>
@@ -249,7 +297,7 @@
           </p>
         </div>
         <div class="footer-section">
-          <h3>Quick Links</h3>
+          <h3 data-i18n="heading_quick_links">Quick Links</h3>
           <div class="footer-links">
             <a href="dashboard2.html" class="footer-link"
               ><i>📊</i> Dashboard</a
@@ -264,20 +312,25 @@
           </div>
         </div>
         <div class="footer-section">
-          <h3>Support</h3>
+          <h3 data-i18n="heading_support">Support</h3>
           <div class="footer-links">
-            <a href="#" class="footer-link"><i>❓</i> Help Center</a>
-            <a href="#" class="footer-link"><i>📚</i> Maintenance Guide</a>
-            <a href="#" class="footer-link"><i>👥</i> Contact Staff</a>
-            <a href="#" class="footer-link"><i>💬</i> Feedback</a>
-            <a href="#" class="footer-link"><i>🔧</i> System Status</a>
+            <a href="#" class="footer-link"
+              ><i>❓</i> <span data-i18n="footer_help">Help Center</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>📚</i>
+              <span data-i18n="footer_guide">Maintenance Guide</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>👥</i> <span data-i18n="footer_staff">Contact Staff</span></a
+            >
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <div class="copyright">
-          &copy; 2025 Mekelle University. All rights reserved. We really care |
-          MU-Dormitory Maintenance System v2.0
+          &copy; 2025 Mekelle University. All rights reserved. | MU-Dormitory
+          Maintenance System v2.0
         </div>
         <div class="social-links">
           <a href="#" class="social-link" title="Facebook">f</a>
@@ -411,7 +464,6 @@
       input:checked + .slider:before {
         transform: translateX(26px);
       }
-
       @media (max-width: 768px) {
         .grid {
           grid-template-columns: 1fr !important;
@@ -437,7 +489,6 @@
         const user = Auth.current();
         if (!user) return;
 
-        // ---- Populate header card ----
         const initials =
           (user.firstName || "?").charAt(0).toUpperCase() +
           (user.lastName || "?").charAt(0).toUpperCase();
@@ -449,12 +500,10 @@
         document.getElementById("profileId").textContent =
           "ID: " + (user.id || "—");
 
-        // ---- Populate stats ----
         const stats = Tickets.statsFor(user.id);
         document.getElementById("statTotal").textContent = stats.total;
         document.getElementById("statResolved").textContent = stats.resolved;
 
-        // ---- Populate form ----
         document.getElementById("firstName").value = user.firstName || "";
         document.getElementById("lastName").value = user.lastName || "";
         document.getElementById("email").value = user.email || "";
@@ -462,7 +511,6 @@
         document.getElementById("studentId").value = user.id || "";
         document.getElementById("major").value = user.major || "";
 
-        // ---- Dorm info ----
         document.getElementById("dormBuilding").textContent =
           user.building || "—";
         document.getElementById("dormRoom").textContent = user.room || "—";
@@ -470,7 +518,6 @@
         document.getElementById("dormRoomType").textContent =
           user.roomType || "—";
 
-        // ---- Notification prefs ----
         const prefs = DB.get("mu_prefs_" + user.id, { email: true, sms: true });
         document.getElementById("prefEmail").checked = prefs.email !== false;
         document.getElementById("prefSms").checked = prefs.sms !== false;
@@ -492,7 +539,6 @@
             UI.toast("Preferences updated");
           });
 
-        // ---- Save profile ----
         document
           .getElementById("profileForm")
           .addEventListener("submit", function (e) {
@@ -514,15 +560,11 @@
             }
           });
 
-        // ---- Room change request ----
         document
           .getElementById("roomChangeBtn")
           .addEventListener("click", function () {
-            const newRoom = prompt(
-              'Describe the room change you need (e.g., "Move from Hidase 2 Room 32 to Hidase 3 Room 12"):',
-            );
+            const newRoom = prompt("Describe the room change you need:");
             if (!newRoom || !newRoom.trim()) return;
-
             const ticket = Tickets.add({
               userId: user.id,
               type: "room-change",
@@ -541,11 +583,10 @@
             }, 800);
           });
 
-        // ---- Sidebar quick links ----
         document
           .querySelectorAll(".profile-nav .nav-link")
           .forEach(function (link) {
-            link.addEventListener("click", function (e) {
+            link.addEventListener("click", function () {
               document
                 .querySelectorAll(".profile-nav .nav-link")
                 .forEach(function (l) {

@@ -5,16 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Queue - University Dorm System</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="icon" href="unnamed.png" />
   </head>
   <body data-requires-staff="true">
     <header class="header">
       <div class="header-container">
-        <button class="hamburger" id="hamburger">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
         </button>
-
         <div class="university-info">
           <div class="logo">
             <img src="./unnamed.png" alt="University Logo" />
@@ -24,30 +31,28 @@
             <p>Dormitory Maintenance System</p>
           </div>
         </div>
-
         <nav class="nav" id="nav">
-          <a href="dashboard2.html" class="nav-link">
-            <span class="nav-icon">📊</span>
-            Home
-          </a>
-          <a href="reportissue.html" class="nav-link">
-            <span class="nav-icon">📝</span>
-            Report Issue
-          </a>
-          <a href="schedule.html" class="nav-link">
-            <span class="nav-icon">📅</span>
-            Schedule
-          </a>
-          <a href="emergency.html" class="nav-link">
-            <span class="nav-icon">🚨</span>
-            Emergency
-          </a>
-          <a href="profile.html" class="nav-link">
-            <span class="nav-icon">👤</span>
-            Profile
-          </a>
+          <a href="dashboard2.html" class="nav-link"
+            ><span class="nav-icon">📊</span
+            ><span data-i18n="nav_home">Home</span></a
+          >
+          <a href="reportissue.html" class="nav-link"
+            ><span class="nav-icon">📝</span
+            ><span data-i18n="nav_report">Report Issue</span></a
+          >
+          <a href="schedule.html" class="nav-link"
+            ><span class="nav-icon">📅</span
+            ><span data-i18n="nav_schedule">Schedule</span></a
+          >
+          <a href="emergency.html" class="nav-link"
+            ><span class="nav-icon">🚨</span
+            ><span data-i18n="nav_emergency">Emergency</span></a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span class="nav-icon">👤</span
+            ><span data-i18n="nav_profile">Profile</span></a
+          >
         </nav>
-
         <div class="nav-overlay" id="navOverlay"></div>
       </div>
     </header>
@@ -61,24 +66,47 @@
 
         <div class="admin-stat-grid" id="adminStats"></div>
 
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <h3 data-i18n="chart_buildings">Tickets by Building</h3>
+            <div class="chart-container">
+              <canvas id="buildingChart"></canvas>
+            </div>
+          </div>
+          <div class="card chart-card">
+            <h3 data-i18n="chart_status">Status Distribution</h3>
+            <div class="chart-container">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+        </div>
+
         <div class="card">
           <h3>Filters</h3>
           <div class="admin-filters">
-            <select class="form-control" id="filterBuilding">
+            <select
+              class="form-control"
+              id="filterBuilding"
+              aria-label="Building"
+            >
               <option value="">All Buildings</option>
               <option value="Hidase 1">Hidase 1</option>
               <option value="Hidase 2">Hidase 2</option>
               <option value="Hidase 3">Hidase 3</option>
               <option value="Hidase 4">Hidase 4</option>
             </select>
-            <select class="form-control" id="filterStatus">
+            <select class="form-control" id="filterStatus" aria-label="Status">
               <option value="">All Statuses</option>
               <option value="pending">Pending</option>
               <option value="in-progress">In Progress</option>
               <option value="resolved">Resolved</option>
               <option value="cancelled">Cancelled</option>
             </select>
-            <select class="form-control" id="filterUrgency">
+            <select
+              class="form-control"
+              id="filterUrgency"
+              aria-label="Urgency"
+            >
               <option value="">All Urgencies</option>
               <option value="emergency">Emergency</option>
               <option value="high">High</option>
@@ -94,9 +122,7 @@
           </div>
         </div>
 
-        <div class="card">
-          <div id="ticketsContainer"></div>
-        </div>
+        <div class="card"><div id="ticketsContainer"></div></div>
       </div>
     </main>
 
@@ -110,7 +136,7 @@
           </p>
         </div>
         <div class="footer-section">
-          <h3>Quick Links</h3>
+          <h3 data-i18n="heading_quick_links">Quick Links</h3>
           <div class="footer-links">
             <a href="dashboard2.html" class="footer-link"
               ><i>📊</i> Dashboard</a
@@ -125,18 +151,25 @@
           </div>
         </div>
         <div class="footer-section">
-          <h3>Support</h3>
+          <h3 data-i18n="heading_support">Support</h3>
           <div class="footer-links">
-            <a href="#" class="footer-link"><i>❓</i> Help Center</a>
-            <a href="#" class="footer-link"><i>📚</i> Maintenance Guide</a>
-            <a href="#" class="footer-link"><i>👥</i> Contact Staff</a>
+            <a href="#" class="footer-link"
+              ><i>❓</i> <span data-i18n="footer_help">Help Center</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>📚</i>
+              <span data-i18n="footer_guide">Maintenance Guide</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>👥</i> <span data-i18n="footer_staff">Contact Staff</span></a
+            >
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <div class="copyright">
-          &copy; 2025 Mekelle University. All rights reserved. We really care |
-          MU-Dormitory Maintenance System v2.0
+          &copy; 2025 Mekelle University. All rights reserved. | MU-Dormitory
+          Maintenance System v2.0
         </div>
         <div class="social-links">
           <a href="#" class="social-link" title="Facebook">f</a>
@@ -146,6 +179,124 @@
       </div>
     </footer>
 
+    <style>
+      .admin-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .admin-stat {
+        padding: 1rem 1.25rem;
+        background: white;
+        border-radius: 8px;
+        border-left: 4px solid var(--medium-blue);
+        box-shadow: var(--shadow);
+      }
+      .admin-stat .stat-label {
+        font-size: 0.75rem;
+        color: var(--light-text);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .admin-stat .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--dark-text);
+        margin-top: 0.25rem;
+        line-height: 1.1;
+      }
+      .admin-filters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+      }
+      .tickets-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      .tickets-table th {
+        text-align: left;
+        padding: 0.75rem;
+        background: #f8fafc;
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--light-text);
+        border-bottom: 2px solid #e2e8f0;
+      }
+      .tickets-table td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #f1f3f4;
+        vertical-align: middle;
+      }
+      .tickets-table tr:hover td {
+        background: #f8fafc;
+      }
+      .tickets-table .ticket-link {
+        color: var(--medium-blue);
+        text-decoration: none;
+        font-weight: 600;
+        font-family: monospace;
+        font-size: 0.85rem;
+      }
+      .tickets-table .ticket-link:hover {
+        text-decoration: underline;
+      }
+      .table-actions {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .table-actions .btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+        box-shadow: none;
+      }
+      .status-select {
+        padding: 0.4rem 0.6rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        background: white;
+        cursor: pointer;
+      }
+      @media (max-width: 768px) {
+        .tickets-table thead {
+          display: none;
+        }
+        .tickets-table,
+        .tickets-table tbody,
+        .tickets-table tr,
+        .tickets-table td {
+          display: block;
+          width: 100%;
+        }
+        .tickets-table tr {
+          margin-bottom: 1rem;
+          border: 1px solid #e2e8f0;
+          border-radius: 8px;
+          padding: 0.5rem;
+        }
+        .tickets-table td {
+          border: none;
+          padding: 0.5rem;
+        }
+        .tickets-table td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 0.7rem;
+          text-transform: uppercase;
+          color: var(--light-text);
+          margin-bottom: 0.25rem;
+        }
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="app.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
@@ -165,13 +316,19 @@
             '<div class="admin-stat"><div class="stat-label">Total</div><div class="stat-value">' +
             s.total +
             "</div></div>" +
-            '<div class="admin-stat"><div class="stat-label">Pending</div><div class="stat-value">' +
+            '<div class="admin-stat"><div class="stat-label">' +
+            t("status_pending") +
+            '</div><div class="stat-value">' +
             s.pending +
             "</div></div>" +
-            '<div class="admin-stat"><div class="stat-label">In Progress</div><div class="stat-value">' +
+            '<div class="admin-stat"><div class="stat-label">' +
+            t("status_in_progress") +
+            '</div><div class="stat-value">' +
             s.inProgress +
             "</div></div>" +
-            '<div class="admin-stat"><div class="stat-label">Resolved</div><div class="stat-value">' +
+            '<div class="admin-stat"><div class="stat-label">' +
+            t("status_resolved") +
+            '</div><div class="stat-value">' +
             s.resolved +
             "</div></div>" +
             '<div class="admin-stat"><div class="stat-label">Avg Response</div><div class="stat-value">' +
@@ -179,17 +336,99 @@
             "</div></div>";
         }
 
+        function renderCharts() {
+          if (typeof Chart === "undefined") {
+            document
+              .querySelectorAll(".chart-container")
+              .forEach(function (el) {
+                el.innerHTML =
+                  '<p style="text-align:center;padding:2rem;color:var(--light-text);">Charts require an internet connection.</p>';
+              });
+            return;
+          }
+          const all = Tickets.all();
+          const buildings = {};
+          all.forEach(function (tk) {
+            const b = tk.building || "Unspecified";
+            buildings[b] = (buildings[b] || 0) + 1;
+          });
+          const s = Tickets.statsFor(null);
+
+          // Destroy existing charts if present
+          if (window._buildingChart) window._buildingChart.destroy();
+          if (window._statusChart) window._statusChart.destroy();
+
+          window._buildingChart = new Chart(
+            document.getElementById("buildingChart"),
+            {
+              type: "bar",
+              data: {
+                labels: Object.keys(buildings).length
+                  ? Object.keys(buildings)
+                  : ["No data"],
+                datasets: [
+                  {
+                    label: "Tickets",
+                    data: Object.keys(buildings).length
+                      ? Object.values(buildings)
+                      : [0],
+                    backgroundColor: "#4a90e2",
+                    borderRadius: 6,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+              },
+            },
+          );
+
+          window._statusChart = new Chart(
+            document.getElementById("statusChart"),
+            {
+              type: "doughnut",
+              data: {
+                labels: [
+                  t("status_pending"),
+                  t("status_in_progress"),
+                  t("status_resolved"),
+                  t("status_cancelled"),
+                ],
+                datasets: [
+                  {
+                    data: [s.pending, s.inProgress, s.resolved, s.cancelled],
+                    backgroundColor: [
+                      "#f39c12",
+                      "#4a90e2",
+                      "#27ae60",
+                      "#95a5a6",
+                    ],
+                    borderWidth: 0,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+              },
+            },
+          );
+        }
+
         function getFilteredTickets() {
           let list = Tickets.all();
-          const b = filterBuilding.value;
-          const st = filterStatus.value;
-          const u = filterUrgency.value;
-          const q = filterSearch.value.trim().toLowerCase();
-
+          const b = filterBuilding.value,
+            st = filterStatus.value;
+          const u = filterUrgency.value,
+            q = filterSearch.value.trim().toLowerCase();
           if (b) list = list.filter((t) => t.building === b);
           if (st) list = list.filter((t) => t.status === st);
           if (u) list = list.filter((t) => t.urgency === u);
-          if (q) {
+          if (q)
             list = list.filter(
               (t) =>
                 (t.id || "").toLowerCase().includes(q) ||
@@ -197,7 +436,6 @@
                 (t.room || "").toLowerCase().includes(q) ||
                 (t.description || "").toLowerCase().includes(q),
             );
-          }
           return list;
         }
 
@@ -208,8 +446,7 @@
               '<div class="empty-state">' +
               '<div class="empty-icon">📭</div>' +
               "<h3>No tickets match your filters</h3>" +
-              "<p>Try clearing the filters or search.</p>" +
-              "</div>";
+              "<p>Try clearing the filters or search.</p></div>";
             return;
           }
 
@@ -218,60 +455,66 @@
             "<th>ID</th><th>Title</th><th>Building / Room</th><th>Urgency</th><th>Status</th><th>Updated</th><th>Actions</th>" +
             "</tr></thead><tbody>";
 
-          list.forEach(function (t) {
+          list.forEach(function (tk) {
             html +=
               "<tr>" +
               '<td data-label="ID"><a class="ticket-link" href="ticket.html?id=' +
-              t.id +
+              tk.id +
               '">' +
-              UI.escape(t.id) +
+              UI.escape(tk.id) +
               "</a></td>" +
               '<td data-label="Title">' +
-              UI.escape(t.title) +
+              UI.escape(tk.title) +
               "</td>" +
               '<td data-label="Location">' +
-              UI.escape(t.building) +
+              UI.escape(tk.building) +
               " / " +
-              UI.escape(t.room) +
+              UI.escape(tk.room) +
               "</td>" +
               '<td data-label="Urgency">' +
-              UI.formatUrgency(t.urgency) +
+              UI.formatUrgency(tk.urgency) +
               "</td>" +
               '<td data-label="Status"><span class="status status-' +
-              t.status +
+              tk.status +
               '">' +
-              UI.formatStatus(t.status) +
+              UI.formatStatus(tk.status) +
               "</span></td>" +
               '<td data-label="Updated">' +
-              UI.timeAgo(t.updatedAt) +
+              UI.timeAgo(tk.updatedAt) +
               "</td>" +
               '<td data-label="Actions"><div class="table-actions">' +
               '<select class="status-select" data-ticket-id="' +
-              t.id +
+              tk.id +
               '">' +
               '<option value="pending"' +
-              (t.status === "pending" ? " selected" : "") +
-              ">Pending</option>" +
+              (tk.status === "pending" ? " selected" : "") +
+              ">" +
+              t("status_pending") +
+              "</option>" +
               '<option value="in-progress"' +
-              (t.status === "in-progress" ? " selected" : "") +
-              ">In Progress</option>" +
+              (tk.status === "in-progress" ? " selected" : "") +
+              ">" +
+              t("status_in_progress") +
+              "</option>" +
               '<option value="resolved"' +
-              (t.status === "resolved" ? " selected" : "") +
-              ">Resolved</option>" +
+              (tk.status === "resolved" ? " selected" : "") +
+              ">" +
+              t("status_resolved") +
+              "</option>" +
               "</select>" +
               '<button type="button" class="btn btn-secondary" data-note-id="' +
-              t.id +
+              tk.id +
               '">Add Note</button>' +
               '<a class="btn btn-secondary" href="ticket.html?id=' +
-              t.id +
-              '">View</a>' +
-              "</div></td>" +
-              "</tr>";
+              tk.id +
+              '">' +
+              t("btn_view") +
+              "</a>" +
+              "</div></td></tr>";
           });
           html += "</tbody></table>";
           container.innerHTML = html;
 
-          // Attach status change handlers
           container.querySelectorAll(".status-select").forEach(function (sel) {
             sel.addEventListener("change", function () {
               const id = sel.dataset.ticketId;
@@ -279,11 +522,11 @@
               Tickets.updateStatus(id, newStatus);
               UI.toast("Status updated to " + UI.formatStatus(newStatus));
               renderStats();
+              renderCharts();
               renderTable();
             });
           });
 
-          // Attach note handlers
           container.querySelectorAll("[data-note-id]").forEach(function (btn) {
             btn.addEventListener("click", function () {
               const id = btn.dataset.noteId;
@@ -303,6 +546,7 @@
         filterSearch.addEventListener("input", renderTable);
 
         renderStats();
+        renderCharts();
         renderTable();
       });
     </script>

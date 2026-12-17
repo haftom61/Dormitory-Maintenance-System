@@ -5,17 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Emergency Contacts - University Dorm System</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="icon" href="unnamed.png" />
   </head>
-  <script src="app.js"></script>
   <body data-requires-auth="true">
     <header class="header">
       <div class="header-container">
-        <button class="hamburger" id="hamburger">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
         </button>
-
         <div class="university-info">
           <div class="logo">
             <img src="./unnamed.png" alt="University Logo" />
@@ -25,30 +31,28 @@
             <p>Dormitory Maintenance System</p>
           </div>
         </div>
-
         <nav class="nav" id="nav">
-          <a href="dashboard2.html" class="nav-link">
-            <span class="nav-icon">📊</span>
-            Home
-          </a>
-          <a href="reportissue.html" class="nav-link">
-            <span class="nav-icon">📝</span>
-            Report Issue
-          </a>
-          <a href="schedule.html" class="nav-link">
-            <span class="nav-icon">📅</span>
-            Schedule
-          </a>
-          <a href="emergency.html" class="nav-link">
-            <span class="nav-icon">🚨</span>
-            Emergency
-          </a>
-          <a href="profile.html" class="nav-link">
-            <span class="nav-icon">👤</span>
-            Profile
-          </a>
+          <a href="dashboard2.html" class="nav-link"
+            ><span class="nav-icon">📊</span
+            ><span data-i18n="nav_home">Home</span></a
+          >
+          <a href="reportissue.html" class="nav-link"
+            ><span class="nav-icon">📝</span
+            ><span data-i18n="nav_report">Report Issue</span></a
+          >
+          <a href="schedule.html" class="nav-link"
+            ><span class="nav-icon">📅</span
+            ><span data-i18n="nav_schedule">Schedule</span></a
+          >
+          <a href="emergency.html" class="nav-link"
+            ><span class="nav-icon">🚨</span
+            ><span data-i18n="nav_emergency">Emergency</span></a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span class="nav-icon">👤</span
+            ><span data-i18n="nav_profile">Profile</span></a
+          >
         </nav>
-
         <div class="nav-overlay" id="navOverlay"></div>
       </div>
     </header>
@@ -79,13 +83,16 @@
             </div>
             <div class="emergency-details">
               <div class="contact-number">
-                <span class="number">+251902493252</span>
-                <span class="label">Tariku</span>
+                <span class="number">+251902493252</span
+                ><span class="label">Tariku</span>
               </div>
               <p>For Emergency Only</p>
             </div>
             <div class="emergency-actions">
-              <a href="tel:+251902493252" class="btn btn-primary emergency-call"
+              <a
+                href="tel:+251902493252"
+                class="btn btn-primary emergency-call"
+                data-i18n="btn_call_now"
                 >Call Now</a
               >
               <button type="button" class="btn btn-secondary">
@@ -104,13 +111,16 @@
             </div>
             <div class="emergency-details">
               <div class="contact-number">
-                <span class="number">+251914040423</span>
-                <span class="label">Zinaw Alemayu</span>
+                <span class="number">+251914040423</span
+                ><span class="label">Zinaw Alemayu</span>
               </div>
               <p>For urgent maintenance issues after regular business hours</p>
             </div>
             <div class="emergency-actions">
-              <a href="tel:+251914040423" class="btn btn-primary emergency-call"
+              <a
+                href="tel:+251914040423"
+                class="btn btn-primary emergency-call"
+                data-i18n="btn_call_now"
                 >Call Now</a
               >
               <button type="button" class="btn btn-secondary">
@@ -129,8 +139,8 @@
             </div>
             <div class="emergency-details">
               <div class="contact-number">
-                <span class="number">+251914010510</span>
-                <span class="label">Adissu Geremedhin</span>
+                <span class="number">+251914010510</span
+                ><span class="label">Adissu Geremedhin</span>
               </div>
               <p>
                 For major water leaks, flooding, burst pipes, or complete water
@@ -138,7 +148,10 @@
               </p>
             </div>
             <div class="emergency-actions">
-              <a href="tel:+251914010510" class="btn btn-primary emergency-call"
+              <a
+                href="tel:+251914010510"
+                class="btn btn-primary emergency-call"
+                data-i18n="btn_call_now"
                 >Call Now</a
               >
               <button type="button" class="btn btn-secondary">
@@ -157,8 +170,8 @@
             </div>
             <div class="emergency-details">
               <div class="contact-number">
-                <span class="number">+251914704973</span>
-                <span class="label">Birhanu Gebrehiwot</span>
+                <span class="number">+251914704973</span
+                ><span class="label">Birhanu Gebrehiwot</span>
               </div>
               <p>
                 For power outages, electrical sparks, burning smells, or exposed
@@ -166,7 +179,10 @@
               </p>
             </div>
             <div class="emergency-actions">
-              <a href="tel:+251914704973" class="btn btn-primary emergency-call"
+              <a
+                href="tel:+251914704973"
+                class="btn btn-primary emergency-call"
+                data-i18n="btn_call_now"
                 >Call Now</a
               >
               <button type="button" class="btn btn-secondary">
@@ -185,13 +201,16 @@
             </div>
             <div class="emergency-details">
               <div class="contact-number">
-                <span class="number">+251914486887</span>
-                <span class="label">Haftamu Hagos</span>
+                <span class="number">+251914486887</span
+                ><span class="label">Haftamu Hagos</span>
               </div>
               <p>For dormitory placement and coordination issues</p>
             </div>
             <div class="emergency-actions">
-              <a href="tel:+251914486887" class="btn btn-primary emergency-call"
+              <a
+                href="tel:+251914486887"
+                class="btn btn-primary emergency-call"
+                data-i18n="btn_call_now"
                 >Call Now</a
               >
               <button type="button" class="btn btn-secondary">
@@ -210,15 +229,18 @@
             </div>
             <div class="emergency-details">
               <div class="contact-number">
-                <span class="number">(555) 011-LOCK</span>
-                <span class="label">Available: 7 AM - 11 PM</span>
+                <span class="number">(555) 011-LOCK</span
+                ><span class="label">Available: 7 AM - 11 PM</span>
               </div>
               <p>
                 For emergency lockout situations when locked out of your room
               </p>
             </div>
             <div class="emergency-actions">
-              <a href="tel:555011" class="btn btn-primary emergency-call"
+              <a
+                href="tel:555011"
+                class="btn btn-primary emergency-call"
+                data-i18n="btn_call_now"
                 >Call Now</a
               >
               <button type="button" class="btn btn-secondary">
@@ -302,60 +324,41 @@
             maintenance and support services.
           </p>
         </div>
-
         <div class="footer-section">
-          <h3>Quick Links</h3>
+          <h3 data-i18n="heading_quick_links">Quick Links</h3>
           <div class="footer-links">
-            <a href="dashboard2.html" class="footer-link">
-              <i>📊</i>
-              Dashboard
-            </a>
-            <a href="reportissue.html" class="footer-link">
-              <i>📝</i>
-              Report Issue
-            </a>
-            <a href="profile.html" class="footer-link">
-              <i>📋</i>
-              Profile
-            </a>
-            <a href="emergency.html" class="footer-link">
-              <i>🚨</i>
-              Emergency Contacts
-            </a>
+            <a href="dashboard2.html" class="footer-link"
+              ><i>📊</i> Dashboard</a
+            >
+            <a href="reportissue.html" class="footer-link"
+              ><i>📝</i> Report Issue</a
+            >
+            <a href="profile.html" class="footer-link"><i>📋</i> Profile</a>
+            <a href="emergency.html" class="footer-link"
+              ><i>🚨</i> Emergency Contacts</a
+            >
           </div>
         </div>
-
         <div class="footer-section">
-          <h3>Support</h3>
+          <h3 data-i18n="heading_support">Support</h3>
           <div class="footer-links">
-            <a href="#" class="footer-link">
-              <i>❓</i>
-              Help Center
-            </a>
-            <a href="#" class="footer-link">
-              <i>📚</i>
-              Maintenance Guide
-            </a>
-            <a href="#" class="footer-link">
-              <i>👥</i>
-              Contact Staff
-            </a>
-            <a href="#" class="footer-link">
-              <i>💬</i>
-              Feedback
-            </a>
-            <a href="#" class="footer-link">
-              <i>🔧</i>
-              System Status
-            </a>
+            <a href="#" class="footer-link"
+              ><i>❓</i> <span data-i18n="footer_help">Help Center</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>📚</i>
+              <span data-i18n="footer_guide">Maintenance Guide</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>👥</i> <span data-i18n="footer_staff">Contact Staff</span></a
+            >
           </div>
         </div>
       </div>
-
       <div class="footer-bottom">
         <div class="copyright">
-          &copy; 2025 Mekelle University. All rights reserved. We really care |
-          MU-Dormitory Maintenance System v2.0
+          &copy; 2025 Mekelle University. All rights reserved. | MU-Dormitory
+          Maintenance System v2.0
         </div>
         <div class="social-links">
           <a href="#" class="social-link" title="Facebook">f</a>
@@ -364,5 +367,7 @@
         </div>
       </div>
     </footer>
+
+    <script src="app.js"></script>
   </body>
 </html>

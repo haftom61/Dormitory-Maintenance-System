@@ -5,16 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard - University Dorm System</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="icon" href="unnamed.png" />
   </head>
   <body data-requires-auth="true">
     <header class="header">
       <div class="header-container">
-        <button class="hamburger" id="hamburger">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
         </button>
-
         <div class="university-info">
           <div class="logo">
             <img src="./unnamed.png" alt="University Logo" />
@@ -24,37 +31,34 @@
             <p>Dormitory Maintenance System</p>
           </div>
         </div>
-
         <nav class="nav" id="nav">
-          <a href="dashboard2.html" class="nav-link">
-            <span class="nav-icon">📊</span>
-            Home
-          </a>
-          <a href="reportissue.html" class="nav-link">
-            <span class="nav-icon">📝</span>
-            Report Issue
-          </a>
-          <a href="schedule.html" class="nav-link">
-            <span class="nav-icon">📅</span>
-            Schedule
-          </a>
-          <a href="emergency.html" class="nav-link">
-            <span class="nav-icon">🚨</span>
-            Emergency
-          </a>
-          <a href="profile.html" class="nav-link">
-            <span class="nav-icon">👤</span>
-            Profile
-          </a>
+          <a href="dashboard2.html" class="nav-link"
+            ><span class="nav-icon">📊</span
+            ><span data-i18n="nav_home">Home</span></a
+          >
+          <a href="reportissue.html" class="nav-link"
+            ><span class="nav-icon">📝</span
+            ><span data-i18n="nav_report">Report Issue</span></a
+          >
+          <a href="schedule.html" class="nav-link"
+            ><span class="nav-icon">📅</span
+            ><span data-i18n="nav_schedule">Schedule</span></a
+          >
+          <a href="emergency.html" class="nav-link"
+            ><span class="nav-icon">🚨</span
+            ><span data-i18n="nav_emergency">Emergency</span></a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span class="nav-icon">👤</span
+            ><span data-i18n="nav_profile">Profile</span></a
+          >
         </nav>
-
         <div class="nav-overlay" id="navOverlay"></div>
       </div>
     </header>
 
     <main class="main-content">
       <div class="container">
-        <!-- Slideshow -->
         <div class="slideshow-container">
           <div
             class="slide active"
@@ -111,17 +115,17 @@
 
         <div class="stats-grid">
           <div class="card">
-            <h3>Pending</h3>
+            <h3 data-i18n="status_pending">Pending</h3>
             <div class="stat-number" data-stat="pending">0</div>
             <p>Awaiting review</p>
           </div>
           <div class="card">
-            <h3>In Progress</h3>
+            <h3 data-i18n="status_in_progress">In Progress</h3>
             <div class="stat-number" data-stat="in-progress">0</div>
             <p>Currently being fixed</p>
           </div>
           <div class="card">
-            <h3>Resolved</h3>
+            <h3 data-i18n="status_resolved">Resolved</h3>
             <div class="stat-number" data-stat="resolved">0</div>
             <p>Completed requests</p>
           </div>
@@ -132,35 +136,59 @@
           </div>
         </div>
 
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <h3 data-i18n="chart_buildings">Tickets by Building</h3>
+            <div class="chart-container">
+              <canvas id="buildingChart"></canvas>
+            </div>
+          </div>
+          <div class="card chart-card">
+            <h3 data-i18n="chart_status">Status Distribution</h3>
+            <div class="chart-container">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+        </div>
+
         <div class="quick-actions-grid">
           <div class="card">
-            <h3>Quick Actions</h3>
+            <h3 data-i18n="heading_quick_links">Quick Actions</h3>
             <div class="action-buttons">
-              <a href="reportissue.html" class="btn btn-primary"
+              <a
+                href="reportissue.html"
+                class="btn btn-primary"
+                data-i18n="btn_report_new"
                 >Report New Issue</a
               >
-              <a href="profile.html" class="btn btn-secondary">View profile</a>
-              <a href="emergency.html" class="btn btn-secondary"
+              <a
+                href="profile.html"
+                class="btn btn-secondary"
+                data-i18n="btn_view_profile"
+                >View profile</a
+              >
+              <a
+                href="emergency.html"
+                class="btn btn-secondary"
+                data-i18n="btn_emergency_contact"
                 >Emergency Contact</a
               >
             </div>
           </div>
-
           <div class="card">
             <h3>Emergency Contacts</h3>
             <div class="emergency-contacts">
               <div class="contact-item">
                 <span class="contact-icon">🚒</span>
                 <div>
-                  <strong>Campus Security</strong>
-                  <span>(555) 011-EMER</span>
+                  <strong>Campus Security</strong><span>(555) 011-EMER</span>
                 </div>
               </div>
               <div class="contact-item">
                 <span class="contact-icon">🔧</span>
                 <div>
-                  <strong>Facilities Emergency</strong>
-                  <span>(+251)914486887</span>
+                  <strong>Facilities Emergency</strong
+                  ><span>(+251)914486887</span>
                 </div>
               </div>
             </div>
@@ -184,7 +212,7 @@
           </p>
         </div>
         <div class="footer-section">
-          <h3>Quick Links</h3>
+          <h3 data-i18n="heading_quick_links">Quick Links</h3>
           <div class="footer-links">
             <a href="dashboard2.html" class="footer-link"
               ><i>📊</i> Dashboard</a
@@ -199,20 +227,31 @@
           </div>
         </div>
         <div class="footer-section">
-          <h3>Support</h3>
+          <h3 data-i18n="heading_support">Support</h3>
           <div class="footer-links">
-            <a href="#" class="footer-link"><i>❓</i> Help Center</a>
-            <a href="#" class="footer-link"><i>📚</i> Maintenance Guide</a>
-            <a href="#" class="footer-link"><i>👥</i> Contact Staff</a>
-            <a href="#" class="footer-link"><i>💬</i> Feedback</a>
-            <a href="#" class="footer-link"><i>🔧</i> System Status</a>
+            <a href="#" class="footer-link"
+              ><i>❓</i> <span data-i18n="footer_help">Help Center</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>📚</i>
+              <span data-i18n="footer_guide">Maintenance Guide</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>👥</i> <span data-i18n="footer_staff">Contact Staff</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>💬</i> <span data-i18n="footer_feedback">Feedback</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>🔧</i> <span data-i18n="footer_status">System Status</span></a
+            >
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <div class="copyright">
-          &copy; 2025 Mekelle University. All rights reserved. We really care |
-          MU-Dormitory Maintenance System v2.0
+          &copy; 2025 Mekelle University. All rights reserved. | MU-Dormitory
+          Maintenance System v2.0
         </div>
         <div class="social-links">
           <a href="#" class="social-link" title="Facebook">f</a>
@@ -222,17 +261,16 @@
       </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="app.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const user = Auth.current();
         if (!user) return;
 
-        // Welcome message
         document.getElementById("welcomeName").textContent =
           "Welcome Back, " + user.firstName + "!";
 
-        // Stats
         const stats = Tickets.statsFor(user.id);
         document.querySelector('[data-stat="pending"]').textContent =
           stats.pending;
@@ -243,48 +281,119 @@
         document.querySelector('[data-stat="response"]').textContent =
           stats.avgResponseHours ? stats.avgResponseHours + "h" : "—";
 
-        // Recent activity
+        /* Recent activity */
         const listEl = document.getElementById("recentActivity");
         const recent = Tickets.byUser(user.id).slice(0, 3);
-
         if (recent.length === 0) {
           listEl.innerHTML =
             '<div class="empty-state">' +
             '<div class="empty-icon">📭</div>' +
             "<h3>No tickets yet</h3>" +
             "<p>Report your first maintenance issue to get started.</p>" +
-            '<a href="reportissue.html" class="btn btn-primary" style="margin-top:1rem;">Report an Issue</a>' +
-            "</div>";
+            '<a href="reportissue.html" class="btn btn-primary" style="margin-top:1rem;" data-i18n="btn_report_new">Report an Issue</a></div>';
+          applyI18n();
         } else {
           listEl.innerHTML = recent
-            .map(function (t) {
+            .map(function (tk) {
               return (
                 '<div class="activity-item">' +
                 '<span class="status status-' +
-                t.status +
+                tk.status +
                 '">' +
-                UI.formatStatus(t.status) +
+                UI.formatStatus(tk.status) +
                 "</span>" +
                 '<div class="activity-details">' +
                 "<strong>" +
-                UI.escape(t.title) +
+                UI.escape(tk.title) +
                 " - " +
-                UI.escape(t.building) +
+                UI.escape(tk.building) +
                 "-Room " +
-                UI.escape(t.room) +
+                UI.escape(tk.room) +
                 "</strong>" +
                 "<span>" +
-                UI.timeAgo(t.updatedAt) +
+                UI.timeAgo(tk.updatedAt) +
                 "</span>" +
                 "</div>" +
                 '<a href="ticket.html?id=' +
-                t.id +
-                '" class="btn btn-secondary">View</a>' +
+                tk.id +
+                '" class="btn btn-secondary">' +
+                t("btn_view") +
+                "</a>" +
                 "</div>"
               );
             })
             .join("");
         }
+
+        /* Charts */
+        if (typeof Chart === "undefined") {
+          document.querySelectorAll(".chart-container").forEach(function (el) {
+            el.innerHTML =
+              '<p style="text-align:center;padding:2rem;color:var(--light-text);">Charts require an internet connection.</p>';
+          });
+          return;
+        }
+
+        const userTickets = Tickets.byUser(user.id);
+        const buildings = {};
+        userTickets.forEach(function (tk) {
+          const b = tk.building || "Unspecified";
+          buildings[b] = (buildings[b] || 0) + 1;
+        });
+
+        new Chart(document.getElementById("buildingChart"), {
+          type: "bar",
+          data: {
+            labels: Object.keys(buildings).length
+              ? Object.keys(buildings)
+              : ["No data"],
+            datasets: [
+              {
+                label: "Tickets",
+                data: Object.keys(buildings).length
+                  ? Object.values(buildings)
+                  : [0],
+                backgroundColor: "#4a90e2",
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+          },
+        });
+
+        new Chart(document.getElementById("statusChart"), {
+          type: "doughnut",
+          data: {
+            labels: [
+              t("status_pending"),
+              t("status_in_progress"),
+              t("status_resolved"),
+              t("status_cancelled"),
+            ],
+            datasets: [
+              {
+                data: [
+                  stats.pending,
+                  stats.inProgress,
+                  stats.resolved,
+                  stats.cancelled,
+                ],
+                backgroundColor: ["#f39c12", "#4a90e2", "#27ae60", "#95a5a6"],
+                borderWidth: 0,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } },
+          },
+        });
       });
     </script>
   </body>
