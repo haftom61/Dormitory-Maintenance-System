@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - University Dorm System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-card card">
+        <div class="auth-logo">
+          <img
+            src="./unnamed.png"
+            alt="University Logo"
+            style="
+              width: 70px;
+              height: 70px;
+              border-radius: 10px;
+              object-fit: cover;
+            "
+          />
+        </div>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to Mekelle University DormCare</p>
+
+        <div class="auth-error" id="authError" style="display: none"></div>
+
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              required
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Sign In
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Don't have an account? <a href="register.html">Register here</a>
+        </div>
+
+        <div
+          class="auth-footer"
+          style="
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+          "
+        >
+          <strong>Demo staff account:</strong><br />
+          admin@mu.edu.et / admin123
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // If already logged in, redirect to dashboard
+        if (Auth.isLoggedIn()) {
+          location.href = "dashboard2.html";
+          return;
+        }
+
+        const form = document.getElementById("loginForm");
+        const errorBox = document.getElementById("authError");
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          errorBox.style.display = "none";
+
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+
+          const result = Auth.login(email, password);
+          if (!result.ok) {
+            errorBox.textContent = result.error;
+            errorBox.style.display = "block";
+            return;
+          }
+
+          // Redirect to next or dashboard
+          const params = new URLSearchParams(location.search);
+          const next = params.get("next");
+          const target = next
+            ? decodeURIComponent(next)
+            : result.user.role === "staff"
+              ? "admin.html"
+              : "dashboard2.html";
+          location.href = target;
+        });
+      });
+    </script>
+  </body>
+</html>

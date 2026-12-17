@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Queue - University Dorm System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-requires-staff="true">
+    <header class="header">
+      <div class="header-container">
+        <button class="hamburger" id="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <div class="university-info">
+          <div class="logo">
+            <img src="./unnamed.png" alt="University Logo" />
+          </div>
+          <div class="university-name">
+            <h1>Mekelle University</h1>
+            <p>Dormitory Maintenance System</p>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <a href="dashboard2.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            Home
+          </a>
+          <a href="reportissue.html" class="nav-link">
+            <span class="nav-icon">📝</span>
+            Report Issue
+          </a>
+          <a href="schedule.html" class="nav-link">
+            <span class="nav-icon">📅</span>
+            Schedule
+          </a>
+          <a href="emergency.html" class="nav-link">
+            <span class="nav-icon">🚨</span>
+            Emergency
+          </a>
+          <a href="profile.html" class="nav-link">
+            <span class="nav-icon">👤</span>
+            Profile
+          </a>
+        </nav>
+
+        <div class="nav-overlay" id="navOverlay"></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="card">
+          <h2>🛠️ Staff Queue</h2>
+          <p>Manage all maintenance tickets across all buildings.</p>
+        </div>
+
+        <div class="admin-stat-grid" id="adminStats"></div>
+
+        <div class="card">
+          <h3>Filters</h3>
+          <div class="admin-filters">
+            <select class="form-control" id="filterBuilding">
+              <option value="">All Buildings</option>
+              <option value="Hidase 1">Hidase 1</option>
+              <option value="Hidase 2">Hidase 2</option>
+              <option value="Hidase 3">Hidase 3</option>
+              <option value="Hidase 4">Hidase 4</option>
+            </select>
+            <select class="form-control" id="filterStatus">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select class="form-control" id="filterUrgency">
+              <option value="">All Urgencies</option>
+              <option value="emergency">Emergency</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <input
+              type="text"
+              class="form-control"
+              id="filterSearch"
+              placeholder="Search by ID, title, room..."
+            />
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="ticketsContainer"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Mekelle University</h3>
+          <p>
+            Providing excellent campus living experiences through efficient
+            maintenance and support services.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="dashboard2.html" class="footer-link"
+              ><i>📊</i> Dashboard</a
+            >
+            <a href="reportissue.html" class="footer-link"
+              ><i>📝</i> Report Issue</a
+            >
+            <a href="profile.html" class="footer-link"><i>📋</i> Profile</a>
+            <a href="emergency.html" class="footer-link"
+              ><i>🚨</i> Emergency Contacts</a
+            >
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <div class="footer-links">
+            <a href="#" class="footer-link"><i>❓</i> Help Center</a>
+            <a href="#" class="footer-link"><i>📚</i> Maintenance Guide</a>
+            <a href="#" class="footer-link"><i>👥</i> Contact Staff</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">
+          &copy; 2025 Mekelle University. All rights reserved. We really care |
+          MU-Dormitory Maintenance System v2.0
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="Twitter">t</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const user = Auth.current();
+        if (!user || user.role !== "staff") return;
+
+        const statsEl = document.getElementById("adminStats");
+        const container = document.getElementById("ticketsContainer");
+        const filterBuilding = document.getElementById("filterBuilding");
+        const filterStatus = document.getElementById("filterStatus");
+        const filterUrgency = document.getElementById("filterUrgency");
+        const filterSearch = document.getElementById("filterSearch");
+
+        function renderStats() {
+          const s = Tickets.statsFor(null);
+          statsEl.innerHTML =
+            '<div class="admin-stat"><div class="stat-label">Total</div><div class="stat-value">' +
+            s.total +
+            "</div></div>" +
+            '<div class="admin-stat"><div class="stat-label">Pending</div><div class="stat-value">' +
+            s.pending +
+            "</div></div>" +
+            '<div class="admin-stat"><div class="stat-label">In Progress</div><div class="stat-value">' +
+            s.inProgress +
+            "</div></div>" +
+            '<div class="admin-stat"><div class="stat-label">Resolved</div><div class="stat-value">' +
+            s.resolved +
+            "</div></div>" +
+            '<div class="admin-stat"><div class="stat-label">Avg Response</div><div class="stat-value">' +
+            (s.avgResponseHours ? s.avgResponseHours + "h" : "—") +
+            "</div></div>";
+        }
+
+        function getFilteredTickets() {
+          let list = Tickets.all();
+          const b = filterBuilding.value;
+          const st = filterStatus.value;
+          const u = filterUrgency.value;
+          const q = filterSearch.value.trim().toLowerCase();
+
+          if (b) list = list.filter((t) => t.building === b);
+          if (st) list = list.filter((t) => t.status === st);
+          if (u) list = list.filter((t) => t.urgency === u);
+          if (q) {
+            list = list.filter(
+              (t) =>
+                (t.id || "").toLowerCase().includes(q) ||
+                (t.title || "").toLowerCase().includes(q) ||
+                (t.room || "").toLowerCase().includes(q) ||
+                (t.description || "").toLowerCase().includes(q),
+            );
+          }
+          return list;
+        }
+
+        function renderTable() {
+          const list = getFilteredTickets();
+          if (list.length === 0) {
+            container.innerHTML =
+              '<div class="empty-state">' +
+              '<div class="empty-icon">📭</div>' +
+              "<h3>No tickets match your filters</h3>" +
+              "<p>Try clearing the filters or search.</p>" +
+              "</div>";
+            return;
+          }
+
+          let html =
+            '<table class="tickets-table"><thead><tr>' +
+            "<th>ID</th><th>Title</th><th>Building / Room</th><th>Urgency</th><th>Status</th><th>Updated</th><th>Actions</th>" +
+            "</tr></thead><tbody>";
+
+          list.forEach(function (t) {
+            html +=
+              "<tr>" +
+              '<td data-label="ID"><a class="ticket-link" href="ticket.html?id=' +
+              t.id +
+              '">' +
+              UI.escape(t.id) +
+              "</a></td>" +
+              '<td data-label="Title">' +
+              UI.escape(t.title) +
+              "</td>" +
+              '<td data-label="Location">' +
+              UI.escape(t.building) +
+              " / " +
+              UI.escape(t.room) +
+              "</td>" +
+              '<td data-label="Urgency">' +
+              UI.formatUrgency(t.urgency) +
+              "</td>" +
+              '<td data-label="Status"><span class="status status-' +
+              t.status +
+              '">' +
+              UI.formatStatus(t.status) +
+              "</span></td>" +
+              '<td data-label="Updated">' +
+              UI.timeAgo(t.updatedAt) +
+              "</td>" +
+              '<td data-label="Actions"><div class="table-actions">' +
+              '<select class="status-select" data-ticket-id="' +
+              t.id +
+              '">' +
+              '<option value="pending"' +
+              (t.status === "pending" ? " selected" : "") +
+              ">Pending</option>" +
+              '<option value="in-progress"' +
+              (t.status === "in-progress" ? " selected" : "") +
+              ">In Progress</option>" +
+              '<option value="resolved"' +
+              (t.status === "resolved" ? " selected" : "") +
+              ">Resolved</option>" +
+              "</select>" +
+              '<button type="button" class="btn btn-secondary" data-note-id="' +
+              t.id +
+              '">Add Note</button>' +
+              '<a class="btn btn-secondary" href="ticket.html?id=' +
+              t.id +
+              '">View</a>' +
+              "</div></td>" +
+              "</tr>";
+          });
+          html += "</tbody></table>";
+          container.innerHTML = html;
+
+          // Attach status change handlers
+          container.querySelectorAll(".status-select").forEach(function (sel) {
+            sel.addEventListener("change", function () {
+              const id = sel.dataset.ticketId;
+              const newStatus = sel.value;
+              Tickets.updateStatus(id, newStatus);
+              UI.toast("Status updated to " + UI.formatStatus(newStatus));
+              renderStats();
+              renderTable();
+            });
+          });
+
+          // Attach note handlers
+          container.querySelectorAll("[data-note-id]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.dataset.noteId;
+              const note = prompt("Add a note about ticket " + id + ":");
+              if (note && note.trim()) {
+                Tickets.addNote(id, note.trim());
+                UI.toast("Note added");
+                renderTable();
+              }
+            });
+          });
+        }
+
+        filterBuilding.addEventListener("change", renderTable);
+        filterStatus.addEventListener("change", renderTable);
+        filterUrgency.addEventListener("change", renderTable);
+        filterSearch.addEventListener("input", renderTable);
+
+        renderStats();
+        renderTable();
+      });
+    </script>
+  </body>
+</html>

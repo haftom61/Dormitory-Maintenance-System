@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Details - University Dorm System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-requires-auth="true">
+    <header class="header">
+      <div class="header-container">
+        <button class="hamburger" id="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <div class="university-info">
+          <div class="logo">
+            <img src="./unnamed.png" alt="University Logo" />
+          </div>
+          <div class="university-name">
+            <h1>Mekelle University</h1>
+            <p>Dormitory Maintenance System</p>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <a href="dashboard2.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            Home
+          </a>
+          <a href="reportissue.html" class="nav-link">
+            <span class="nav-icon">📝</span>
+            Report Issue
+          </a>
+          <a href="schedule.html" class="nav-link">
+            <span class="nav-icon">📅</span>
+            Schedule
+          </a>
+          <a href="emergency.html" class="nav-link">
+            <span class="nav-icon">🚨</span>
+            Emergency
+          </a>
+          <a href="profile.html" class="nav-link">
+            <span class="nav-icon">👤</span>
+            Profile
+          </a>
+        </nav>
+
+        <div class="nav-overlay" id="navOverlay"></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div style="margin-bottom: 1rem">
+          <a href="dashboard2.html" class="btn btn-secondary"
+            >← Back to Dashboard</a
+          >
+        </div>
+        <div id="ticketContainer"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Mekelle University</h3>
+          <p>
+            Providing excellent campus living experiences through efficient
+            maintenance and support services.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="dashboard2.html" class="footer-link"
+              ><i>📊</i> Dashboard</a
+            >
+            <a href="reportissue.html" class="footer-link"
+              ><i>📝</i> Report Issue</a
+            >
+            <a href="profile.html" class="footer-link"><i>📋</i> Profile</a>
+            <a href="emergency.html" class="footer-link"
+              ><i>🚨</i> Emergency Contacts</a
+            >
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <div class="footer-links">
+            <a href="#" class="footer-link"><i>❓</i> Help Center</a>
+            <a href="#" class="footer-link"><i>📚</i> Maintenance Guide</a>
+            <a href="#" class="footer-link"><i>👥</i> Contact Staff</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">
+          &copy; 2025 Mekelle University. All rights reserved. We really care |
+          MU-Dormitory Maintenance System v2.0
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="Twitter">t</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const user = Auth.current();
+        if (!user) return; // require-auth handles redirect
+
+        const params = new URLSearchParams(location.search);
+        const id = params.get("id");
+        const container = document.getElementById("ticketContainer");
+
+        if (!id) {
+          container.innerHTML = renderError(
+            "No ticket ID provided.",
+            "Go to Dashboard",
+          );
+          return;
+        }
+
+        const ticket = Tickets.byId(id);
+        if (!ticket) {
+          container.innerHTML = renderError(
+            "Ticket not found. It may have been deleted.",
+            "Go to Dashboard",
+          );
+          return;
+        }
+
+        const isOwner = ticket.userId === user.id;
+        const isStaff = user.role === "staff";
+        if (!isOwner && !isStaff) {
+          container.innerHTML = renderError(
+            "You do not have permission to view this ticket.",
+            "Go to Dashboard",
+          );
+          return;
+        }
+
+        container.innerHTML = renderTicket(ticket, isOwner, isStaff);
+        attachHandlers(ticket, isOwner);
+
+        function renderTicket(t, isOwner, isStaff) {
+          const photoHtml = (t.photos || []).length
+            ? '<div class="ticket-photos">' +
+              t.photos
+                .map(function (p) {
+                  return (
+                    '<img src="' +
+                    p +
+                    '" alt="Issue photo" class="ticket-photo" onclick="window.open(this.src)">'
+                  );
+                })
+                .join("") +
+              "</div>"
+            : "";
+
+          const notesHtml = (t.staffNotes || []).length
+            ? '<h3>Staff Notes</h3><div class="staff-notes">' +
+              t.staffNotes
+                .map(function (n) {
+                  return (
+                    '<div class="staff-notes-item">' +
+                    "<div>" +
+                    UI.escape(n.note) +
+                    "</div>" +
+                    '<div class="note-meta">' +
+                    UI.formatDate(n.at) +
+                    "</div>" +
+                    "</div>"
+                  );
+                })
+                .join("") +
+              "</div>"
+            : "";
+
+          // Timeline
+          const history = t.history || [
+            { status: "pending", at: t.createdAt, note: "Request submitted" },
+          ];
+          const steps = ["pending", "in-progress", "resolved"];
+          const currentIdx = steps.indexOf(
+            t.status === "cancelled" ? "pending" : t.status,
+          );
+          const timelineHtml = steps
+            .map(function (step, idx) {
+              const entry = history.find(function (h) {
+                return h.status === step;
+              });
+              const done = entry && idx <= currentIdx;
+              const current =
+                entry && idx === currentIdx && t.status !== "resolved";
+              let dotClass = "timeline-status-dot";
+              if (done && !current) dotClass += " done";
+              if (current) dotClass += " current";
+              if (t.status === "resolved" && step === "resolved")
+                dotClass += " done";
+
+              const label = UI.formatStatus(step);
+              const timeText = entry ? UI.formatDate(entry.at) : "Pending";
+              const noteText = entry && entry.note ? entry.note : "";
+              return (
+                '<div class="timeline-status-item">' +
+                '<div class="' +
+                dotClass +
+                '"></div>' +
+                '<div class="timeline-status-content">' +
+                "<strong>" +
+                label +
+                "</strong>" +
+                "<span>" +
+                timeText +
+                "</span>" +
+                (noteText
+                  ? '<div style="font-size:0.85rem;color:var(--light-text);margin-top:0.25rem;">' +
+                    UI.escape(noteText) +
+                    "</div>"
+                  : "") +
+                "</div></div>"
+              );
+            })
+            .join("");
+
+          const cancelBtn =
+            isOwner && t.status === "pending"
+              ? '<div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">' +
+                '<button type="button" class="btn btn-secondary" id="cancelBtn">Cancel Request</button>' +
+                "</div>"
+              : "";
+
+          const staffPanel = isStaff
+            ? '<div style="margin-top:1.5rem;padding:1.5rem;background:#f8fafc;border-radius:8px;border-left:4px solid var(--medium-blue);">' +
+              '<h3 style="margin-bottom:1rem;">Staff Actions</h3>' +
+              '<div class="form-group"><label class="form-label" for="statusSelect">Change Status</label>' +
+              '<select class="status-select" id="statusSelect" style="width:100%;padding:0.6rem;">' +
+              '<option value="pending"' +
+              (t.status === "pending" ? " selected" : "") +
+              ">Pending</option>" +
+              '<option value="in-progress"' +
+              (t.status === "in-progress" ? " selected" : "") +
+              ">In Progress</option>" +
+              '<option value="resolved"' +
+              (t.status === "resolved" ? " selected" : "") +
+              ">Resolved</option>" +
+              "</select></div>" +
+              '<div class="form-group"><label class="form-label" for="noteInput">Add Note (optional)</label>' +
+              '<textarea class="form-control" id="noteInput" rows="2" placeholder="e.g., Plumber dispatched, ETA 2pm"></textarea></div>' +
+              '<button type="button" class="btn btn-primary" id="saveStaffBtn">Save Status & Note</button>' +
+              "</div>"
+            : "";
+
+          return (
+            '<div class="card">' +
+            '<div class="ticket-header">' +
+            '<div><div class="ticket-id">' +
+            UI.escape(t.id) +
+            "</div>" +
+            '<h1 class="ticket-title">' +
+            UI.escape(t.title) +
+            "</h1></div>" +
+            '<span class="status status-' +
+            t.status +
+            '">' +
+            UI.formatStatus(t.status) +
+            "</span>" +
+            "</div>" +
+            '<div class="ticket-meta-grid">' +
+            '<div class="ticket-meta-item"><div class="meta-label">Type</div><div class="meta-value">' +
+            UI.formatType(t.type) +
+            "</div></div>" +
+            '<div class="ticket-meta-item"><div class="meta-label">Urgency</div><div class="meta-value">' +
+            UI.formatUrgency(t.urgency) +
+            "</div></div>" +
+            '<div class="ticket-meta-item"><div class="meta-label">Building</div><div class="meta-value">' +
+            UI.escape(t.building) +
+            "</div></div>" +
+            '<div class="ticket-meta-item"><div class="meta-label">Room</div><div class="meta-value">' +
+            UI.escape(t.room) +
+            "</div></div>" +
+            '<div class="ticket-meta-item"><div class="meta-label">Submitted</div><div class="meta-value">' +
+            UI.formatDate(t.createdAt) +
+            "</div></div>" +
+            '<div class="ticket-meta-item"><div class="meta-label">Last Update</div><div class="meta-value">' +
+            UI.timeAgo(t.updatedAt) +
+            "</div></div>" +
+            "</div>" +
+            "<h3>Description</h3>" +
+            '<div class="ticket-description">' +
+            UI.escape(t.description) +
+            "</div>" +
+            (t.specificLocation
+              ? "<p><strong>Location detail:</strong> " +
+                UI.escape(t.specificLocation) +
+                "</p>"
+              : "") +
+            (t.instructions
+              ? "<p><strong>Special instructions:</strong> " +
+                UI.escape(t.instructions) +
+                "</p>"
+              : "") +
+            photoHtml +
+            notesHtml +
+            "<h3>Status Timeline</h3>" +
+            '<div class="timeline-status">' +
+            timelineHtml +
+            "</div>" +
+            staffPanel +
+            cancelBtn +
+            "</div>"
+          );
+        }
+
+        function renderError(msg, cta) {
+          return (
+            '<div class="card"><div class="empty-state">' +
+            '<div class="empty-icon">⚠️</div>' +
+            "<h3>" +
+            UI.escape(msg) +
+            "</h3>" +
+            '<a href="dashboard2.html" class="btn btn-primary" style="margin-top:1rem;">' +
+            cta +
+            "</a>" +
+            "</div></div>"
+          );
+        }
+
+        function attachHandlers(t, isOwner) {
+          const cancelBtn = document.getElementById("cancelBtn");
+          if (cancelBtn) {
+            cancelBtn.addEventListener("click", function () {
+              if (!confirm("Cancel this request? This cannot be undone."))
+                return;
+              Tickets.updateStatus(t.id, "cancelled", "Cancelled by user");
+              UI.toast("Request cancelled");
+              setTimeout(function () {
+                location.reload();
+              }, 600);
+            });
+          }
+
+          const saveBtn = document.getElementById("saveStaffBtn");
+          if (saveBtn) {
+            saveBtn.addEventListener("click", function () {
+              const newStatus = document.getElementById("statusSelect").value;
+              const note = document.getElementById("noteInput").value.trim();
+              if (newStatus !== t.status) {
+                Tickets.updateStatus(
+                  t.id,
+                  newStatus,
+                  note || "Status changed to " + UI.formatStatus(newStatus),
+                );
+              } else if (note) {
+                Tickets.addNote(t.id, note);
+              }
+              UI.toast("Ticket updated");
+              setTimeout(function () {
+                location.reload();
+              }, 600);
+            });
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

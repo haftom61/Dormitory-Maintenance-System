@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Contacts - University Dorm System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <script src="app.js"></script>
+  <body data-requires-auth="true">
+    <header class="header">
+      <div class="header-container">
+        <button class="hamburger" id="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <div class="university-info">
+          <div class="logo">
+            <img src="./unnamed.png" alt="University Logo" />
+          </div>
+          <div class="university-name">
+            <h1>Mekelle University</h1>
+            <p>Dormitory Maintenance System</p>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <a href="dashboard2.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            Home
+          </a>
+          <a href="reportissue.html" class="nav-link">
+            <span class="nav-icon">📝</span>
+            Report Issue
+          </a>
+          <a href="schedule.html" class="nav-link">
+            <span class="nav-icon">📅</span>
+            Schedule
+          </a>
+          <a href="emergency.html" class="nav-link">
+            <span class="nav-icon">🚨</span>
+            Emergency
+          </a>
+          <a href="profile.html" class="nav-link">
+            <span class="nav-icon">👤</span>
+            Profile
+          </a>
+        </nav>
+
+        <div class="nav-overlay" id="navOverlay"></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="emergency-alert card">
+          <div class="alert-content">
+            <div class="alert-icon">🚨</div>
+            <div>
+              <h2>Emergency Contacts</h2>
+              <p>
+                For immediate assistance with urgent maintenance issues that
+                require immediate attention
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="emergency-grid">
+          <div class="emergency-card card urgent">
+            <div class="emergency-header">
+              <div class="emergency-icon">🚑</div>
+              <div class="emergency-info">
+                <h3>Medical Emergency</h3>
+                <p>Only for Emergency Patients</p>
+              </div>
+            </div>
+            <div class="emergency-details">
+              <div class="contact-number">
+                <span class="number">+251902493252</span>
+                <span class="label">Tariku</span>
+              </div>
+              <p>For Emergency Only</p>
+            </div>
+            <div class="emergency-actions">
+              <a href="tel:+251902493252" class="btn btn-primary emergency-call"
+                >Call Now</a
+              >
+              <button type="button" class="btn btn-secondary">
+                View Location
+              </button>
+            </div>
+          </div>
+
+          <div class="emergency-card card high-priority">
+            <div class="emergency-header">
+              <div class="emergency-icon">🔧</div>
+              <div class="emergency-info">
+                <h3>Facilities Emergency</h3>
+                <p>After-hours Maintenance</p>
+              </div>
+            </div>
+            <div class="emergency-details">
+              <div class="contact-number">
+                <span class="number">+251914040423</span>
+                <span class="label">Zinaw Alemayu</span>
+              </div>
+              <p>For urgent maintenance issues after regular business hours</p>
+            </div>
+            <div class="emergency-actions">
+              <a href="tel:+251914040423" class="btn btn-primary emergency-call"
+                >Call Now</a
+              >
+              <button type="button" class="btn btn-secondary">
+                Send Message
+              </button>
+            </div>
+          </div>
+
+          <div class="emergency-card card high-priority">
+            <div class="emergency-header">
+              <div class="emergency-icon">💧</div>
+              <div class="emergency-info">
+                <h3>Plumbing Emergency</h3>
+                <p>Floods, leaks, no water</p>
+              </div>
+            </div>
+            <div class="emergency-details">
+              <div class="contact-number">
+                <span class="number">+251914010510</span>
+                <span class="label">Adissu Geremedhin</span>
+              </div>
+              <p>
+                For major water leaks, flooding, burst pipes, or complete water
+                loss
+              </p>
+            </div>
+            <div class="emergency-actions">
+              <a href="tel:+251914010510" class="btn btn-primary emergency-call"
+                >Call Now</a
+              >
+              <button type="button" class="btn btn-secondary">
+                Shut-off Guide
+              </button>
+            </div>
+          </div>
+
+          <div class="emergency-card card high-priority">
+            <div class="emergency-header">
+              <div class="emergency-icon">⚡</div>
+              <div class="emergency-info">
+                <h3>Electrical Emergency</h3>
+                <p>Power outages, sparks</p>
+              </div>
+            </div>
+            <div class="emergency-details">
+              <div class="contact-number">
+                <span class="number">+251914704973</span>
+                <span class="label">Birhanu Gebrehiwot</span>
+              </div>
+              <p>
+                For power outages, electrical sparks, burning smells, or exposed
+                wiring
+              </p>
+            </div>
+            <div class="emergency-actions">
+              <a href="tel:+251914704973" class="btn btn-primary emergency-call"
+                >Call Now</a
+              >
+              <button type="button" class="btn btn-secondary">
+                Safety Tips
+              </button>
+            </div>
+          </div>
+
+          <div class="emergency-card card medium-priority">
+            <div class="emergency-header">
+              <div class="emergency-icon">🔥</div>
+              <div class="emergency-info">
+                <h3>Proctor Coordinator</h3>
+                <p>Dormitory Coordination</p>
+              </div>
+            </div>
+            <div class="emergency-details">
+              <div class="contact-number">
+                <span class="number">+251914486887</span>
+                <span class="label">Haftamu Hagos</span>
+              </div>
+              <p>For dormitory placement and coordination issues</p>
+            </div>
+            <div class="emergency-actions">
+              <a href="tel:+251914486887" class="btn btn-primary emergency-call"
+                >Call Now</a
+              >
+              <button type="button" class="btn btn-secondary">
+                Temp Solutions
+              </button>
+            </div>
+          </div>
+
+          <div class="emergency-card card medium-priority">
+            <div class="emergency-header">
+              <div class="emergency-icon">🔒</div>
+              <div class="emergency-info">
+                <h3>Lockout Service</h3>
+                <p>Locked out of room</p>
+              </div>
+            </div>
+            <div class="emergency-details">
+              <div class="contact-number">
+                <span class="number">(555) 011-LOCK</span>
+                <span class="label">Available: 7 AM - 11 PM</span>
+              </div>
+              <p>
+                For emergency lockout situations when locked out of your room
+              </p>
+            </div>
+            <div class="emergency-actions">
+              <a href="tel:555011" class="btn btn-primary emergency-call"
+                >Call Now</a
+              >
+              <button type="button" class="btn btn-secondary">
+                ID Required
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="emergency-procedures">
+          <div class="card">
+            <h3>Emergency Procedures</h3>
+            <div class="procedures-grid">
+              <div class="procedure-item">
+                <div class="procedure-icon">🔥</div>
+                <div class="procedure-content">
+                  <h4>Fire Emergency</h4>
+                  <p>
+                    Evacuate building immediately, call campus security from a
+                    safe location
+                  </p>
+                </div>
+              </div>
+              <div class="procedure-item">
+                <div class="procedure-icon">💧</div>
+                <div class="procedure-content">
+                  <h4>Water Flood</h4>
+                  <p>
+                    Evacuate affected area, call Plumbing Emergency immediately
+                  </p>
+                </div>
+              </div>
+              <div class="procedure-item">
+                <div class="procedure-icon">⚡</div>
+                <div class="procedure-content">
+                  <h4>Power Outage</h4>
+                  <p>
+                    Check if outage is building-wide, use flashlight, call
+                    Electrical Emergency
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-reference card">
+          <h3>Quick Reference Guide</h3>
+          <div class="reference-grid">
+            <div class="reference-item">
+              <strong>Medical Emergency:</strong> Call +251902493252 to get
+              treatment
+            </div>
+            <div class="reference-item">
+              <strong>Fire:</strong> Evacuate to safe location, call Campus
+              Security
+            </div>
+            <div class="reference-item">
+              <strong>Power Outage:</strong> Check breakers, call Electrical
+              Emergency
+            </div>
+            <div class="reference-item">
+              <strong>Water Leak:</strong> Locate shut-off valve, call Plumbing
+              Emergency
+            </div>
+            <div class="reference-item">
+              <strong>Dorm Problem:</strong> Call Dormitory Coordinator if you
+              have any complaint about dorm placement
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Mekelle University</h3>
+          <p>
+            Providing excellent campus living experiences through efficient
+            maintenance and support services.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="dashboard2.html" class="footer-link">
+              <i>📊</i>
+              Dashboard
+            </a>
+            <a href="reportissue.html" class="footer-link">
+              <i>📝</i>
+              Report Issue
+            </a>
+            <a href="profile.html" class="footer-link">
+              <i>📋</i>
+              Profile
+            </a>
+            <a href="emergency.html" class="footer-link">
+              <i>🚨</i>
+              Emergency Contacts
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Support</h3>
+          <div class="footer-links">
+            <a href="#" class="footer-link">
+              <i>❓</i>
+              Help Center
+            </a>
+            <a href="#" class="footer-link">
+              <i>📚</i>
+              Maintenance Guide
+            </a>
+            <a href="#" class="footer-link">
+              <i>👥</i>
+              Contact Staff
+            </a>
+            <a href="#" class="footer-link">
+              <i>💬</i>
+              Feedback
+            </a>
+            <a href="#" class="footer-link">
+              <i>🔧</i>
+              System Status
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright">
+          &copy; 2025 Mekelle University. All rights reserved. We really care |
+          MU-Dormitory Maintenance System v2.0
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="Twitter">t</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

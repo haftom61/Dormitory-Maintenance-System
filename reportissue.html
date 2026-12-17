@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Issue - University Dorm System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-requires-auth="true">
+    <header class="header">
+      <div class="header-container">
+        <button class="hamburger" id="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <div class="university-info">
+          <div class="logo">
+            <img src="./unnamed.png" alt="University Logo" />
+          </div>
+          <div class="university-name">
+            <h1>Mekelle University</h1>
+            <p>Dormitory Maintenance System</p>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <a href="dashboard2.html" class="nav-link"
+            ><span class="nav-icon">📊</span> Home</a
+          >
+          <a href="reportissue.html" class="nav-link"
+            ><span class="nav-icon">📝</span> Report Issue</a
+          >
+          <a href="schedule.html" class="nav-link"
+            ><span class="nav-icon">📅</span> Schedule</a
+          >
+          <a href="emergency.html" class="nav-link"
+            ><span class="nav-icon">🚨</span> Emergency</a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span class="nav-icon">👤</span> Profile</a
+          >
+        </nav>
+
+        <div class="nav-overlay" id="navOverlay"></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="card">
+          <h2>Report Maintenance Issue</h2>
+          <p>
+            Fill out the form below to submit a maintenance request. Our team
+            will respond promptly.
+          </p>
+        </div>
+
+        <div class="form-container">
+          <div class="card">
+            <form class="issue-form" id="issueForm">
+              <div class="form-section">
+                <h3>Issue Details</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="issueType"
+                      >Issue Type *</label
+                    >
+                    <select
+                      class="form-control"
+                      id="issueType"
+                      name="issueType"
+                      required
+                    >
+                      <option value="">Select issue type</option>
+                      <option value="plumbing">Plumbing</option>
+                      <option value="electrical">Electrical</option>
+                      <option value="furniture">Furniture</option>
+                      <option value="bathroom">Bathroom/shower</option>
+                      <option value="pest">Pest Control</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="urgency"
+                      >Urgency Level *</label
+                    >
+                    <select
+                      class="form-control"
+                      id="urgency"
+                      name="urgency"
+                      required
+                    >
+                      <option value="">Select urgency</option>
+                      <option value="low">Low - Minor inconvenience</option>
+                      <option value="medium">Medium - Needs attention</option>
+                      <option value="high">
+                        High - Affecting daily activities
+                      </option>
+                      <option value="emergency">
+                        Emergency - Immediate danger
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="title">Issue Title *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="title"
+                    name="title"
+                    placeholder="Brief description of the issue"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="description"
+                    >Detailed Description *</label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="Please describe the issue in detail..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <h3>Location Information</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="building">Building *</label>
+                    <select
+                      class="form-control"
+                      id="building"
+                      name="building"
+                      required
+                    >
+                      <option value="">Select Building</option>
+                      <option value="Hidase 1">Hidase 1</option>
+                      <option value="Hidase 2">Hidase 2</option>
+                      <option value="Hidase 3">Hidase 3</option>
+                      <option value="Hidase 4">Hidase 4</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="room">Room Number *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="room"
+                      name="room"
+                      placeholder="e.g., 32"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="specificLocation"
+                    >Specific Location in Floor</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="specificLocation"
+                    name="specificLocation"
+                    placeholder="e.g., dorm, Bathroom shower"
+                  />
+                </div>
+              </div>
+
+              <div class="form-section">
+                <h3>Additional Information</h3>
+                <div class="form-group">
+                  <label class="form-label" for="photos"
+                    >Upload Photos (Optional)</label
+                  >
+                  <div class="file-upload">
+                    <input
+                      type="file"
+                      class="form-control"
+                      id="photos"
+                      accept="image/*"
+                      multiple
+                    />
+                    <small
+                      >You can upload up to 5 photos. They will be compressed
+                      automatically.</small
+                    >
+                    <div class="photo-preview-grid" id="photoPreviews"></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Best Time to Access</label>
+                  <div class="time-options">
+                    <label class="time-option">
+                      <input type="checkbox" name="time" value="morning" />
+                      <span>Morning (8AM - 12PM)</span>
+                    </label>
+                    <label class="time-option">
+                      <input type="checkbox" name="time" value="afternoon" />
+                      <span>Afternoon (12PM - 5PM)</span>
+                    </label>
+                    <label class="time-option">
+                      <input type="checkbox" name="time" value="evening" />
+                      <span>Evening (5PM - 8PM)</span>
+                    </label>
+                    <label class="time-option">
+                      <input type="checkbox" name="time" value="anytime" />
+                      <span>Anytime</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="instructions"
+                    >Special Instructions</label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="instructions"
+                    name="instructions"
+                    rows="3"
+                    placeholder="Any special instructions or notes for the maintenance team..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Submit Maintenance Request
+                </button>
+                <button type="reset" class="btn btn-secondary">
+                  Clear Form
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="sidebar">
+            <div class="card">
+              <h3>📋 Submission Tips</h3>
+              <ul class="tips-list">
+                <li>Provide clear, detailed descriptions</li>
+                <li>Include photos when possible</li>
+                <li>Specify exact location in room</li>
+                <li>Mention if issue affects safety</li>
+                <li>Note your availability for access</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>⏱️ Response Times</h3>
+              <div class="response-times">
+                <div class="time-item">
+                  <strong>Emergency:</strong> Within 2 hours
+                </div>
+                <div class="time-item">
+                  <strong>High Priority:</strong> Within 24 hours
+                </div>
+                <div class="time-item">
+                  <strong>Medium Priority:</strong> 1-3 business days
+                </div>
+                <div class="time-item">
+                  <strong>Low Priority:</strong> 3-7 business days
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Mekelle University</h3>
+          <p>
+            Providing excellent campus living experiences through efficient
+            maintenance and support services.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="dashboard2.html" class="footer-link"
+              ><i>📊</i> Dashboard</a
+            >
+            <a href="reportissue.html" class="footer-link"
+              ><i>📝</i> Report Issue</a
+            >
+            <a href="profile.html" class="footer-link"><i>📋</i> Profile</a>
+            <a href="emergency.html" class="footer-link"
+              ><i>🚨</i> Emergency Contacts</a
+            >
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <div class="footer-links">
+            <a href="#" class="footer-link"><i>❓</i> Help Center</a>
+            <a href="#" class="footer-link"><i>📚</i> Maintenance Guide</a>
+            <a href="#" class="footer-link"><i>👥</i> Contact Staff</a>
+            <a href="#" class="footer-link"><i>💬</i> Feedback</a>
+            <a href="#" class="footer-link"><i>🔧</i> System Status</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">
+          &copy; 2025 Mekelle University. All rights reserved. We really care |
+          MU-Dormitory Maintenance System v2.0
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="Twitter">t</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+        </div>
+      </div>
+    </footer>
+
+    <style>
+      .form-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+      }
+      .form-section {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .form-section:last-of-type {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+      .form-section h3 {
+        color: var(--dark-blue);
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .file-upload small {
+        display: block;
+        margin-top: 0.5rem;
+        color: var(--light-text);
+        font-size: 0.8rem;
+      }
+      .time-options {
+        display: grid;
+        gap: 0.8rem;
+      }
+      .time-option {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.8rem;
+        border: 1px solid #e2e8f0;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .time-option:hover {
+        background: #f8f9fa;
+        border-color: var(--medium-blue);
+      }
+      .time-option input[type="checkbox"]:checked + span {
+        color: var(--medium-blue);
+        font-weight: 600;
+      }
+      .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e2e8f0;
+      }
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .tips-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .tips-list li {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f1f3f4;
+      }
+      .tips-list li:last-child {
+        border-bottom: none;
+      }
+      .response-times {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .time-item {
+        padding: 0.8rem;
+        background: #f8f9fa;
+        border-radius: var(--border-radius);
+        border-left: 4px solid var(--medium-blue);
+      }
+
+      @media (max-width: 768px) {
+        .form-container {
+          grid-template-columns: 1fr;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .form-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const user = Auth.current();
+        if (!user) return;
+
+        const form = document.getElementById("issueForm");
+        const photoInput = document.getElementById("photos");
+        const previewContainer = document.getElementById("photoPreviews");
+        let compressedPhotos = [];
+
+        // Photo preview + compression on select
+        photoInput.addEventListener("change", async function () {
+          compressedPhotos = [];
+          previewContainer.innerHTML = "";
+
+          const files = Array.from(photoInput.files).slice(0, 5);
+          for (const file of files) {
+            if (!file.type.startsWith("image/")) continue;
+            try {
+              const dataUrl = await UI.compressImage(file, 800, 0.7);
+              compressedPhotos.push(dataUrl);
+
+              const item = document.createElement("div");
+              item.className = "photo-preview-item";
+              item.innerHTML = '<img src="' + dataUrl + '" alt="preview">';
+              previewContainer.appendChild(item);
+            } catch (err) {
+              console.warn("Failed to compress image", err);
+            }
+          }
+        });
+
+        // Prefill from URL params (for QR codes / links)
+        const params = new URLSearchParams(location.search);
+        if (params.get("building"))
+          document.getElementById("building").value = params.get("building");
+        if (params.get("room"))
+          document.getElementById("room").value = params.get("room");
+        if (params.get("location"))
+          document.getElementById("specificLocation").value =
+            params.get("location");
+
+        // Prefill from user profile
+        if (user.building && !document.getElementById("building").value) {
+          document.getElementById("building").value = user.building;
+        }
+        if (user.room && !document.getElementById("room").value) {
+          document.getElementById("room").value = user.room;
+        }
+
+        // Submit
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const ticketData = {
+            userId: user.id,
+            type: document.getElementById("issueType").value,
+            urgency: document.getElementById("urgency").value,
+            title: document.getElementById("title").value.trim(),
+            description: document.getElementById("description").value.trim(),
+            building: document.getElementById("building").value,
+            room: document.getElementById("room").value.trim(),
+            specificLocation: document
+              .getElementById("specificLocation")
+              .value.trim(),
+            instructions: document.getElementById("instructions").value.trim(),
+            photos: compressedPhotos,
+            timeSlots: Array.from(
+              document.querySelectorAll('input[name="time"]:checked'),
+            ).map(function (el) {
+              return el.value;
+            }),
+          };
+
+          // Duplicate check
+          const dup = Tickets.findDuplicate({
+            building: ticketData.building,
+            room: ticketData.room,
+            type: ticketData.type,
+            userId: user.id,
+          });
+          if (dup) {
+            if (
+              !confirm(
+                "A similar issue was already reported (" +
+                  dup.id +
+                  "). Submit anyway?",
+              )
+            ) {
+              return;
+            }
+          }
+
+          const ticket = Tickets.add(ticketData);
+          UI.toast("Request submitted! Ticket " + ticket.id);
+          setTimeout(function () {
+            location.href = "ticket.html?id=" + ticket.id;
+          }, 800);
+        });
+      });
+    </script>
+  </body>
+</html>

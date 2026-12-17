@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - University Dorm System</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Auth page centering — bulletproof override */
+      .auth-page {
+        min-height: 100vh;
+        width: 100%;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 2rem 1rem;
+        box-sizing: border-box;
+      }
+      .auth-card {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-card card" style="max-width: 560px">
+        <div class="auth-logo">
+          <img
+            src="./unnamed.png"
+            alt="University Logo"
+            style="
+              width: 70px;
+              height: 70px;
+              border-radius: 10px;
+              object-fit: cover;
+            "
+          />
+        </div>
+        <h1>Create Account</h1>
+        <p class="subtitle">Register to report dorm maintenance issues</p>
+
+        <div class="auth-error" id="authError" style="display: none"></div>
+
+        <form class="auth-form" id="registerForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="firstName">First Name *</label>
+              <input type="text" class="form-control" id="firstName" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName">Last Name *</label>
+              <input type="text" class="form-control" id="lastName" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address *</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="phone"
+                placeholder="+251..."
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentId">Student ID *</label>
+              <input
+                type="text"
+                class="form-control"
+                id="studentId"
+                placeholder="UGR/XXXXXX/XX"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="major">Major</label>
+            <input
+              type="text"
+              class="form-control"
+              id="major"
+              placeholder="e.g., Software Engineering"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="building">Building</label>
+              <select class="form-control" id="building">
+                <option value="">Select Building</option>
+                <option value="Hidase 1">Hidase 1</option>
+                <option value="Hidase 2">Hidase 2</option>
+                <option value="Hidase 3">Hidase 3</option>
+                <option value="Hidase 4">Hidase 4</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="room">Room Number</label>
+              <input
+                type="text"
+                class="form-control"
+                id="room"
+                placeholder="e.g., 32"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="password">Password *</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword"
+                >Confirm Password *</label
+              >
+              <input
+                type="password"
+                class="form-control"
+                id="confirmPassword"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("registerForm");
+        const errorBox = document.getElementById("authError");
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          errorBox.style.display = "none";
+
+          const password = document.getElementById("password").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+          if (password !== confirmPassword) {
+            errorBox.textContent = "Passwords do not match.";
+            errorBox.style.display = "block";
+            return;
+          }
+          if (password.length < 6) {
+            errorBox.textContent = "Password must be at least 6 characters.";
+            errorBox.style.display = "block";
+            return;
+          }
+
+          const user = {
+            id: document.getElementById("studentId").value.trim(),
+            firstName: document.getElementById("firstName").value.trim(),
+            lastName: document.getElementById("lastName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            password: password,
+            major: document.getElementById("major").value.trim(),
+            building: document.getElementById("building").value,
+            room: document.getElementById("room").value.trim(),
+            floor: "",
+            roomType: "",
+          };
+
+          const result = Auth.register(user);
+          if (!result.ok) {
+            errorBox.textContent = result.error;
+            errorBox.style.display = "block";
+            return;
+          }
+
+          // Auto-login and redirect
+          Auth.login(user.email, password);
+          location.href = "dashboard2.html";
+        });
+      });
+    </script>
+  </body>
+</html>
