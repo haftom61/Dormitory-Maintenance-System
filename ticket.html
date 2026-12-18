@@ -303,10 +303,11 @@
         container.innerHTML = renderTicket(ticket, isOwner, isStaff);
         attachHandlers(ticket);
 
-        function renderTicket(t, isOwner, isStaff) {
-          const photoHtml = (t.photos || []).length
+        // ✅ FIX: parameter renamed from `t` to `tk` so it doesn't shadow global t()
+        function renderTicket(tk, isOwner, isStaff) {
+          const photoHtml = (tk.photos || []).length
             ? '<div class="ticket-photos">' +
-              t.photos
+              tk.photos
                 .map(function (p) {
                   return (
                     '<img src="' +
@@ -318,11 +319,11 @@
               "</div>"
             : "";
 
-          const notesHtml = (t.staffNotes || []).length
+          const notesHtml = (tk.staffNotes || []).length
             ? '<h3 data-i18n="heading_staff_notes">' +
               t("heading_staff_notes") +
               '</h3><div class="staff-notes">' +
-              t.staffNotes
+              tk.staffNotes
                 .map(function (n) {
                   return (
                     '<div class="staff-notes-item"><div>' +
@@ -337,12 +338,12 @@
               "</div>"
             : "";
 
-          const history = t.history || [
-            { status: "pending", at: t.createdAt, note: "Request submitted" },
+          const history = tk.history || [
+            { status: "pending", at: tk.createdAt, note: "Request submitted" },
           ];
           const steps = ["pending", "in-progress", "resolved"];
           const currentIdx = steps.indexOf(
-            t.status === "cancelled" ? "pending" : t.status,
+            tk.status === "cancelled" ? "pending" : tk.status,
           );
           const timelineHtml = steps
             .map(function (step, idx) {
@@ -351,11 +352,11 @@
               });
               const done = entry && idx <= currentIdx;
               const current =
-                entry && idx === currentIdx && t.status !== "resolved";
+                entry && idx === currentIdx && tk.status !== "resolved";
               let dotClass = "timeline-status-dot";
               if (done && !current) dotClass += " done";
               if (current) dotClass += " current";
-              if (t.status === "resolved" && step === "resolved")
+              if (tk.status === "resolved" && step === "resolved")
                 dotClass += " done";
               const timeText = entry ? UI.formatDate(entry.at) : "Pending";
               const noteText = entry && entry.note ? entry.note : "";
@@ -380,7 +381,7 @@
             .join("");
 
           const cancelBtn =
-            isOwner && t.status === "pending"
+            isOwner && tk.status === "pending"
               ? '<div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">' +
                 '<button type="button" class="btn btn-secondary" id="cancelBtn">' +
                 t("btn_cancel") +
@@ -392,26 +393,20 @@
               '<h3 style="margin-bottom:1rem;" data-i18n="heading_staff_actions">' +
               t("heading_staff_actions") +
               "</h3>" +
-              '<div class="form-group"><label class="form-label" for="statusSelect">' +
-              t("status_pending") +
-              " / " +
-              t("status_in_progress") +
-              " / " +
-              t("status_resolved") +
-              "</label>" +
+              '<div class="form-group"><label class="form-label" for="statusSelect">Status</label>' +
               '<select class="form-control" id="statusSelect">' +
               '<option value="pending"' +
-              (t.status === "pending" ? " selected" : "") +
+              (tk.status === "pending" ? " selected" : "") +
               ">" +
               UI.formatStatus("pending") +
               "</option>" +
               '<option value="in-progress"' +
-              (t.status === "in-progress" ? " selected" : "") +
+              (tk.status === "in-progress" ? " selected" : "") +
               ">" +
               UI.formatStatus("in-progress") +
               "</option>" +
               '<option value="resolved"' +
-              (t.status === "resolved" ? " selected" : "") +
+              (tk.status === "resolved" ? " selected" : "") +
               ">" +
               UI.formatStatus("resolved") +
               "</option>" +
@@ -425,60 +420,60 @@
             '<div class="card">' +
             '<div class="ticket-header"><div>' +
             '<div class="ticket-id">' +
-            UI.escape(t.id) +
+            UI.escape(tk.id) +
             "</div>" +
             '<h1 class="ticket-title">' +
-            UI.escape(t.title) +
+            UI.escape(tk.title) +
             "</h1></div>" +
             '<span class="status status-' +
-            t.status +
+            tk.status +
             '">' +
-            UI.formatStatus(t.status) +
+            UI.formatStatus(tk.status) +
             "</span></div>" +
             '<div class="ticket-meta-grid">' +
             '<div class="ticket-meta-item"><div class="meta-label">' +
             t("form_issue_type") +
             '</div><div class="meta-value">' +
-            UI.formatType(t.type) +
+            UI.formatType(tk.type) +
             "</div></div>" +
             '<div class="ticket-meta-item"><div class="meta-label">' +
             t("form_urgency") +
             '</div><div class="meta-value">' +
-            UI.formatUrgency(t.urgency) +
+            UI.formatUrgency(tk.urgency) +
             "</div></div>" +
             '<div class="ticket-meta-item"><div class="meta-label">' +
             t("form_building") +
             '</div><div class="meta-value">' +
-            UI.escape(t.building) +
+            UI.escape(tk.building) +
             "</div></div>" +
             '<div class="ticket-meta-item"><div class="meta-label">' +
             t("form_room") +
             '</div><div class="meta-value">' +
-            UI.escape(t.room) +
+            UI.escape(tk.room) +
             "</div></div>" +
             '<div class="ticket-meta-item"><div class="meta-label">Submitted</div><div class="meta-value">' +
-            UI.formatDate(t.createdAt) +
+            UI.formatDate(tk.createdAt) +
             "</div></div>" +
             '<div class="ticket-meta-item"><div class="meta-label">Last Update</div><div class="meta-value">' +
-            UI.timeAgo(t.updatedAt) +
+            UI.timeAgo(tk.updatedAt) +
             "</div></div>" +
             "</div>" +
             '<h3 data-i18n="heading_ticket_desc">' +
             t("heading_ticket_desc") +
             "</h3>" +
             '<div class="ticket-description">' +
-            UI.escape(t.description) +
+            UI.escape(tk.description) +
             "</div>" +
-            (t.specificLocation
+            (tk.specificLocation
               ? "<p><strong>Location detail:</strong> " +
-                UI.escape(t.specificLocation) +
+                UI.escape(tk.specificLocation) +
                 "</p>"
               : "") +
-            (t.instructions
+            (tk.instructions
               ? "<p><strong>" +
                 t("form_instructions") +
                 ":</strong> " +
-                UI.escape(t.instructions) +
+                UI.escape(tk.instructions) +
                 "</p>"
               : "") +
             photoHtml +

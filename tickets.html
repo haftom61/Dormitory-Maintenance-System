@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tickets - University Dorm System</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="icon" href="unnamed.png" />
+  </head>
+  <body data-requires-auth="true">
+    <header class="header">
+      <div class="header-container">
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
+        </button>
+        <div class="university-info">
+          <div class="logo">
+            <img src="./unnamed.png" alt="University Logo" />
+          </div>
+          <div class="university-name">
+            <h1>Mekelle University</h1>
+            <p>Dormitory Maintenance System</p>
+          </div>
+        </div>
+        <nav class="nav" id="nav">
+          <a href="dashboard2.html" class="nav-link"
+            ><span class="nav-icon">📊</span
+            ><span data-i18n="nav_home">Home</span></a
+          >
+          <a href="reportissue.html" class="nav-link"
+            ><span class="nav-icon">📝</span
+            ><span data-i18n="nav_report">Report Issue</span></a
+          >
+          <a href="schedule.html" class="nav-link"
+            ><span class="nav-icon">📅</span
+            ><span data-i18n="nav_schedule">Schedule</span></a
+          >
+          <a href="emergency.html" class="nav-link"
+            ><span class="nav-icon">🚨</span
+            ><span data-i18n="nav_emergency">Emergency</span></a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span class="nav-icon">👤</span
+            ><span data-i18n="nav_profile">Profile</span></a
+          >
+        </nav>
+        <div class="nav-overlay" id="navOverlay"></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div style="margin-bottom: 1rem">
+          <a href="dashboard2.html" class="btn btn-secondary"
+            >← Back to Dashboard</a
+          >
+        </div>
+
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 1rem;
+            "
+          >
+            <div>
+              <h2 style="margin-bottom: 0.25rem">My Tickets</h2>
+              <p style="margin: 0; color: var(--light-text)">
+                All your maintenance requests in one place
+              </p>
+            </div>
+            <a
+              href="reportissue.html"
+              class="btn btn-primary"
+              data-i18n="btn_report_new"
+              >Report New Issue</a
+            >
+          </div>
+        </div>
+
+        <div class="stats-grid" id="ticketStats"></div>
+
+        <div class="card">
+          <h3>Filters</h3>
+          <div class="tickets-filters">
+            <select class="form-control" id="filterStatus" aria-label="Status">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select
+              class="form-control"
+              id="filterUrgency"
+              aria-label="Urgency"
+            >
+              <option value="">All Urgencies</option>
+              <option value="emergency">Emergency</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <select
+              class="form-control"
+              id="filterBuilding"
+              aria-label="Building"
+            >
+              <option value="">All Buildings</option>
+              <option value="Hidase 1">Hidase 1</option>
+              <option value="Hidase 2">Hidase 2</option>
+              <option value="Hidase 3">Hidase 3</option>
+              <option value="Hidase 4">Hidase 4</option>
+            </select>
+            <input
+              type="text"
+              class="form-control"
+              id="filterSearch"
+              placeholder="Search by ID, title, room..."
+            />
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="ticketsList"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Mekelle University</h3>
+          <p>
+            Providing excellent campus living experiences through efficient
+            maintenance and support services.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3 data-i18n="heading_quick_links">Quick Links</h3>
+          <div class="footer-links">
+            <a href="dashboard2.html" class="footer-link"
+              ><i>📊</i> Dashboard</a
+            >
+            <a href="reportissue.html" class="footer-link"
+              ><i>📝</i> Report Issue</a
+            >
+            <a href="profile.html" class="footer-link"><i>📋</i> Profile</a>
+            <a href="emergency.html" class="footer-link"
+              ><i>🚨</i> Emergency Contacts</a
+            >
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3 data-i18n="heading_support">Support</h3>
+          <div class="footer-links">
+            <a href="#" class="footer-link"
+              ><i>❓</i> <span data-i18n="footer_help">Help Center</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>📚</i>
+              <span data-i18n="footer_guide">Maintenance Guide</span></a
+            >
+            <a href="#" class="footer-link"
+              ><i>👥</i> <span data-i18n="footer_staff">Contact Staff</span></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">
+          &copy; 2025 Mekelle University. All rights reserved. | MU-Dormitory
+          Maintenance System v2.0
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="Twitter">t</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+        </div>
+      </div>
+    </footer>
+
+    <style>
+      .tickets-filters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+      }
+      .ticket-card {
+        padding: 1.25rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        transition: all 0.25s ease;
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: white;
+      }
+      .ticket-card:hover {
+        border-color: var(--medium-blue);
+        box-shadow: 0 4px 12px rgba(74, 144, 226, 0.15);
+        transform: translateY(-2px);
+      }
+      .ticket-card:last-child {
+        margin-bottom: 0;
+      }
+      .ticket-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .ticket-card-id {
+        font-family: monospace;
+        font-size: 0.8rem;
+        color: var(--light-text);
+        margin-bottom: 0.25rem;
+      }
+      .ticket-card-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--dark-text);
+        margin: 0;
+      }
+      .ticket-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--light-text);
+        margin-top: 0.5rem;
+      }
+      @media (max-width: 768px) {
+        .tickets-filters {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <script src="app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const user = Auth.current();
+        if (!user) return;
+
+        const listEl = document.getElementById("ticketsList");
+        const statsEl = document.getElementById("ticketStats");
+        const filterStatus = document.getElementById("filterStatus");
+        const filterUrgency = document.getElementById("filterUrgency");
+        const filterBuilding = document.getElementById("filterBuilding");
+        const filterSearch = document.getElementById("filterSearch");
+
+        function renderStats() {
+          const s = Tickets.statsFor(user.id);
+          statsEl.innerHTML =
+            '<div class="card"><h3>Total</h3><div class="stat-number">' +
+            s.total +
+            "</div><p>All requests</p></div>" +
+            '<div class="card"><h3 data-i18n="status_pending">Pending</h3><div class="stat-number">' +
+            s.pending +
+            "</div><p>Awaiting review</p></div>" +
+            '<div class="card"><h3 data-i18n="status_in_progress">In Progress</h3><div class="stat-number">' +
+            s.inProgress +
+            "</div><p>Being fixed</p></div>" +
+            '<div class="card"><h3 data-i18n="status_resolved">Resolved</h3><div class="stat-number">' +
+            s.resolved +
+            "</div><p>Completed</p></div>";
+          applyI18n();
+        }
+
+        function getFiltered() {
+          let list = Tickets.byUser(user.id);
+          const st = filterStatus.value;
+          const u = filterUrgency.value;
+          const b = filterBuilding.value;
+          const q = filterSearch.value.trim().toLowerCase();
+          if (st) list = list.filter((tk) => tk.status === st);
+          if (u) list = list.filter((tk) => tk.urgency === u);
+          if (b) list = list.filter((tk) => tk.building === b);
+          if (q)
+            list = list.filter(
+              (tk) =>
+                (tk.id || "").toLowerCase().includes(q) ||
+                (tk.title || "").toLowerCase().includes(q) ||
+                (tk.room || "").toLowerCase().includes(q) ||
+                (tk.description || "").toLowerCase().includes(q),
+            );
+          return list;
+        }
+
+        function renderList() {
+          const list = getFiltered();
+          if (list.length === 0) {
+            const isEmpty = Tickets.byUser(user.id).length === 0;
+            listEl.innerHTML =
+              '<div class="empty-state">' +
+              '<div class="empty-icon">' +
+              (isEmpty ? "📭" : "🔍") +
+              "</div>" +
+              "<h3>" +
+              (isEmpty ? "No tickets yet" : "No tickets match your filters") +
+              "</h3>" +
+              "<p>" +
+              (isEmpty
+                ? "Report your first issue to get started."
+                : "Try clearing your filters.") +
+              "</p>" +
+              (isEmpty
+                ? '<a href="reportissue.html" class="btn btn-primary" style="margin-top:1rem;">Report New Issue</a>'
+                : "") +
+              "</div>";
+            return;
+          }
+
+          listEl.innerHTML = list
+            .map(function (tk) {
+              return (
+                '<a class="ticket-card" href="ticket.html?id=' +
+                tk.id +
+                '">' +
+                '<div class="ticket-card-header">' +
+                "<div>" +
+                '<div class="ticket-card-id">' +
+                UI.escape(tk.id) +
+                "</div>" +
+                '<div class="ticket-card-title">' +
+                UI.escape(tk.title) +
+                "</div>" +
+                "</div>" +
+                '<span class="status status-' +
+                tk.status +
+                '">' +
+                UI.formatStatus(tk.status) +
+                "</span>" +
+                "</div>" +
+                '<div class="ticket-card-meta">' +
+                "<span>🏢 " +
+                UI.escape(tk.building) +
+                " / Room " +
+                UI.escape(tk.room) +
+                "</span>" +
+                "<span>⚡ " +
+                UI.formatUrgency(tk.urgency) +
+                "</span>" +
+                "<span>🔧 " +
+                UI.formatType(tk.type) +
+                "</span>" +
+                "<span>🕒 " +
+                UI.timeAgo(tk.updatedAt) +
+                "</span>" +
+                "</div>" +
+                "</a>"
+              );
+            })
+            .join("");
+        }
+
+        filterStatus.addEventListener("change", renderList);
+        filterUrgency.addEventListener("change", renderList);
+        filterBuilding.addEventListener("change", renderList);
+        filterSearch.addEventListener("input", renderList);
+
+        renderStats();
+        renderList();
+      });
+    </script>
+  </body>
+</html>

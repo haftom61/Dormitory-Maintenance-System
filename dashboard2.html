@@ -59,11 +59,27 @@
 
     <main class="main-content">
       <div class="container">
-        <div class="slideshow-container">
+        <!-- Slideshow -->
+        <section
+          class="slideshow-container"
+          id="slideshow"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured DormCare images"
+          tabindex="0"
+        >
           <div
             class="slide active"
-            style="background-image: url(&quot;./unnamed.png&quot;)"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="1 of 4"
           >
+            <img
+              src="./unnamed.png"
+              alt="Mekelle University campus"
+              class="slide-image"
+              draggable="false"
+            />
             <div class="slide-content">
               <h3>Welcome to Mekelle University DormCare System</h3>
               <p>Efficient maintenance solutions for campus living</p>
@@ -71,8 +87,16 @@
           </div>
           <div
             class="slide"
-            style="background-image: url(&quot;./OIP.webp&quot;)"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="2 of 4"
           >
+            <img
+              src="./OIP.webp"
+              alt="Reporting a maintenance issue"
+              class="slide-image"
+              draggable="false"
+            />
             <div class="slide-content">
               <h3>Quick Issue Reporting</h3>
               <p>Report maintenance problems in just a few clicks</p>
@@ -80,10 +104,16 @@
           </div>
           <div
             class="slide"
-            style="
-              background-image: url(&quot;./photo_2025-11-23_11-41-30.jpg&quot;);
-            "
+            role="group"
+            aria-roledescription="slide"
+            aria-label="3 of 4"
           >
+            <img
+              src="./photo_2025-11-23_11-41-30.jpg"
+              alt="Tracking maintenance requests"
+              class="slide-image"
+              draggable="false"
+            />
             <div class="slide-content">
               <h3>Real-Time Tracking</h3>
               <p>Monitor your request status with live updates</p>
@@ -91,28 +121,128 @@
           </div>
           <div
             class="slide"
-            style="
-              background-image: url(&quot;./photo_2025-11-23_11-41-46.jpg&quot;);
-            "
+            role="group"
+            aria-roledescription="slide"
+            aria-label="4 of 4"
           >
+            <img
+              src="./photo_2025-11-23_11-41-46.jpg"
+              alt="24/7 support team"
+              class="slide-image"
+              draggable="false"
+            />
             <div class="slide-content">
               <h3>24/7 Support</h3>
               <p>Emergency services available around the clock</p>
             </div>
           </div>
-          <div class="slide-indicators">
-            <span class="indicator active" data-slide="0"></span>
-            <span class="indicator" data-slide="1"></span>
-            <span class="indicator" data-slide="2"></span>
-            <span class="indicator" data-slide="3"></span>
+
+          <button
+            type="button"
+            class="slide-nav prev"
+            aria-label="Previous slide"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button type="button" class="slide-nav next" aria-label="Next slide">
+            <span aria-hidden="true">›</span>
+          </button>
+
+          <div
+            class="slide-indicators"
+            role="tablist"
+            aria-label="Slide navigation"
+          >
+            <button
+              type="button"
+              class="indicator active"
+              role="tab"
+              aria-label="Go to slide 1"
+              aria-selected="true"
+              data-slide="0"
+            ></button>
+            <button
+              type="button"
+              class="indicator"
+              role="tab"
+              aria-label="Go to slide 2"
+              aria-selected="false"
+              data-slide="1"
+            ></button>
+            <button
+              type="button"
+              class="indicator"
+              role="tab"
+              aria-label="Go to slide 3"
+              aria-selected="false"
+              data-slide="2"
+            ></button>
+            <button
+              type="button"
+              class="indicator"
+              role="tab"
+              aria-label="Go to slide 4"
+              aria-selected="false"
+              data-slide="3"
+            ></button>
+          </div>
+        </section>
+
+        <!-- Announcements (rendered dynamically) -->
+        <div id="announcementContainer"></div>
+
+        <!-- Welcome card with time-based greeting, room snapshot, refresh -->
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              gap: 1rem;
+              flex-wrap: wrap;
+            "
+          >
+            <div style="flex: 1; min-width: 220px">
+              <h2 id="welcomeName" style="margin-bottom: 0.5rem">Welcome!</h2>
+              <p style="margin: 0; color: var(--light-text); font-size: 0.9rem">
+                📍 <span id="roomSnapshot">—</span>
+                <a
+                  href="profile.html"
+                  style="
+                    color: var(--medium-blue);
+                    font-size: 0.85rem;
+                    margin-left: 0.5rem;
+                    text-decoration: none;
+                    font-weight: 600;
+                  "
+                  >Edit</a
+                >
+              </p>
+              <p
+                style="
+                  margin: 0.5rem 0 0;
+                  color: var(--light-text);
+                  font-size: 0.9rem;
+                "
+              >
+                Quick overview of your dormitory maintenance requests
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              style="padding: 0.5rem 1rem; font-size: 0.85rem"
+              onclick="location.reload()"
+            >
+              ↻ Refresh
+            </button>
           </div>
         </div>
 
-        <div class="card">
-          <h2 id="welcomeName">Welcome Back!</h2>
-          <p>Quick overview of your dormitory maintenance requests</p>
-        </div>
+        <!-- Urgent ticket banner (rendered dynamically) -->
+        <div id="urgentBanner" style="display: none"></div>
 
+        <!-- Stats -->
         <div class="stats-grid">
           <div class="card">
             <h3 data-i18n="status_pending">Pending</h3>
@@ -136,6 +266,7 @@
           </div>
         </div>
 
+        <!-- Charts -->
         <div class="charts-grid">
           <div class="card chart-card">
             <h3 data-i18n="chart_buildings">Tickets by Building</h3>
@@ -151,6 +282,10 @@
           </div>
         </div>
 
+        <!-- Next scheduled maintenance -->
+        <div id="nextMaintenance"></div>
+
+        <!-- Quick Actions + Emergency Contacts -->
         <div class="quick-actions-grid">
           <div class="card">
             <h3 data-i18n="heading_quick_links">Quick Actions</h3>
@@ -195,8 +330,26 @@
           </div>
         </div>
 
+        <!-- Recent Activity with View All link -->
         <div class="card">
-          <h3>Recent Activity</h3>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 1rem;
+              gap: 1rem;
+              flex-wrap: wrap;
+            "
+          >
+            <h3 style="margin: 0">Recent Activity</h3>
+            <a
+              href="tickets.html"
+              class="btn btn-secondary"
+              style="padding: 0.4rem 0.9rem; font-size: 0.8rem"
+              >View All →</a
+            >
+          </div>
           <div class="activity-list" id="recentActivity"></div>
         </div>
       </div>
@@ -268,9 +421,85 @@
         const user = Auth.current();
         if (!user) return;
 
+        /* ---------- Time-based greeting ---------- */
+        const hour = new Date().getHours();
+        const greeting =
+          hour < 12
+            ? "Good morning"
+            : hour < 17
+              ? "Good afternoon"
+              : "Good evening";
         document.getElementById("welcomeName").textContent =
-          "Welcome Back, " + user.firstName + "!";
+          greeting + ", " + user.firstName + "!";
 
+        /* ---------- Room snapshot ---------- */
+        const roomSnapshot = document.getElementById("roomSnapshot");
+        if (user.building && user.room) {
+          roomSnapshot.textContent = user.building + " · Room " + user.room;
+        } else if (user.building) {
+          roomSnapshot.textContent = user.building;
+        } else {
+          roomSnapshot.textContent = "No room set";
+        }
+
+        /* ---------- Announcements ---------- */
+        (function renderAnnouncements() {
+          const list = (window.ANNOUNCEMENTS || []).filter((a) => a.active);
+          if (!list.length) return;
+          const container = document.getElementById("announcementContainer");
+          container.innerHTML = list
+            .map(function (a) {
+              return (
+                '<div class="announcement-banner">' +
+                "📢 " +
+                UI.escape(a.text) +
+                ' <span style="color:var(--light-text);font-size:0.8rem;">· ' +
+                UI.escape(a.date) +
+                "</span>" +
+                "</div>"
+              );
+            })
+            .join("");
+        })();
+
+        /* ---------- Urgent ticket banner ---------- */
+        (function renderUrgent() {
+          const urgent = Tickets.byUser(user.id).filter(function (tk) {
+            return (
+              (tk.urgency === "emergency" || tk.urgency === "high") &&
+              (tk.status === "pending" || tk.status === "in-progress")
+            );
+          });
+          if (!urgent.length) return;
+          const banner = document.getElementById("urgentBanner");
+          banner.style.display = "block";
+          banner.innerHTML =
+            '<div class="urgent-alert">' +
+            '<div class="urgent-alert-icon">🚨</div>' +
+            '<div class="urgent-alert-body">' +
+            "<strong>" +
+            urgent.length +
+            " urgent ticket" +
+            (urgent.length > 1 ? "s" : "") +
+            " need attention</strong>" +
+            "<p>Your " +
+            UI.formatUrgency(urgent[0].urgency) +
+            "-priority request " +
+            '<a href="ticket.html?id=' +
+            urgent[0].id +
+            '">' +
+            UI.escape(urgent[0].id) +
+            "</a> is " +
+            UI.formatStatus(urgent[0].status).toLowerCase() +
+            ".</p>" +
+            "</div>" +
+            '<a href="ticket.html?id=' +
+            urgent[0].id +
+            '" class="btn btn-primary" style="padding:0.5rem 1rem; font-size:0.85rem;">View</a>' +
+            "</div>";
+        })();
+
+        /* ---------- Stats ---------- */
         const stats = Tickets.statsFor(user.id);
         document.querySelector('[data-stat="pending"]').textContent =
           stats.pending;
@@ -281,18 +510,53 @@
         document.querySelector('[data-stat="response"]').textContent =
           stats.avgResponseHours ? stats.avgResponseHours + "h" : "—";
 
-        /* Recent activity */
+        /* ---------- Next scheduled maintenance ---------- */
+        (function renderNextMaintenance() {
+          const next = {
+            title: "Cleaning Maintenance",
+            date: "Jan 22",
+            time: "8:00 AM – 12:00 PM",
+            building: "All Buildings",
+          };
+          document.getElementById("nextMaintenance").innerHTML =
+            '<div class="card next-maint-card">' +
+            '<div class="next-maint-icon">📅</div>' +
+            '<div class="next-maint-body">' +
+            '<div class="next-maint-label">Next Scheduled Maintenance</div>' +
+            "<strong>" +
+            next.title +
+            "</strong>" +
+            '<div class="next-maint-meta">' +
+            next.date +
+            " · " +
+            next.time +
+            " · " +
+            next.building +
+            "</div>" +
+            "</div>" +
+            '<a href="schedule.html" class="btn btn-secondary" style="padding:0.5rem 1rem; font-size:0.85rem;">See Schedule</a>' +
+            "</div>";
+        })();
+
+        /* ---------- Recent Activity ---------- */
         const listEl = document.getElementById("recentActivity");
-        const recent = Tickets.byUser(user.id).slice(0, 3);
-        if (recent.length === 0) {
+        const allTickets = Tickets.byUser(user.id);
+
+        if (allTickets.length === 0) {
           listEl.innerHTML =
             '<div class="empty-state">' +
-            '<div class="empty-icon">📭</div>' +
-            "<h3>No tickets yet</h3>" +
-            "<p>Report your first maintenance issue to get started.</p>" +
-            '<a href="reportissue.html" class="btn btn-primary" style="margin-top:1rem;" data-i18n="btn_report_new">Report an Issue</a></div>';
-          applyI18n();
+            '<div class="empty-icon">🎉</div>' +
+            "<h3>Welcome to DormCare!</h3>" +
+            "<p>You haven't reported any issues yet. Here's how it works:</p>" +
+            '<ol class="onboarding-steps">' +
+            "<li>Click <strong>Report New Issue</strong> below</li>" +
+            "<li>Describe the problem and attach photos</li>" +
+            "<li>We'll notify you when staff updates your ticket</li>" +
+            "</ol>" +
+            '<a href="reportissue.html" class="btn btn-primary" style="margin-top:1rem;">Get Started</a>' +
+            "</div>";
         } else {
+          const recent = allTickets.slice(0, 3);
           listEl.innerHTML = recent
             .map(function (tk) {
               return (
@@ -325,7 +589,7 @@
             .join("");
         }
 
-        /* Charts */
+        /* ---------- Charts ---------- */
         if (typeof Chart === "undefined") {
           document.querySelectorAll(".chart-container").forEach(function (el) {
             el.innerHTML =
@@ -334,9 +598,8 @@
           return;
         }
 
-        const userTickets = Tickets.byUser(user.id);
         const buildings = {};
-        userTickets.forEach(function (tk) {
+        allTickets.forEach(function (tk) {
           const b = tk.building || "Unspecified";
           buildings[b] = (buildings[b] || 0) + 1;
         });

@@ -1,3 +1,8 @@
+/* ============================================================
+   app.js — shared across all pages
+   Data layer + Auth + Tickets + UI + i18n + slideshow + SW
+   ============================================================ */
+
 /* ============ Low-level storage ============ */
 const DB = {
   get(key, fallback) {
@@ -248,6 +253,17 @@ function applyI18n() {
   });
 }
 
+/* ============ Announcements ============ */
+const ANNOUNCEMENTS = [
+  {
+    id: 1,
+    text: "Scheduled water shutdown this Friday 9AM–2PM in Hidase 2.",
+    date: "2025-01-20",
+    active: true,
+  },
+];
+window.ANNOUNCEMENTS = ANNOUNCEMENTS;
+
 /* ============ Auth ============ */
 const Auth = {
   users() {
@@ -256,6 +272,7 @@ const Auth = {
   saveUsers(list) {
     DB.set("mu_users", list);
   },
+
   register(user) {
     const users = this.users();
     if (users.find((u) => u.email.toLowerCase() === user.email.toLowerCase()))
@@ -270,6 +287,7 @@ const Auth = {
     this.saveUsers(users);
     return { ok: true, user: newUser };
   },
+
   login(email, password) {
     const user = this.users().find(
       (u) =>
@@ -280,18 +298,22 @@ const Auth = {
     DB.set("mu_session", { id: user.id, email: user.email, role: user.role });
     return { ok: true, user };
   },
+
   logout() {
     DB.remove("mu_session");
     location.href = "login.html";
   },
+
   current() {
     const s = DB.get("mu_session", null);
     if (!s) return null;
     return this.users().find((u) => u.id === s.id) || null;
   },
+
   isLoggedIn() {
     return !!this.current();
   },
+
   requireLogin() {
     if (!this.isLoggedIn()) {
       const next = encodeURIComponent(
@@ -302,6 +324,7 @@ const Auth = {
     }
     return true;
   },
+
   requireStaff() {
     if (!this.requireLogin()) return false;
     const u = this.current();
@@ -312,6 +335,7 @@ const Auth = {
     }
     return true;
   },
+
   update(patch) {
     const s = DB.get("mu_session", null);
     if (!s) return false;
@@ -332,16 +356,18 @@ const Tickets = {
   save(list) {
     DB.set("mu_tickets", list);
   },
+
   nextId() {
     const year = new Date().getFullYear();
     const list = this.all();
     let max = 0;
-    list.forEach((t) => {
-      const m = /^MU-(\d{4})-(\d+)$/.exec(t.id || "");
+    list.forEach((tk) => {
+      const m = /^MU-(\d{4})-(\d+)$/.exec(tk.id || "");
       if (m && m[1] === String(year)) max = Math.max(max, parseInt(m[2], 10));
     });
     return "MU-" + year + "-" + String(max + 1).padStart(4, "0");
   },
+
   add(ticket) {
     const list = this.all();
     const now = Date.now();
@@ -368,71 +394,78 @@ const Tickets = {
     this.save(list);
     return tObj;
   },
+
   byId(id) {
-    return this.all().find((t) => t.id === id) || null;
+    return this.all().find((tk) => tk.id === id) || null;
   },
   byUser(uid) {
-    return this.all().filter((t) => t.userId === uid);
+    return this.all().filter((tk) => tk.userId === uid);
   },
+
   updateStatus(id, status, note) {
     const list = this.all();
-    const i = list.findIndex((t) => t.id === id);
+    const i = list.findIndex((tk) => tk.id === id);
     if (i === -1) return null;
     const now = Date.now();
     list[i].status = status;
     list[i].updatedAt = now;
     list[i].history = list[i].history || [];
     list[i].history.push({
-      status,
+      status: status,
       at: now,
       note: note || "Status changed to " + status,
     });
     this.save(list);
     return list[i];
   },
+
   addNote(id, note) {
     const list = this.all();
-    const i = list.findIndex((t) => t.id === id);
+    const i = list.findIndex((tk) => tk.id === id);
     if (i === -1) return null;
     const now = Date.now();
     list[i].staffNotes = list[i].staffNotes || [];
-    list[i].staffNotes.push({ at: now, note });
+    list[i].staffNotes.push({ at: now, note: note });
     list[i].updatedAt = now;
     this.save(list);
     return list[i];
   },
+
   findDuplicate(opts) {
     return (
       this.all().find(
-        (t) =>
-          t.building === opts.building &&
-          t.room === opts.room &&
-          t.type === opts.type &&
-          t.userId === opts.userId &&
-          (t.status === "pending" || t.status === "in-progress"),
+        (tk) =>
+          tk.building === opts.building &&
+          tk.room === opts.room &&
+          tk.type === opts.type &&
+          tk.userId === opts.userId &&
+          (tk.status === "pending" || tk.status === "in-progress"),
       ) || null
     );
   },
+
   statsFor(userId) {
     const list = userId ? this.byUser(userId) : this.all();
-    const pending = list.filter((t) => t.status === "pending").length;
-    const inProgress = list.filter((t) => t.status === "in-progress").length;
-    const resolved = list.filter((t) => t.status === "resolved").length;
-    const cancelled = list.filter((t) => t.status === "cancelled").length;
-    const resolvedList = list.filter((t) => t.status === "resolved");
+    const pending = list.filter((tk) => tk.status === "pending").length;
+    const inProgress = list.filter((tk) => tk.status === "in-progress").length;
+    const resolved = list.filter((tk) => tk.status === "resolved").length;
+    const cancelled = list.filter((tk) => tk.status === "cancelled").length;
+
+    const resolvedList = list.filter((tk) => tk.status === "resolved");
     let totalMs = 0,
       withProgress = 0;
-    resolvedList.forEach((t) => {
-      const hist = t.history || [];
+    resolvedList.forEach((tk) => {
+      const hist = tk.history || [];
       const firstProgress = hist.find((h) => h.status === "in-progress");
       if (firstProgress) {
-        totalMs += firstProgress.at - t.createdAt;
+        totalMs += firstProgress.at - tk.createdAt;
         withProgress++;
       }
     });
     const avgResponseHours = withProgress
       ? Math.round(totalMs / withProgress / 3600000)
       : null;
+
     return {
       total: list.length,
       pending,
@@ -466,6 +499,7 @@ const UI = {
       setTimeout(() => el.remove(), 300);
     }, 3200);
   },
+
   timeAgo(ts) {
     const diff = Date.now() - ts;
     const min = Math.floor(diff / 60000);
@@ -477,14 +511,17 @@ const UI = {
     if (d < 30) return d + " day" + (d > 1 ? "s" : "") + " ago";
     return new Date(ts).toLocaleDateString();
   },
+
   formatDate(ts) {
     return new Date(ts).toLocaleString();
   },
+
   escape(str) {
     const div = document.createElement("div");
     div.textContent = str == null ? "" : String(str);
     return div.innerHTML;
   },
+
   formatStatus(s) {
     return t("status_" + s.replace("-", "_"));
   },
@@ -494,6 +531,7 @@ const UI = {
   formatType(ty) {
     return t("type_" + ty.replace("-", "_"));
   },
+
   async compressImage(file, maxWidth, quality) {
     maxWidth = maxWidth || 800;
     quality = quality || 0.7;
@@ -516,7 +554,7 @@ const UI = {
 };
 
 /* ============ Seed default staff ============ */
-(function () {
+(function seedStaff() {
   if (DB.get("mu_seeded_staff", false)) return;
   const users = Auth.users();
   if (!users.find((u) => u.role === "staff")) {
@@ -543,13 +581,18 @@ const UI = {
 /* ============ Init page chrome ============ */
 function initApp() {
   const body = document.body;
-  if (body.dataset.requiresStaff === "true") Auth.requireStaff();
-  else if (body.dataset.requiresAuth === "true") Auth.requireLogin();
+
+  /* 1. Auth guards */
+  if (body.dataset.requiresStaff === "true") {
+    Auth.requireStaff();
+  } else if (body.dataset.requiresAuth === "true") {
+    Auth.requireLogin();
+  }
 
   const session = Auth.current();
-
-  /* Language switcher injection */
   const navEl = document.querySelector(".nav");
+
+  /* 2. Inject language switcher + Admin/Logout into the nav */
   if (navEl) {
     const langWrap = document.createElement("div");
     langWrap.className = "lang-switcher-wrap";
@@ -557,7 +600,8 @@ function initApp() {
       '<select class="lang-switcher" aria-label="Language">' +
       '<option value="en">English</option>' +
       '<option value="ti">ትግርኛ</option>' +
-      '<option value="am">አማርኛ</option></select>';
+      '<option value="am">አማርኛ</option>' +
+      "</select>";
     navEl.appendChild(langWrap);
     const sel = langWrap.querySelector(".lang-switcher");
     sel.value = DB.get("mu_lang", "en");
@@ -596,10 +640,11 @@ function initApp() {
     }
   }
 
-  /* Hamburger + ESC to close */
+  /* 3. Hamburger + ESC to close */
   const hamburger = document.getElementById("hamburger");
   const nav = document.getElementById("nav");
   const navOverlay = document.getElementById("navOverlay");
+
   function closeMenu() {
     if (hamburger) {
       hamburger.classList.remove("active");
@@ -608,6 +653,7 @@ function initApp() {
     if (nav) nav.classList.remove("active");
     if (navOverlay) navOverlay.classList.remove("active");
   }
+
   if (hamburger && nav && navOverlay) {
     hamburger.setAttribute("aria-expanded", "false");
     hamburger.addEventListener("click", function () {
@@ -628,7 +674,7 @@ function initApp() {
     });
   }
 
-  /* Nav highlight */
+  /* 4. Highlight current page in nav */
   let currentPage = window.location.pathname.split("/").pop();
   if (!currentPage) currentPage = "dashboard2.html";
   document.querySelectorAll(".nav .nav-link").forEach(function (link) {
@@ -644,30 +690,139 @@ function initApp() {
     }
   });
 
-  /* Slideshow (only if present) */
-  const slides = document.querySelectorAll(".slide");
-  const indicators = document.querySelectorAll(".indicator");
-  if (slides.length > 0) {
-    let currentSlide = 0;
+  /* 5. Modern slideshow — pause, keyboard, swipe, ARIA, reduced-motion */
+  (function initSlideshow() {
+    const container = document.querySelector(".slideshow-container");
+    if (!container) return;
+    const slides = container.querySelectorAll(".slide");
+    const indicators = container.querySelectorAll(".indicator");
+    const prevBtn = container.querySelector(".slide-nav.prev");
+    const nextBtn = container.querySelector(".slide-nav.next");
     const slideCount = slides.length;
+    if (slideCount === 0) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const INTERVAL = 5000;
+    let currentSlide = 0;
+    let timer = null;
+    let isPaused = false;
+
     function showSlide(n) {
-      slides.forEach((s) => s.classList.remove("active"));
-      indicators.forEach((i) => i.classList.remove("active"));
+      slides.forEach(function (s) {
+        s.classList.remove("active");
+      });
+      indicators.forEach(function (ind) {
+        ind.classList.remove("active");
+        ind.setAttribute("aria-selected", "false");
+      });
       currentSlide = (n + slideCount) % slideCount;
       slides[currentSlide].classList.add("active");
-      if (indicators[currentSlide])
+      if (indicators[currentSlide]) {
         indicators[currentSlide].classList.add("active");
+        indicators[currentSlide].setAttribute("aria-selected", "true");
+      }
     }
-    setInterval(() => showSlide(currentSlide + 1), 5000);
-    indicators.forEach(function (ind, idx) {
-      ind.addEventListener("click", () => showSlide(idx));
-    });
-  }
 
-  /* Apply translations */
+    function start() {
+      if (prefersReducedMotion) return;
+      stop();
+      timer = setInterval(function () {
+        showSlide(currentSlide + 1);
+      }, INTERVAL);
+    }
+
+    function stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function manualGo(n) {
+      showSlide(n);
+      if (!isPaused) start();
+    }
+
+    indicators.forEach(function (ind, idx) {
+      ind.addEventListener("click", function () {
+        manualGo(idx);
+      });
+    });
+
+    if (prevBtn)
+      prevBtn.addEventListener("click", function () {
+        manualGo(currentSlide - 1);
+      });
+    if (nextBtn)
+      nextBtn.addEventListener("click", function () {
+        manualGo(currentSlide + 1);
+      });
+
+    /* Pause on hover / focus / hidden tab */
+    container.addEventListener("mouseenter", function () {
+      isPaused = true;
+      stop();
+    });
+    container.addEventListener("mouseleave", function () {
+      isPaused = false;
+      start();
+    });
+    container.addEventListener("focusin", function () {
+      isPaused = true;
+      stop();
+    });
+    container.addEventListener("focusout", function (e) {
+      if (!container.contains(e.relatedTarget)) {
+        isPaused = false;
+        start();
+      }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else if (!isPaused) start();
+    });
+
+    /* Keyboard */
+    container.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        manualGo(currentSlide - 1);
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        manualGo(currentSlide + 1);
+      }
+    });
+
+    /* Touch swipe */
+    let touchStartX = 0;
+    container.addEventListener(
+      "touchstart",
+      function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true },
+    );
+    container.addEventListener(
+      "touchend",
+      function (e) {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) {
+          manualGo(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+      },
+      { passive: true },
+    );
+
+    start();
+  })();
+
+  /* 6. Apply translations */
   applyI18n();
 
-  /* Register service worker */
+  /* 7. Register service worker */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker
@@ -683,6 +838,7 @@ if (document.readyState === "loading") {
   initApp();
 }
 
+/* Expose globally */
 window.DB = DB;
 window.Auth = Auth;
 window.Tickets = Tickets;
