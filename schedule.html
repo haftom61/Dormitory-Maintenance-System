@@ -92,7 +92,6 @@
               type="date"
               class="form-control"
               id="filterDate"
-              value="2025-01-20"
               aria-label="Date"
             />
             <button type="button" class="btn btn-primary" id="applyFilters">
@@ -105,136 +104,52 @@
           <div class="timeline-header card">
             <h3>Upcoming Maintenance Activities</h3>
             <div class="timeline-stats">
-              <span class="stat" id="statsVisible">4 scheduled</span>
+              <span class="stat" id="statsVisible">0 scheduled</span>
             </div>
           </div>
-          <div class="timeline" id="timelineList">
-            <div
-              class="timeline-item card"
-              data-building="Hidase 2"
-              data-type="repair"
-              data-date="2025-01-20"
-            >
-              <div class="timeline-marker urgent"></div>
-              <div class="timeline-content">
-                <div class="timeline-header-info">
-                  <h4>Emergency Electrical Repair</h4>
-                  <span class="status status-urgent">Urgent</span>
-                </div>
-                <p>
-                  Hidase 2 - Complete 3rd floors power system inspection and
-                  repair
-                </p>
-                <div class="timeline-meta">
-                  <span>📅 Today, 2:00 PM - 5:00 PM</span>
-                  <span>🏢 Hidase 2, 3rd Floors</span>
-                  <span>👥 Electrical Team</span>
-                </div>
-                <div class="timeline-actions">
-                  <button type="button" class="btn btn-secondary">
-                    View Details
-                  </button>
-                  <button type="button" class="btn btn-primary">
-                    Set Reminder
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="timeline-item card"
-              data-building="All Buildings"
-              data-type="inspection"
-              data-date="2025-01-18"
-            >
-              <div class="timeline-marker in-progress"></div>
-              <div class="timeline-content">
-                <div class="timeline-header-info">
-                  <h4>Quarterly Water Supply Inspection</h4>
-                  <span class="status status-in-progress">In Progress</span>
-                </div>
-                <p>Comprehensive Water Supply system check and testing</p>
-                <div class="timeline-meta">
-                  <span>📅 Jan 18-20, 9:00 AM - 4:00 PM</span>
-                  <span>🏢 All Buildings</span>
-                  <span>👥 Safety Inspection Team</span>
-                </div>
-                <div class="timeline-actions">
-                  <button type="button" class="btn btn-secondary">
-                    View Details
-                  </button>
-                  <button type="button" class="btn btn-primary">
-                    Set Reminder
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="timeline-item card"
-              data-building="All Buildings"
-              data-type="routine"
-              data-date="2025-01-22"
-            >
-              <div class="timeline-marker scheduled"></div>
-              <div class="timeline-content">
-                <div class="timeline-header-info">
-                  <h4>Cleaning Maintenance</h4>
-                  <span class="status status-pending">Scheduled</span>
-                </div>
-                <p>Daily cleaning of all buildings</p>
-                <div class="timeline-meta">
-                  <span>📅 Jan 22, 8:00 AM - 12:00 PM</span>
-                  <span>🏢 All Buildings</span>
-                  <span>👥 Cleaning Team</span>
-                </div>
-                <div class="timeline-actions">
-                  <button type="button" class="btn btn-secondary">
-                    View Details
-                  </button>
-                  <button type="button" class="btn btn-primary">
-                    Set Reminder
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="timeline-item card"
-              data-building="All Buildings"
-              data-type="repair"
-              data-date="2025-01-25"
-            >
-              <div class="timeline-marker scheduled"></div>
-              <div class="timeline-content">
-                <div class="timeline-header-info">
-                  <h4>Plumbing System Flush</h4>
-                  <span class="status status-pending">Scheduled</span>
-                </div>
-                <p>Seasonal plumbing maintenance and pipe flushing</p>
-                <div class="timeline-meta">
-                  <span>📅 Jan 25, 10:00 AM - 3:00 PM</span>
-                  <span>🏢 All Buildings</span>
-                  <span>👥 Plumbing Team</span>
-                </div>
-                <div class="timeline-notes">
-                  <strong>Note:</strong> Water will be temporarily shut off
-                  during this period
-                </div>
-                <div class="timeline-actions">
-                  <button type="button" class="btn btn-secondary">
-                    View Details
-                  </button>
-                  <button type="button" class="btn btn-primary">
-                    Set Reminder
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="timeline" id="timelineList"></div>
           <div class="no-results hidden" id="noResults">
             No maintenance activities match your filters.
           </div>
+        </div>
+
+        <div class="card" id="reportedIssuesCard">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 1rem;
+              flex-wrap: wrap;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <h3 style="margin: 0">Reported Issues</h3>
+              <p
+                style="
+                  margin: 0.25rem 0 0;
+                  color: var(--light-text);
+                  font-size: 0.9rem;
+                "
+              >
+                Issues submitted by students via the Report Issue form
+              </p>
+            </div>
+            <select
+              class="form-control"
+              id="ticketStatusFilter"
+              aria-label="Ticket status"
+              style="max-width: 200px"
+            >
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="activity-list" id="reportedIssues"></div>
         </div>
 
         <div class="maintenance-calendar card">
@@ -242,18 +157,11 @@
           <div class="calendar-placeholder">
             <div class="calendar-grid">
               <div class="calendar-month">January 2025</div>
-              <div class="calendar-days">
-                <div class="day maintenance-day">15</div>
-                <div class="day maintenance-day">18</div>
-                <div class="day maintenance-day">19</div>
-                <div class="day maintenance-day">20</div>
-                <div class="day maintenance-day">22</div>
-                <div class="day maintenance-day">25</div>
-              </div>
+              <div class="calendar-days" id="calendarDays"></div>
             </div>
           </div>
           <p class="calendar-note">
-            Click on highlighted dates to view scheduled maintenance activities
+            Highlighted dates have scheduled maintenance
           </p>
         </div>
       </div>
@@ -343,6 +251,9 @@
         gap: 1.5rem;
         position: relative;
       }
+      .timeline-item.hidden {
+        display: none;
+      }
       .timeline-marker {
         width: 16px;
         height: 16px;
@@ -358,6 +269,9 @@
       }
       .timeline-marker.scheduled {
         background: var(--warning-color);
+      }
+      .timeline-marker.completed {
+        background: var(--success-color);
       }
       .timeline-content {
         flex: 1;
@@ -435,6 +349,17 @@
         font-style: italic;
         margin-top: 1rem;
       }
+
+      #reportedIssues .activity-item {
+        align-items: center;
+      }
+      #reportedIssues .activity-details {
+        min-width: 0;
+      }
+      #reportedIssues .activity-details strong {
+        overflow-wrap: anywhere;
+      }
+
       @media (max-width: 768px) {
         .filter-controls {
           grid-template-columns: 1fr;
@@ -450,6 +375,13 @@
         .timeline-actions {
           flex-direction: column;
         }
+        #reportedIssuesCard > div:first-child {
+          align-items: stretch;
+        }
+        #ticketStatusFilter {
+          max-width: none !important;
+          width: 100%;
+        }
       }
     </style>
 
@@ -460,48 +392,235 @@
         const filterBuilding = document.getElementById("filterBuilding");
         const filterType = document.getElementById("filterType");
         const filterDate = document.getElementById("filterDate");
-        const items = document.querySelectorAll("#timelineList .timeline-item");
+        const timelineEl = document.getElementById("timelineList");
         const noResults = document.getElementById("noResults");
         const statsVisible = document.getElementById("statsVisible");
+        const ticketStatusFilter =
+          document.getElementById("ticketStatusFilter");
+        const reportedEl = document.getElementById("reportedIssues");
+        const calendarDays = document.getElementById("calendarDays");
 
-        function applyFilters() {
+        const statusMap = {
+          urgent: { label: "Urgent", cls: "status-urgent", marker: "urgent" },
+          "in-progress": {
+            label: "In Progress",
+            cls: "status-in-progress",
+            marker: "in-progress",
+          },
+          scheduled: {
+            label: "Scheduled",
+            cls: "status-pending",
+            marker: "scheduled",
+          },
+          completed: {
+            label: "Completed",
+            cls: "status-resolved",
+            marker: "completed",
+          },
+        };
+
+        function formatDateDisplay(iso) {
+          const parts = iso.split("-");
+          if (parts.length !== 3) return iso;
+          const dt = new Date(
+            parts[0],
+            parseInt(parts[1], 10) - 1,
+            parseInt(parts[2], 10),
+          );
+          return dt.toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+        }
+
+        function renderTimeline() {
           const b = filterBuilding.value;
           const ty = filterType.value;
           const d = filterDate.value;
-          let visible = 0;
 
-          items.forEach(function (item) {
-            const itemBuilding = item.getAttribute("data-building") || "";
-            const itemType = item.getAttribute("data-type") || "";
-            const itemDate = item.getAttribute("data-date") || "";
-
+          let list = Schedule.all().filter(function (ev) {
             const buildingOk =
-              !b || itemBuilding === b || itemBuilding === "All Buildings";
-            const typeOk = !ty || itemType === ty;
-            const dateOk = !d || itemDate >= d;
-
-            if (buildingOk && typeOk && dateOk) {
-              item.classList.remove("hidden");
-              visible++;
-            } else {
-              item.classList.add("hidden");
-            }
+              !b || ev.building === b || ev.building === "All Buildings";
+            const typeOk = !ty || ev.type === ty;
+            const dateOk = !d || (ev.date || "") >= d;
+            return buildingOk && typeOk && dateOk;
           });
 
-          noResults.classList.toggle("hidden", visible > 0);
-          statsVisible.textContent = visible + " scheduled";
+          list.sort((a, b2) => (a.date || "").localeCompare(b2.date || ""));
+
+          if (list.length === 0) {
+            timelineEl.innerHTML = "";
+            noResults.classList.remove("hidden");
+            statsVisible.textContent = "0 scheduled";
+            return;
+          }
+
+          noResults.classList.add("hidden");
+          statsVisible.textContent = list.length + " scheduled";
+
+          timelineEl.innerHTML = list
+            .map(function (ev) {
+              const sm = statusMap[ev.status] || statusMap.scheduled;
+              const dateText = ev.date
+                ? formatDateDisplay(ev.date)
+                : "Date TBD";
+              const timeText = ev.timeWindow
+                ? " · " + UI.escape(ev.timeWindow)
+                : "";
+              return (
+                '<div class="timeline-item card">' +
+                '<div class="timeline-marker ' +
+                sm.marker +
+                '"></div>' +
+                '<div class="timeline-content">' +
+                '<div class="timeline-header-info">' +
+                "<h4>" +
+                UI.escape(ev.title) +
+                "</h4>" +
+                '<span class="status ' +
+                sm.cls +
+                '">' +
+                sm.label +
+                "</span>" +
+                "</div>" +
+                (ev.description
+                  ? "<p>" + UI.escape(ev.description) + "</p>"
+                  : "") +
+                '<div class="timeline-meta">' +
+                "<span>📅 " +
+                dateText +
+                timeText +
+                "</span>" +
+                "<span>🏢 " +
+                UI.escape(ev.building) +
+                "</span>" +
+                (ev.crew ? "<span>👥 " + UI.escape(ev.crew) + "</span>" : "") +
+                "</div>" +
+                (ev.notes
+                  ? '<div class="timeline-notes"><strong>Note:</strong> ' +
+                    UI.escape(ev.notes) +
+                    "</div>"
+                  : "") +
+                "</div>" +
+                "</div>"
+              );
+            })
+            .join("");
         }
 
-        applyBtn.addEventListener("click", applyFilters);
-        filterBuilding.addEventListener("change", applyFilters);
-        filterType.addEventListener("change", applyFilters);
-        filterDate.addEventListener("change", applyFilters);
+        function renderCalendar() {
+          const allDates = Schedule.all()
+            .map((e) => e.date)
+            .filter(Boolean);
+          const uniqueDays = Array.from(
+            new Set(allDates.map((d) => parseInt(d.split("-")[2], 10))),
+          ).sort((a, b) => a - b);
 
-        document.querySelectorAll(".maintenance-day").forEach(function (day) {
-          day.addEventListener("click", function () {
-            alert("Scheduled maintenance on January " + day.textContent.trim());
-          });
+          if (uniqueDays.length === 0) {
+            calendarDays.innerHTML =
+              '<div style="grid-column: 1 / -1; color: var(--light-text); font-style: italic;">No scheduled dates yet</div>';
+            return;
+          }
+
+          calendarDays.innerHTML = uniqueDays
+            .map(function (day) {
+              return (
+                '<div class="day maintenance-day" data-day="' +
+                day +
+                '">' +
+                day +
+                "</div>"
+              );
+            })
+            .join("");
+
+          calendarDays
+            .querySelectorAll(".maintenance-day")
+            .forEach(function (el) {
+              el.addEventListener("click", function () {
+                const day = parseInt(el.dataset.day, 10);
+                const match = Schedule.all().filter(
+                  (e) => e.date && parseInt(e.date.split("-")[2], 10) === day,
+                );
+                if (match.length) {
+                  alert(
+                    "Scheduled on this day:\n" +
+                      match
+                        .map((m) => "• " + m.title + " (" + m.building + ")")
+                        .join("\n"),
+                  );
+                }
+              });
+            });
+        }
+
+        function renderReportedIssues() {
+          const building = filterBuilding.value;
+          const status = ticketStatusFilter.value;
+
+          let list = Tickets.all();
+          if (building) list = list.filter((t) => t.building === building);
+          if (status) list = list.filter((t) => t.status === status);
+          list = list
+            .slice()
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+          if (list.length === 0) {
+            reportedEl.innerHTML =
+              '<div class="empty-state"><div class="empty-icon">📭</div><h3>No reported issues</h3><p>No student reports match the current filter.</p></div>';
+            return;
+          }
+
+          reportedEl.innerHTML = list
+            .map(function (tk) {
+              return (
+                '<div class="activity-item">' +
+                '<span class="status status-' +
+                tk.status +
+                '">' +
+                UI.formatStatus(tk.status) +
+                "</span>" +
+                '<div class="activity-details">' +
+                "<strong>" +
+                UI.escape(tk.title) +
+                " - " +
+                UI.escape(tk.building) +
+                "-Room " +
+                UI.escape(tk.room) +
+                "</strong>" +
+                "<span>" +
+                UI.escape(tk.id) +
+                " · " +
+                UI.formatUrgency(tk.urgency) +
+                " · " +
+                UI.timeAgo(tk.createdAt) +
+                "</span>" +
+                "</div>" +
+                '<a href="ticket.html?id=' +
+                encodeURIComponent(tk.id) +
+                '" class="btn btn-secondary">View</a>' +
+                "</div>"
+              );
+            })
+            .join("");
+        }
+
+        applyBtn.addEventListener("click", function () {
+          renderTimeline();
+          renderReportedIssues();
         });
+        filterBuilding.addEventListener("change", function () {
+          renderTimeline();
+          renderReportedIssues();
+        });
+        filterType.addEventListener("change", renderTimeline);
+        filterDate.addEventListener("change", renderTimeline);
+        ticketStatusFilter.addEventListener("change", renderReportedIssues);
+
+        renderTimeline();
+        renderCalendar();
+        renderReportedIssues();
       });
     </script>
   </body>

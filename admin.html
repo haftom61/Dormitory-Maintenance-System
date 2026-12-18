@@ -123,6 +123,132 @@
         </div>
 
         <div class="card"><div id="ticketsContainer"></div></div>
+
+        <!-- ===== Schedule Manager ===== -->
+        <div class="card" id="scheduleManager">
+          <h3>📅 Manage Schedule</h3>
+          <p
+            style="
+              color: var(--light-text);
+              font-size: 0.9rem;
+              margin-bottom: 1.25rem;
+            "
+          >
+            Add planned maintenance events that will appear on the Schedule page
+            for all students.
+          </p>
+
+          <form id="scheduleForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="schTitle">Title *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="schTitle"
+                  required
+                  placeholder="e.g., Quarterly Water Inspection"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="schBuilding">Building *</label>
+                <select class="form-control" id="schBuilding" required>
+                  <option value="All Buildings">All Buildings</option>
+                  <option value="Hidase 1">Hidase 1</option>
+                  <option value="Hidase 2">Hidase 2</option>
+                  <option value="Hidase 3">Hidase 3</option>
+                  <option value="Hidase 4">Hidase 4</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="schType">Type *</label>
+                <select class="form-control" id="schType" required>
+                  <option value="routine">Routine Maintenance</option>
+                  <option value="inspection">Safety Inspection</option>
+                  <option value="repair">Scheduled Repair</option>
+                  <option value="upgrade">System Upgrade</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="schStatus">Status *</label>
+                <select class="form-control" id="schStatus" required>
+                  <option value="scheduled">Scheduled</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="schDate">Date *</label>
+                <input type="date" class="form-control" id="schDate" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="schTime">Time Window</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="schTime"
+                  placeholder="e.g., 9:00 AM - 4:00 PM"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="schCrew">Crew / Team</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="schCrew"
+                  placeholder="e.g., Plumbing Team"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="schNotes">Note (optional)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="schNotes"
+                  placeholder="e.g., Water will be shut off"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="schDescription">Description</label>
+              <textarea
+                class="form-control"
+                id="schDescription"
+                rows="2"
+                placeholder="Details shown on the schedule page..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Add Event to Schedule
+              </button>
+              <button type="reset" class="btn btn-secondary">Clear</button>
+            </div>
+          </form>
+
+          <hr
+            style="
+              border: none;
+              border-top: 1px solid #e2e8f0;
+              margin: 1.5rem 0;
+            "
+          />
+
+          <h4 style="margin-bottom: 0.75rem">Existing Events</h4>
+          <div id="scheduleList"></div>
+        </div>
       </div>
     </main>
 
@@ -263,7 +389,60 @@
         font-size: 0.85rem;
         background: white;
         cursor: pointer;
+        font-family: inherit;
       }
+
+      .sch-list-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        margin-bottom: 0.6rem;
+        border-left: 4px solid var(--medium-blue);
+      }
+      .sch-list-item .sch-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .sch-list-item .sch-info strong {
+        display: block;
+        font-size: 0.95rem;
+        margin-bottom: 0.15rem;
+      }
+      .sch-list-item .sch-info span {
+        font-size: 0.82rem;
+        color: var(--light-text);
+      }
+      .sch-list-item .sch-meta {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .sch-delete-btn {
+        border: none;
+        background: rgba(231, 76, 60, 0.1);
+        color: #c0392b;
+        padding: 0.45rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .sch-delete-btn:hover {
+        background: #e74c3c;
+        color: #fff;
+      }
+      .form-actions {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: flex-end;
+        margin-top: 1rem;
+      }
+
       @media (max-width: 768px) {
         .tickets-table thead {
           display: none;
@@ -293,6 +472,24 @@
           color: var(--light-text);
           margin-bottom: 0.25rem;
         }
+        .sch-list-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+        .sch-list-item .sch-meta {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .form-actions {
+          flex-direction: column;
+        }
+        .form-actions .btn {
+          width: 100%;
+        }
       }
     </style>
 
@@ -303,6 +500,7 @@
         const user = Auth.current();
         if (!user || user.role !== "staff") return;
 
+        /* ================= Tickets queue ================= */
         const statsEl = document.getElementById("adminStats");
         const container = document.getElementById("ticketsContainer");
         const filterBuilding = document.getElementById("filterBuilding");
@@ -354,7 +552,6 @@
           });
           const s = Tickets.statsFor(null);
 
-          // Destroy existing charts if present
           if (window._buildingChart) window._buildingChart.destroy();
           if (window._statusChart) window._statusChart.destroy();
 
@@ -443,10 +640,7 @@
           const list = getFilteredTickets();
           if (list.length === 0) {
             container.innerHTML =
-              '<div class="empty-state">' +
-              '<div class="empty-icon">📭</div>' +
-              "<h3>No tickets match your filters</h3>" +
-              "<p>Try clearing the filters or search.</p></div>";
+              '<div class="empty-state"><div class="empty-icon">📭</div><h3>No tickets match your filters</h3><p>Try clearing the filters or search.</p></div>';
             return;
           }
 
@@ -545,9 +739,116 @@
         filterUrgency.addEventListener("change", renderTable);
         filterSearch.addEventListener("input", renderTable);
 
+        /* ================= Schedule Manager ================= */
+        const scheduleForm = document.getElementById("scheduleForm");
+        const scheduleList = document.getElementById("scheduleList");
+
+        function renderScheduleList() {
+          const list = Schedule.all();
+          if (list.length === 0) {
+            scheduleList.innerHTML =
+              '<div class="empty-state"><div class="empty-icon">📅</div><h3>No scheduled events</h3><p>Add one using the form above.</p></div>';
+            return;
+          }
+          scheduleList.innerHTML = list
+            .map(function (ev) {
+              const statusLabel =
+                ev.status === "scheduled"
+                  ? "Scheduled"
+                  : ev.status === "in-progress"
+                    ? "In Progress"
+                    : ev.status === "urgent"
+                      ? "Urgent"
+                      : "Completed";
+              const statusCls =
+                ev.status === "scheduled"
+                  ? "status-pending"
+                  : ev.status === "in-progress"
+                    ? "status-in-progress"
+                    : ev.status === "urgent"
+                      ? "status-urgent"
+                      : "status-resolved";
+
+              return (
+                '<div class="sch-list-item">' +
+                '<div class="sch-info">' +
+                "<strong>" +
+                UI.escape(ev.title) +
+                "</strong>" +
+                "<span>" +
+                UI.escape(ev.date || "No date") +
+                (ev.timeWindow ? " · " + UI.escape(ev.timeWindow) : "") +
+                " · " +
+                UI.escape(ev.building) +
+                (ev.crew ? " · " + UI.escape(ev.crew) : "") +
+                "</span>" +
+                "</div>" +
+                '<div class="sch-meta">' +
+                '<span class="status ' +
+                statusCls +
+                '">' +
+                statusLabel +
+                "</span>" +
+                '<button type="button" class="sch-delete-btn" data-sch-id="' +
+                ev.id +
+                '">Delete</button>' +
+                "</div>" +
+                "</div>"
+              );
+            })
+            .join("");
+
+          scheduleList
+            .querySelectorAll("[data-sch-id]")
+            .forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                const id = btn.dataset.schId;
+                if (!confirm("Delete this scheduled event?")) return;
+                Schedule.remove(id);
+                UI.toast("Event deleted");
+                renderScheduleList();
+              });
+            });
+        }
+
+        if (scheduleForm) {
+          const dateInput = document.getElementById("schDate");
+          dateInput.value = new Date().toISOString().slice(0, 10);
+
+          scheduleForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const title = document.getElementById("schTitle").value.trim();
+            const date = document.getElementById("schDate").value;
+            if (!title || !date) {
+              UI.toast("Title and date are required", "error");
+              return;
+            }
+
+            const event = Schedule.add({
+              title: title,
+              description: document
+                .getElementById("schDescription")
+                .value.trim(),
+              building: document.getElementById("schBuilding").value,
+              type: document.getElementById("schType").value,
+              date: date,
+              timeWindow: document.getElementById("schTime").value.trim(),
+              crew: document.getElementById("schCrew").value.trim(),
+              status: document.getElementById("schStatus").value,
+              notes: document.getElementById("schNotes").value.trim(),
+            });
+
+            UI.toast("Event added: " + event.id);
+            scheduleForm.reset();
+            dateInput.value = new Date().toISOString().slice(0, 10);
+            renderScheduleList();
+          });
+        }
+
         renderStats();
         renderCharts();
         renderTable();
+        renderScheduleList();
       });
     </script>
   </body>

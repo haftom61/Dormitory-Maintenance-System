@@ -8,6 +8,225 @@
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#4a90e2" />
     <link rel="icon" href="unnamed.png" />
+    <style>
+      .profile-summary {
+        padding: 0.5rem 0;
+        text-align: center;
+      }
+
+      /* ===== Avatar with upload/remove ===== */
+      .avatar-wrap {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 1rem;
+      }
+      .avatar-large {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--medium-blue),
+          var(--dark-blue)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-weight: 600;
+        font-size: 1.8rem;
+        border: 3px solid var(--white);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+      }
+      .avatar-image {
+        position: absolute;
+        inset: 0;
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--white);
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+      .avatar-upload-btn {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--medium-blue);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        cursor: pointer;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+        user-select: none;
+      }
+      .avatar-upload-btn:hover {
+        background: var(--dark-blue);
+        transform: scale(1.08);
+      }
+      .avatar-remove-btn {
+        display: none;
+        margin-top: 0.5rem;
+        background: transparent;
+        border: none;
+        color: var(--accent-color);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+      }
+      .avatar-remove-btn:hover {
+        background: rgba(231, 76, 60, 0.1);
+      }
+      .avatar-remove-btn.show {
+        display: inline-block;
+      }
+
+      .profile-role {
+        color: var(--medium-blue);
+        margin: 0;
+      }
+      .profile-id {
+        color: var(--light-text);
+        font-size: 0.9rem;
+        margin: 0.25rem 0 1rem 0;
+      }
+      .profile-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e2e8f0;
+      }
+      .profile-stat {
+        text-align: center;
+      }
+      .profile-stat strong {
+        display: block;
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+      }
+      .profile-stat span {
+        font-size: 0.8rem;
+        color: var(--light-text);
+      }
+
+      .dorm-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .info-item {
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 6px;
+        border-left: 3px solid var(--medium-blue);
+      }
+
+      .notification-settings {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .setting-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 6px;
+      }
+      .setting-info h4 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1rem;
+      }
+      .setting-info p {
+        margin: 0;
+        color: var(--light-text);
+        font-size: 0.9rem;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.2s;
+        border-radius: 24px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.2s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: var(--medium-blue);
+      }
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+
+      @media (max-width: 768px) {
+        .dorm-info-grid {
+          grid-template-columns: 1fr;
+        }
+        .setting-item {
+          flex-direction: column;
+          gap: 1rem;
+          align-items: flex-start;
+        }
+        .profile-stats {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        .card-actions {
+          flex-direction: column;
+        }
+        .card-actions .btn {
+          width: 100%;
+        }
+      }
+    </style>
   </head>
   <body data-requires-auth="true">
     <header class="header">
@@ -64,11 +283,35 @@
           <p>Manage your account information and preferences</p>
         </div>
 
-        <div class="grid" style="grid-template-columns: 1fr 2fr; gap: 1.5rem">
-          <div class="sidebar">
+        <div class="grid profile-grid">
+          <!-- Left sticky sidebar -->
+          <aside class="sidebar">
             <div class="card">
-              <div class="profile-summary text-center">
-                <div class="avatar-large" id="avatarInitials">--</div>
+              <div class="profile-summary">
+                <div class="avatar-wrap">
+                  <div class="avatar-large" id="avatarInitials">--</div>
+                  <img
+                    class="avatar-image"
+                    id="avatarImage"
+                    alt="Profile picture"
+                  />
+                  <label
+                    class="avatar-upload-btn"
+                    for="avatarInput"
+                    title="Change photo"
+                    aria-label="Change profile photo"
+                  >
+                    📷
+                  </label>
+                  <input type="file" id="avatarInput" accept="image/*" hidden />
+                </div>
+                <button
+                  type="button"
+                  class="avatar-remove-btn"
+                  id="avatarRemoveBtn"
+                >
+                  Remove photo
+                </button>
                 <h3 id="profileName">—</h3>
                 <p class="profile-role" id="profileRole">Student</p>
                 <p class="profile-id" id="profileId">ID: —</p>
@@ -82,6 +325,7 @@
                 </div>
               </div>
             </div>
+
             <div class="card">
               <h3 data-i18n="heading_quick_links">Quick Links</h3>
               <nav class="profile-nav">
@@ -99,8 +343,9 @@
                 >
               </nav>
             </div>
-          </div>
+          </aside>
 
+          <!-- Right main content stack -->
           <div class="main-content-area">
             <div class="card" id="personal">
               <div class="card-header">
@@ -237,7 +482,7 @@
                   <strong>Room Type:</strong> <span id="dormRoomType">—</span>
                 </div>
               </div>
-              <div class="card-actions">
+              <div class="card-actions" style="margin-top: 0">
                 <button
                   type="button"
                   class="btn btn-secondary"
@@ -340,169 +585,98 @@
       </div>
     </footer>
 
-    <style>
-      .profile-summary {
-        padding: 1rem 0;
-      }
-      .avatar-large {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        background: linear-gradient(
-          135deg,
-          var(--medium-blue),
-          var(--dark-blue)
-        );
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--white);
-        font-weight: 600;
-        font-size: 1.5rem;
-        margin: 0 auto 1rem;
-        border: 3px solid var(--white);
-        box-shadow: var(--shadow-md);
-      }
-      .profile-role {
-        color: var(--medium-blue);
-        margin: 0;
-      }
-      .profile-id {
-        color: var(--light-text);
-        font-size: 0.9rem;
-        margin: 0.25rem 0 1rem 0;
-      }
-      .profile-stats {
-        display: flex;
-        justify-content: space-around;
-        margin-top: 1rem;
-        padding-top: 1rem;
-        border-top: 1px solid #e2e8f0;
-      }
-      .profile-stat {
-        text-align: center;
-      }
-      .profile-stat strong {
-        display: block;
-        font-size: 1.25rem;
-        margin-bottom: 0.25rem;
-      }
-      .profile-stat span {
-        font-size: 0.8rem;
-        color: var(--light-text);
-      }
-      .dorm-info-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1rem;
-        margin-bottom: 1.5rem;
-      }
-      .info-item {
-        padding: 1rem;
-        background: #f8fafc;
-        border-radius: 6px;
-        border-left: 3px solid var(--medium-blue);
-      }
-      .notification-settings {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-      .setting-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1rem;
-        background: #f8fafc;
-        border-radius: 6px;
-      }
-      .setting-info h4 {
-        margin: 0 0 0.25rem 0;
-        font-size: 1rem;
-      }
-      .setting-info p {
-        margin: 0;
-        color: var(--light-text);
-        font-size: 0.9rem;
-      }
-      .switch {
-        position: relative;
-        display: inline-block;
-        width: 50px;
-        height: 24px;
-      }
-      .switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-      }
-      .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #ccc;
-        transition: 0.2s;
-        border-radius: 24px;
-      }
-      .slider:before {
-        position: absolute;
-        content: "";
-        height: 16px;
-        width: 16px;
-        left: 4px;
-        bottom: 4px;
-        background-color: white;
-        transition: 0.2s;
-        border-radius: 50%;
-      }
-      input:checked + .slider {
-        background-color: var(--medium-blue);
-      }
-      input:checked + .slider:before {
-        transform: translateX(26px);
-      }
-      @media (max-width: 768px) {
-        .grid {
-          grid-template-columns: 1fr !important;
-        }
-        .dorm-info-grid {
-          grid-template-columns: 1fr;
-        }
-        .setting-item {
-          flex-direction: column;
-          gap: 1rem;
-          align-items: flex-start;
-        }
-        .profile-stats {
-          flex-direction: column;
-          gap: 1rem;
-        }
-      }
-    </style>
-
     <script src="app.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const user = Auth.current();
         if (!user) return;
 
-        const initials =
-          (user.firstName || "?").charAt(0).toUpperCase() +
-          (user.lastName || "?").charAt(0).toUpperCase();
-        document.getElementById("avatarInitials").textContent = initials;
+        const initialsEl = document.getElementById("avatarInitials");
+        const imageEl = document.getElementById("avatarImage");
+        const removeBtn = document.getElementById("avatarRemoveBtn");
+        const avatarInput = document.getElementById("avatarInput");
+
+        /* ---------- Avatar display ---------- */
+        function setInitials() {
+          const initials =
+            (user.firstName || "?").charAt(0).toUpperCase() +
+            (user.lastName || "?").charAt(0).toUpperCase();
+          initialsEl.textContent = initials;
+          initialsEl.style.display = "flex";
+          imageEl.style.display = "none";
+          removeBtn.classList.remove("show");
+        }
+
+        function setAvatar(dataUrl) {
+          initialsEl.style.display = "none";
+          imageEl.src = dataUrl;
+          imageEl.style.display = "block";
+          removeBtn.classList.add("show");
+        }
+
+        if (user.avatar) {
+          setAvatar(user.avatar);
+        } else {
+          setInitials();
+        }
+
+        /* ---------- Upload handler ---------- */
+        avatarInput.addEventListener("change", async function () {
+          const file = avatarInput.files && avatarInput.files[0];
+          if (!file) return;
+
+          if (!file.type.startsWith("image/")) {
+            UI.toast("Please select an image file", "error");
+            avatarInput.value = "";
+            return;
+          }
+          if (file.size > 8 * 1024 * 1024) {
+            UI.toast("Image too large (max 8MB)", "error");
+            avatarInput.value = "";
+            return;
+          }
+
+          try {
+            // Circular crop + resize to 256px + 0.8 quality JPEG
+            const dataUrl = await UI.compressImage(file, 256, 0.8);
+            if (Auth.update({ avatar: dataUrl })) {
+              user.avatar = dataUrl;
+              setAvatar(dataUrl);
+              UI.toast("Profile photo updated");
+            } else {
+              UI.toast("Could not save photo", "error");
+            }
+          } catch (err) {
+            console.warn("Avatar upload failed", err);
+            UI.toast("Could not process image", "error");
+          } finally {
+            avatarInput.value = "";
+          }
+        });
+
+        /* ---------- Remove photo ---------- */
+        removeBtn.addEventListener("click", function () {
+          if (!confirm("Remove your profile photo?")) return;
+          if (Auth.update({ avatar: null })) {
+            user.avatar = null;
+            setInitials();
+            UI.toast("Profile photo removed");
+          } else {
+            UI.toast("Could not remove photo", "error");
+          }
+        });
+
+        /* ---------- Rest of profile logic ---------- */
+        const stats = Tickets.statsFor(user.id);
+        document.getElementById("statTotal").textContent = stats.total;
+        document.getElementById("statResolved").textContent = stats.resolved;
+
         document.getElementById("profileName").textContent =
           user.firstName + " " + user.lastName;
         document.getElementById("profileRole").textContent =
           user.role === "staff" ? "Staff" : "Student";
         document.getElementById("profileId").textContent =
           "ID: " + (user.id || "—");
-
-        const stats = Tickets.statsFor(user.id);
-        document.getElementById("statTotal").textContent = stats.total;
-        document.getElementById("statResolved").textContent = stats.resolved;
 
         document.getElementById("firstName").value = user.firstName || "";
         document.getElementById("lastName").value = user.lastName || "";
@@ -552,9 +726,7 @@
             };
             if (Auth.update(patch)) {
               UI.toast("Profile saved");
-              setTimeout(function () {
-                location.reload();
-              }, 700);
+              setTimeout(() => location.reload(), 700);
             } else {
               UI.toast("Could not save profile", "error");
             }
@@ -578,7 +750,7 @@
               instructions: "",
             });
             UI.toast("Room change request submitted: " + ticket.id);
-            setTimeout(function () {
+            setTimeout(() => {
               location.href = "ticket.html?id=" + ticket.id;
             }, 800);
           });
@@ -589,9 +761,7 @@
             link.addEventListener("click", function () {
               document
                 .querySelectorAll(".profile-nav .nav-link")
-                .forEach(function (l) {
-                  l.classList.remove("active");
-                });
+                .forEach((l) => l.classList.remove("active"));
               link.classList.add("active");
             });
           });

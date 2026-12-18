@@ -1,6 +1,6 @@
 /* ============================================================
-   app.js — shared across all pages
-   Data layer + Auth + Tickets + UI + i18n + slideshow + SW
+   app.js — Mekelle University DormCare
+   Data + Auth + Tickets + Schedule + UI + i18n + Nav + Slideshow
    ============================================================ */
 
 /* ============ Low-level storage ============ */
@@ -31,6 +31,9 @@ const I18N = {
     nav_profile: "Profile",
     nav_admin: "Admin",
     nav_logout: "Logout",
+    nav_login: "Login",
+    nav_more: "Quick Links",
+    nav_register: "Register",
     status_pending: "Pending",
     status_in_progress: "In Progress",
     status_resolved: "Resolved",
@@ -101,6 +104,9 @@ const I18N = {
     nav_profile: "መግለጺ",
     nav_admin: "ኣስተዳዳሪ",
     nav_logout: "ውጻእ",
+    nav_login: "እቶ",
+    nav_more: "ቅልጡፍ መላግቦ",
+    nav_register: "ተመዝገብ",
     status_pending: "ኣብ ትጽቢት",
     status_in_progress: "ኣብ ስራሕ",
     status_resolved: "ተፈቲሑ",
@@ -171,6 +177,9 @@ const I18N = {
     nav_profile: "መገለጫ",
     nav_admin: "አስተዳዳሪ",
     nav_logout: "ውጣ",
+    nav_login: "ግባ",
+    nav_more: "ፈጣን አገናኞች",
+    nav_register: "ተመዝገብ",
     status_pending: "በመጠባበቅ ላይ",
     status_in_progress: "በሂደት ላይ",
     status_resolved: "ተፈትቷል",
@@ -477,6 +486,117 @@ const Tickets = {
   },
 };
 
+/* ============ Schedule events ============ */
+const Schedule = {
+  all() {
+    return DB.get("mu_schedule", []);
+  },
+  save(list) {
+    DB.set("mu_schedule", list);
+  },
+
+  nextId() {
+    const list = this.all();
+    let max = 0;
+    list.forEach((ev) => {
+      const m = /^SCH-(\d+)$/.exec(ev.id || "");
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    return "SCH-" + String(max + 1).padStart(4, "0");
+  },
+
+  add(ev) {
+    const list = this.all();
+    const event = {
+      id: ev.id || this.nextId(),
+      title: ev.title,
+      description: ev.description || "",
+      building: ev.building || "All Buildings",
+      type: ev.type || "routine",
+      date: ev.date || "",
+      timeWindow: ev.timeWindow || "",
+      crew: ev.crew || "",
+      status: ev.status || "scheduled",
+      notes: ev.notes || "",
+      createdAt: Date.now(),
+    };
+    list.push(event);
+    list.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    this.save(list);
+    return event;
+  },
+
+  update(id, patch) {
+    const list = this.all();
+    const i = list.findIndex((e) => e.id === id);
+    if (i === -1) return null;
+    list[i] = Object.assign({}, list[i], patch);
+    this.save(list);
+    return list[i];
+  },
+
+  remove(id) {
+    this.save(this.all().filter((e) => e.id !== id));
+    return true;
+  },
+};
+
+/* Seed the 4 default events once */
+(function seedSchedule() {
+  if (DB.get("mu_seeded_schedule", false)) return;
+  if (Schedule.all().length > 0) {
+    DB.set("mu_seeded_schedule", true);
+    return;
+  }
+
+  [
+    {
+      title: "Emergency Electrical Repair",
+      description:
+        "Hidase 2 - Complete 3rd floors power system inspection and repair",
+      building: "Hidase 2",
+      type: "repair",
+      date: "2025-01-20",
+      timeWindow: "2:00 PM - 5:00 PM",
+      crew: "Electrical Team",
+      status: "urgent",
+    },
+    {
+      title: "Quarterly Water Supply Inspection",
+      description: "Comprehensive Water Supply system check and testing",
+      building: "All Buildings",
+      type: "inspection",
+      date: "2025-01-18",
+      timeWindow: "9:00 AM - 4:00 PM",
+      crew: "Safety Inspection Team",
+      status: "in-progress",
+    },
+    {
+      title: "Cleaning Maintenance",
+      description: "Daily cleaning of all buildings",
+      building: "All Buildings",
+      type: "routine",
+      date: "2025-01-22",
+      timeWindow: "8:00 AM - 12:00 PM",
+      crew: "Cleaning Team",
+      status: "scheduled",
+    },
+    {
+      title: "Plumbing System Flush",
+      description: "Seasonal plumbing maintenance and pipe flushing",
+      building: "All Buildings",
+      type: "repair",
+      date: "2025-01-25",
+      timeWindow: "10:00 AM - 3:00 PM",
+      crew: "Plumbing Team",
+      status: "scheduled",
+      notes: "Water will be temporarily shut off during this period",
+    },
+  ].forEach((ev) => Schedule.add(ev));
+
+  DB.set("mu_seeded_schedule", true);
+})();
+
 /* ============ UI ============ */
 const UI = {
   toast(message, type) {
@@ -590,19 +710,126 @@ function initApp() {
   }
 
   const session = Auth.current();
+  const header = document.querySelector(".header");
   const navEl = document.querySelector(".nav");
 
-  /* 2. Inject language switcher + Admin/Logout into the nav */
-  if (navEl) {
+  /* 2. Build desktop mega-menu + mobile drawer actions */
+  if (header && navEl) {
+    const reportLink = navEl.querySelector(
+      '.nav-link[href="reportissue.html"]',
+    );
+    if (reportLink) reportLink.classList.add("nav-link-cta-original");
+
+    const moreWrap = document.createElement("div");
+    moreWrap.className = "nav-more-wrap";
+    moreWrap.innerHTML =
+      '<button type="button" class="nav-more-btn" id="navMoreBtn" aria-expanded="false">' +
+      '<span class="nav-icon">✦</span>' +
+      '<span data-i18n="nav_more">Quick Links</span>' +
+      '<span class="nav-chevron" aria-hidden="true">▾</span>' +
+      "</button>" +
+      '<div class="mobile-submenu" id="mobileSubmenu">' +
+      '<a href="tickets.html" class="mobile-sub-link">📋 My Tickets</a>' +
+      '<a href="schedule.html" class="mobile-sub-link">📅 Maintenance Schedule</a>' +
+      '<a href="emergency.html" class="mobile-sub-link">🚨 Emergency Contacts</a>' +
+      '<a href="profile.html" class="mobile-sub-link">👤 Profile &amp; Dorm Info</a>' +
+      '<a href="tickets.html" class="mobile-sub-link">🧾 Request History</a>' +
+      '<a href="#" class="mobile-sub-link">🔧 System Status</a>' +
+      "</div>";
+    navEl.appendChild(moreWrap);
+
+    let megaMenu = document.getElementById("megaMenu");
+    if (!megaMenu) {
+      megaMenu = document.createElement("div");
+      megaMenu.id = "megaMenu";
+      megaMenu.className = "mega-menu";
+      const adminCell =
+        session && session.role === "staff"
+          ? '<a href="admin.html" class="mega-cell">' +
+            '<div class="mega-icon">🛠️</div>' +
+            '<div class="mega-text"><strong>Staff Queue</strong><span>Manage and resolve campus maintenance tickets</span></div>' +
+            "</a>"
+          : '<a href="tickets.html" class="mega-cell">' +
+            '<div class="mega-icon">📋</div>' +
+            '<div class="mega-text"><strong>My Tickets</strong><span>Track all your submitted maintenance requests</span></div>' +
+            "</a>";
+
+      megaMenu.innerHTML =
+        '<div class="mega-grid">' +
+        '<a href="tickets.html" class="mega-cell">' +
+        '<div class="mega-icon">📋</div>' +
+        '<div class="mega-text"><strong>My Tickets</strong><span>View and filter all your maintenance requests</span></div>' +
+        "</a>" +
+        '<a href="schedule.html" class="mega-cell">' +
+        '<div class="mega-icon">📅</div>' +
+        '<div class="mega-text"><strong>Maintenance Schedule</strong><span>Upcoming repairs and building inspections</span></div>' +
+        "</a>" +
+        '<a href="emergency.html" class="mega-cell">' +
+        '<div class="mega-icon">🚨</div>' +
+        '<div class="mega-text"><strong>Emergency Contacts</strong><span>24/7 urgent medical, plumbing &amp; electrical help</span></div>' +
+        "</a>" +
+        '<a href="profile.html" class="mega-cell">' +
+        '<div class="mega-icon">👤</div>' +
+        '<div class="mega-text"><strong>Profile &amp; Dorm Info</strong><span>Manage personal details and room placement</span></div>' +
+        "</a>" +
+        adminCell +
+        '<a href="reportissue.html" class="mega-cell">' +
+        '<div class="mega-icon">📝</div>' +
+        '<div class="mega-text"><strong>Report an Issue</strong><span>Submission tips, photos &amp; response times</span></div>' +
+        "</a>" +
+        "</div>";
+      header.appendChild(megaMenu);
+    }
+
+    const moreBtn = document.getElementById("navMoreBtn");
+    const mobileSubmenu = document.getElementById("mobileSubmenu");
+
+    function closeMega() {
+      megaMenu.classList.remove("open");
+      if (moreBtn) {
+        moreBtn.classList.remove("open");
+        moreBtn.setAttribute("aria-expanded", "false");
+      }
+      if (mobileSubmenu) mobileSubmenu.classList.remove("open");
+    }
+
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        if (isMobile) {
+          mobileSubmenu.classList.toggle("open");
+          moreBtn.classList.toggle("open");
+        } else {
+          megaMenu.classList.toggle("open");
+          const open = megaMenu.classList.contains("open");
+          moreBtn.classList.toggle("open", open);
+          moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      if (!header.contains(e.target)) closeMega();
+    });
+
+    /* Right-side spacer */
+    const spacer = document.createElement("span");
+    spacer.className = "nav-spacer";
+    navEl.appendChild(spacer);
+
+    /* Language switcher */
     const langWrap = document.createElement("div");
     langWrap.className = "lang-switcher-wrap";
     langWrap.innerHTML =
+      '<span class="lang-globe" aria-hidden="true">🌐</span>' +
       '<select class="lang-switcher" aria-label="Language">' +
-      '<option value="en">English</option>' +
-      '<option value="ti">ትግርኛ</option>' +
-      '<option value="am">አማርኛ</option>' +
+      '<option value="en">EN</option>' +
+      '<option value="ti">ትግ</option>' +
+      '<option value="am">አማ</option>' +
       "</select>";
     navEl.appendChild(langWrap);
+
     const sel = langWrap.querySelector(".lang-switcher");
     sel.value = DB.get("mu_lang", "en");
     sel.addEventListener("change", function () {
@@ -610,20 +837,20 @@ function initApp() {
       location.reload();
     });
 
+    if (session && session.role === "staff") {
+      const adminLink = document.createElement("a");
+      adminLink.href = "admin.html";
+      adminLink.className = "nav-link nav-admin-link";
+      adminLink.innerHTML =
+        '<span class="nav-icon">🛠️</span><span data-i18n="nav_admin">Admin</span>';
+      navEl.appendChild(adminLink);
+    }
+
     if (session) {
-      if (session.role === "staff") {
-        const a = document.createElement("a");
-        a.href = "admin.html";
-        a.className = "nav-link";
-        a.innerHTML =
-          '<span class="nav-icon">🛠️</span><span data-i18n="nav_admin">Admin</span>';
-        navEl.appendChild(a);
-      }
       const logoutBtn = document.createElement("button");
       logoutBtn.type = "button";
       logoutBtn.className = "nav-logout-btn";
-      logoutBtn.innerHTML =
-        '<span class="nav-icon">🚪</span><span data-i18n="nav_logout">Logout</span>';
+      logoutBtn.innerHTML = '<span data-i18n="nav_logout">Logout</span>';
       logoutBtn.addEventListener("click", function () {
         const h = document.getElementById("hamburger");
         const n = document.getElementById("nav");
@@ -637,10 +864,28 @@ function initApp() {
         if (confirm("Log out?")) Auth.logout();
       });
       navEl.appendChild(logoutBtn);
+
+      const cta = document.createElement("a");
+      cta.href = "reportissue.html";
+      cta.className = "nav-cta-btn";
+      cta.innerHTML = '<span data-i18n="nav_report">Report Issue</span>';
+      navEl.appendChild(cta);
+    } else {
+      const loginBtn = document.createElement("a");
+      loginBtn.href = "login.html";
+      loginBtn.className = "nav-logout-btn";
+      loginBtn.innerHTML = '<span data-i18n="nav_login">Login</span>';
+      navEl.appendChild(loginBtn);
+
+      const cta = document.createElement("a");
+      cta.href = "register.html";
+      cta.className = "nav-cta-btn";
+      cta.innerHTML = '<span data-i18n="nav_register">Register</span>';
+      navEl.appendChild(cta);
     }
   }
 
-  /* 3. Hamburger + ESC to close */
+  /* 3. Hamburger + right-side mobile drawer + ESC */
   const hamburger = document.getElementById("hamburger");
   const nav = document.getElementById("nav");
   const navOverlay = document.getElementById("navOverlay");
@@ -652,6 +897,8 @@ function initApp() {
     }
     if (nav) nav.classList.remove("active");
     if (navOverlay) navOverlay.classList.remove("active");
+    const mm = document.getElementById("megaMenu");
+    if (mm) mm.classList.remove("open");
   }
 
   if (hamburger && nav && navOverlay) {
@@ -666,11 +913,17 @@ function initApp() {
       );
     });
     navOverlay.addEventListener("click", closeMenu);
-    document.querySelectorAll(".nav .nav-link").forEach(function (link) {
-      link.addEventListener("click", closeMenu);
-    });
+    nav
+      .querySelectorAll("a.nav-link, a.nav-cta-btn, a.mobile-sub-link")
+      .forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+      });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("active")) closeMenu();
+      if (e.key === "Escape") {
+        if (nav.classList.contains("active")) closeMenu();
+        const mm = document.getElementById("megaMenu");
+        if (mm) mm.classList.remove("open");
+      }
     });
   }
 
@@ -690,7 +943,7 @@ function initApp() {
     }
   });
 
-  /* 5. Modern slideshow — pause, keyboard, swipe, ARIA, reduced-motion */
+  /* 5. Modern slideshow */
   (function initSlideshow() {
     const container = document.querySelector(".slideshow-container");
     if (!container) return;
@@ -760,7 +1013,6 @@ function initApp() {
         manualGo(currentSlide + 1);
       });
 
-    /* Pause on hover / focus / hidden tab */
     container.addEventListener("mouseenter", function () {
       isPaused = true;
       stop();
@@ -784,7 +1036,6 @@ function initApp() {
       else if (!isPaused) start();
     });
 
-    /* Keyboard */
     container.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") {
         e.preventDefault();
@@ -796,7 +1047,6 @@ function initApp() {
       }
     });
 
-    /* Touch swipe */
     let touchStartX = 0;
     container.addEventListener(
       "touchstart",
@@ -838,10 +1088,10 @@ if (document.readyState === "loading") {
   initApp();
 }
 
-/* Expose globally */
 window.DB = DB;
 window.Auth = Auth;
 window.Tickets = Tickets;
+window.Schedule = Schedule;
 window.UI = UI;
 window.t = t;
 window.I18N = I18N;
